@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint" id="hint">Left: a variable q and the reading T of a clock as functions of the label t. Right: the value of q at each clock reading T.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Clock inside the system</span><a class="lnk" href="../index.html#sec-5-5">Section 5.5</a></div>
+      <div class="ty-row"><label for="rng-w">Change of the label</label><input type="range" id="rng-w" min="-1" max="1" step="0.01"><span class="val" id="val-w"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" data-preset="uniform">Uniform</button>
+        <button class="btn" data-preset="start">Faster at the start</button>
+        <button class="btn" data-preset="end">Faster at the end</button>
+        <button class="btn" data-preset="strong">Strongly non-uniform</button>
+      </div>
+      <div class="ty-row"><label for="rng-t">Marker at the label t</label><input type="range" id="rng-t" min="0" max="1" step="0.001"><span class="val" id="val-t"></span></div>
+      <div class="ty-row wrap">
+        <span class="ty-lab">Clock</span>
+        <button class="btn" data-clock="A">A: uniform</button>
+        <button class="btn" data-clock="B">B: uneven</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What is shown</span></div>
+      <div class="ty-note">
+        <p>The theory has no parameter outside the system in which things happen. The label t has no physical meaning. Change is described in relation to a clock that is part of the system.</p>
+        <p>The system here consists of one variable q and one clock with the reading T. The motion is stated with one choice of the label, s from 0 to 1: <span class="ty-eq">q = cos(3π s)</span><span class="ty-eq">clock A: T = 10 s</span><span class="ty-eq">clock B: T = 10 s − (4/π) sin(2π s)</span></p>
+        <p>The reading of each clock increases with s everywhere. Any other label t with s = f(t), where f increases from 0 to 1, describes the same motion. The slider and the four buttons change f.</p>
+        <p>The label t does not appear in anything that can be measured. What can be measured is the relation between q and T: the value of q when the clock shows T.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

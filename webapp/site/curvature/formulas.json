@@ -1,0 +1,202 @@
+{
+ "plane:cart": {
+  "coords": [
+   "x",
+   "y"
+  ],
+  "embed": "\\mathbf X = (x,\\; y,\\; 0)",
+  "g": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "plane:polar": {
+  "coords": [
+   "r",
+   "\\theta"
+  ],
+  "embed": "\\mathbf X = (r\\cos\\theta,\\; r\\sin\\theta,\\; 0)",
+  "g": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & r^{2}\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & \\frac{1}{r^{2}}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & - r\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & \\frac{1}{r} \\\\[4pt] \\frac{1}{r} & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "plane:oblique": {
+  "coords": [
+   "u",
+   "v"
+  ],
+  "embed": "\\mathbf X = \\bigl(u + \\tfrac12 v,\\; \\tfrac{\\sqrt3}{2} v,\\; 0\\bigr)",
+  "g": "\\begin{pmatrix}1 & \\frac{1}{2} \\\\[4pt] \\frac{1}{2} & 1\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{4}{3} & - \\frac{2}{3} \\\\[4pt] - \\frac{2}{3} & \\frac{4}{3}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "sphere:latlong": {
+  "coords": [
+   "\\theta",
+   "\\varphi"
+  ],
+  "embed": "\\mathbf X = r_0(\\cos\\theta\\cos\\varphi,\\; \\cos\\theta\\sin\\varphi,\\; \\sin\\theta)",
+  "g": "\\begin{pmatrix}r_{0}^{2} & 0 \\\\[4pt] 0 & r_{0}^{2} \\cos^{2} \\theta\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{1}{r_{0}^{2}} & 0 \\\\[4pt] 0 & \\frac{1}{r_{0}^{2} \\cos^{2} \\theta}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & \\frac{\\sin{\\left(2 \\theta \\right)}}{2}\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & - \\tan \\theta \\\\[4pt] - \\tan \\theta & 0\\end{pmatrix}",
+  "riem": "\\cos^{2} \\theta",
+  "R": "\\frac{2}{r_{0}^{2}}",
+  "K": "\\frac{1}{r_{0}^{2}}"
+ },
+ "sphere:stereo": {
+  "coords": [
+   "u",
+   "v"
+  ],
+  "embed": "\\mathbf X = \\frac{r_0}{1+u^2+v^2}\\,\\bigl(2u,\\; 2v,\\; u^2+v^2-1\\bigr)",
+  "g": "\\begin{pmatrix}\\frac{4 r_{0}^{2}}{\\left(u^{2} + v^{2} + 1\\right)^{2}} & 0 \\\\[4pt] 0 & \\frac{4 r_{0}^{2}}{\\left(u^{2} + v^{2} + 1\\right)^{2}}\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{\\left(u^{2} + v^{2} + 1\\right)^{2}}{4 r_{0}^{2}} & 0 \\\\[4pt] 0 & \\frac{\\left(u^{2} + v^{2} + 1\\right)^{2}}{4 r_{0}^{2}}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}- \\frac{2 u}{u^{2} + v^{2} + 1} & - \\frac{2 v}{u^{2} + v^{2} + 1} \\\\[4pt] - \\frac{2 v}{u^{2} + v^{2} + 1} & \\frac{2 u}{u^{2} + v^{2} + 1}\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}\\frac{2 v}{u^{2} + v^{2} + 1} & - \\frac{2 u}{u^{2} + v^{2} + 1} \\\\[4pt] - \\frac{2 u}{u^{2} + v^{2} + 1} & - \\frac{2 v}{u^{2} + v^{2} + 1}\\end{pmatrix}",
+  "riem": "\\frac{4}{\\left(u^{2} + v^{2} + 1\\right)^{2}}",
+  "R": "\\frac{2}{r_{0}^{2}}",
+  "K": "\\frac{1}{r_{0}^{2}}"
+ },
+ "egg:latlong": {
+  "coords": [
+   "\\theta",
+   "\\varphi"
+  ],
+  "embed": "\\mathbf X = (\\rho\\cos\\varphi,\\; \\rho\\sin\\varphi,\\; \\zeta)",
+  "defs": "\\rho(\\theta) = r_0(1-k\\sin\\theta)\\cos\\theta,\\qquad \\zeta(\\theta) = c\\,r_0\\sin\\theta",
+  "g": "\\begin{pmatrix}\\rho'^2+\\zeta'^2 & 0 \\\\[4pt] 0 & \\rho^2\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\dfrac{1}{\\rho'^2+\\zeta'^2} & 0 \\\\[8pt] 0 & \\dfrac{1}{\\rho^2}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}\\dfrac{\\rho'\\rho''+\\zeta'\\zeta''}{\\rho'^2+\\zeta'^2} & 0 \\\\[8pt] 0 & -\\dfrac{\\rho\\rho'}{\\rho'^2+\\zeta'^2}\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & \\dfrac{\\rho'}{\\rho} \\\\[8pt] \\dfrac{\\rho'}{\\rho} & 0\\end{pmatrix}",
+  "riem": "\\frac{\\rho\\,\\zeta'(\\rho'\\zeta''-\\rho''\\zeta')}{(\\rho'^2+\\zeta'^2)^2}",
+  "R": "\\frac{2\\,\\zeta'(\\rho'\\zeta''-\\rho''\\zeta')}{\\rho\\,(\\rho'^2+\\zeta'^2)^2}",
+  "K": "\\frac{\\zeta'(\\rho'\\zeta''-\\rho''\\zeta')}{\\rho\\,(\\rho'^2+\\zeta'^2)^2}",
+  "prime": "\\text{A prime is a derivative with respect to }\\theta."
+ },
+ "egg:zphi": {
+  "coords": [
+   "z",
+   "\\varphi"
+  ],
+  "embed": "\\mathbf X = (\\rho\\cos\\varphi,\\; \\rho\\sin\\varphi,\\; z)",
+  "defs": "\\rho(z) = r_0\\Bigl(1-\\frac{k z}{c\\,r_0}\\Bigr)\\sqrt{1-\\frac{z^2}{c^2r_0^2}}",
+  "g": "\\begin{pmatrix}1+\\rho'^2 & 0 \\\\[4pt] 0 & \\rho^2\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\dfrac{1}{1+\\rho'^2} & 0 \\\\[8pt] 0 & \\dfrac{1}{\\rho^2}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}\\dfrac{\\rho'\\rho''}{1+\\rho'^2} & 0 \\\\[8pt] 0 & -\\dfrac{\\rho\\rho'}{1+\\rho'^2}\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & \\dfrac{\\rho'}{\\rho} \\\\[8pt] \\dfrac{\\rho'}{\\rho} & 0\\end{pmatrix}",
+  "riem": "-\\frac{\\rho\\,\\rho''}{(1+\\rho'^2)^2}",
+  "R": "-\\frac{2\\rho''}{\\rho\\,(1+\\rho'^2)^2}",
+  "K": "-\\frac{\\rho''}{\\rho\\,(1+\\rho'^2)^2}",
+  "prime": "\\text{A prime is a derivative with respect to }z."
+ },
+ "cylinder:phiz": {
+  "coords": [
+   "\\varphi",
+   "z"
+  ],
+  "embed": "\\mathbf X = (r_0\\cos\\varphi,\\; r_0\\sin\\varphi,\\; z)",
+  "g": "\\begin{pmatrix}r_{0}^{2} & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{1}{r_{0}^{2}} & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "cylinder:unrolled": {
+  "coords": [
+   "s",
+   "z"
+  ],
+  "embed": "\\mathbf X = \\bigl(r_0\\cos\\tfrac{s}{r_0},\\; r_0\\sin\\tfrac{s}{r_0},\\; z\\bigr)",
+  "g": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "cone:sphi": {
+  "coords": [
+   "s",
+   "\\varphi"
+  ],
+  "embed": "\\mathbf X = (s\\sin\\alpha\\cos\\varphi,\\; s\\sin\\alpha\\sin\\varphi,\\; -s\\cos\\alpha)",
+  "g": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & s^{2} \\sin^{2} \\alpha\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & \\frac{1}{s^{2} \\sin^{2} \\alpha}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & - s \\sin^{2} \\alpha\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & \\frac{1}{s} \\\\[4pt] \\frac{1}{s} & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "cone:unrolled": {
+  "coords": [
+   "x",
+   "y"
+  ],
+  "embed": "s = \\sqrt{x^2+y^2},\\qquad \\varphi = \\frac{1}{\\sin\\alpha}\\arctan\\frac{y}{x}",
+  "g": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}1 & 0 \\\\[4pt] 0 & 1\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "riem": "0",
+  "R": "0",
+  "K": "0"
+ },
+ "saddle:cart": {
+  "coords": [
+   "x",
+   "y"
+  ],
+  "embed": "\\mathbf X = \\Bigl(x,\\; y,\\; \\frac{x^2-y^2}{2a}\\Bigr)",
+  "g": "\\begin{pmatrix}1 + \\frac{x^{2}}{a^{2}} & - \\frac{x y}{a^{2}} \\\\[4pt] - \\frac{x y}{a^{2}} & 1 + \\frac{y^{2}}{a^{2}}\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{a^{2} + y^{2}}{a^{2} + x^{2} + y^{2}} & \\frac{x y}{a^{2} + x^{2} + y^{2}} \\\\[4pt] \\frac{x y}{a^{2} + x^{2} + y^{2}} & \\frac{a^{2} + x^{2}}{a^{2} + x^{2} + y^{2}}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}\\frac{x}{a^{2} + x^{2} + y^{2}} & 0 \\\\[4pt] 0 & - \\frac{x}{a^{2} + x^{2} + y^{2}}\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}- \\frac{y}{a^{2} + x^{2} + y^{2}} & 0 \\\\[4pt] 0 & \\frac{y}{a^{2} + x^{2} + y^{2}}\\end{pmatrix}",
+  "riem": "\\frac{- a^{2} - y^{2}}{\\left(a^{2} + x^{2} + y^{2}\\right)^{2}}",
+  "R": "- \\frac{2 a^{2}}{\\left(a^{2} + x^{2} + y^{2}\\right)^{2}}",
+  "K": "- \\frac{a^{2}}{\\left(a^{2} + x^{2} + y^{2}\\right)^{2}}"
+ },
+ "saddle:diag": {
+  "coords": [
+   "u",
+   "v"
+  ],
+  "embed": "\\mathbf X = \\Bigl(\\frac{u+v}{\\sqrt2},\\; \\frac{u-v}{\\sqrt2},\\; \\frac{uv}{a}\\Bigr)",
+  "g": "\\begin{pmatrix}1 + \\frac{v^{2}}{a^{2}} & \\frac{u v}{a^{2}} \\\\[4pt] \\frac{u v}{a^{2}} & 1 + \\frac{u^{2}}{a^{2}}\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{a^{2} + u^{2}}{a^{2} + u^{2} + v^{2}} & - \\frac{u v}{a^{2} + u^{2} + v^{2}} \\\\[4pt] - \\frac{u v}{a^{2} + u^{2} + v^{2}} & \\frac{a^{2} + v^{2}}{a^{2} + u^{2} + v^{2}}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & \\frac{v}{a^{2} + u^{2} + v^{2}} \\\\[4pt] \\frac{v}{a^{2} + u^{2} + v^{2}} & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}0 & \\frac{u}{a^{2} + u^{2} + v^{2}} \\\\[4pt] \\frac{u}{a^{2} + u^{2} + v^{2}} & 0\\end{pmatrix}",
+  "riem": "\\frac{- a^{2} - u^{2}}{\\left(a^{2} + u^{2} + v^{2}\\right)^{2}}",
+  "R": "- \\frac{2 a^{2}}{\\left(a^{2} + u^{2} + v^{2}\\right)^{2}}",
+  "K": "- \\frac{a^{2}}{\\left(a^{2} + u^{2} + v^{2}\\right)^{2}}"
+ },
+ "torus:uv": {
+  "coords": [
+   "u",
+   "v"
+  ],
+  "embed": "\\mathbf X = \\bigl((a+b\\cos v)\\cos u,\\; (a+b\\cos v)\\sin u,\\; b\\sin v\\bigr)",
+  "g": "\\begin{pmatrix}\\left(a + b \\cos v\\right)^{2} & 0 \\\\[4pt] 0 & b^{2}\\end{pmatrix}",
+  "ginv": "\\begin{pmatrix}\\frac{1}{\\left(a + b \\cos v\\right)^{2}} & 0 \\\\[4pt] 0 & \\frac{1}{b^{2}}\\end{pmatrix}",
+  "gam1": "\\begin{pmatrix}0 & - \\frac{b \\sin v}{a + b \\cos v} \\\\[4pt] - \\frac{b \\sin v}{a + b \\cos v} & 0\\end{pmatrix}",
+  "gam2": "\\begin{pmatrix}\\frac{\\left(a + b \\cos v\\right) \\sin v}{b} & 0 \\\\[4pt] 0 & 0\\end{pmatrix}",
+  "riem": "\\frac{b \\cos v}{a + b \\cos v}",
+  "R": "\\frac{2 \\cos v}{b \\left(a + b \\cos v\\right)}",
+  "K": "\\frac{\\cos v}{b \\left(a + b \\cos v\\right)}"
+ }
+}

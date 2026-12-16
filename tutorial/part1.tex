@@ -1,0 +1,1561 @@
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Fundamental physics today is described by two different kinds of theories.  General relativity, completed by Einstein in 1915, describes gravity.  Quantum theory, developed from the 1920s, describes matter and the other three forces: the electromagnetic, the weak and the strong.  In general relativity spacetime has a geometry.  Matter changes this geometry, and bodies in free fall follow the straightest available paths in it.  In quantum theory a system does not have one definite configuration.  It has a complex number, called an amplitude, for each possible configuration, and the amplitudes of alternatives add.  Both are confirmed over a wide range: general relativity from the orbits of the planets to the gravitational waves of colliding black holes, and quantum theory from the spectra of atoms to the collisions in particle accelerators.
+
+The two theories do not fit together.  General relativity is a classical theory: the geometry has one definite configuration at a time, and it is determined by the matter.  In quantum theory matter has no definite configuration, and an atom can be in a superposition of two positions.  What, then, is the geometry when the matter that produces a gravitational field is in a superposition of two positions?  Neither theory answers this.  The question has not arisen in any experiment so far, because bodies light enough to be put in a superposition have gravitational fields too weak to measure.  It cannot be avoided in the early universe or inside a black hole, where the curvature computed from Einstein's equations becomes infinite, and laboratory experiments to test it have been proposed.
+
+The effects of a quantized geometry are expected to be large only at one scale, the \emph{Planck scale}.  It is set by the three constants of the two theories: Newton's constant $G$, the speed of light $c$ and the constant $\hbar$ of quantum theory.  From them one length can be formed, the Planck length, which is about $10^{-35}$ m.  With current experimental technology this length cannot be reached: the largest particle accelerator probes lengths that are $10^{15}$ times longer.  For this reason the theory cannot be tested directly, and most of the arguments in this tutorial are indirect.
+
+\emph{Quantized} general relativity would be a theory in which the geometry of spacetime has a quantum state, with an amplitude for each geometry, and which reduces to Einstein's theory when quantum effects are negligible.  No complete and accepted theory of this kind exists.  In this tutorial we explain what is known without such a theory: the arguments for it, the results that it has to reproduce, and the main proposals.  We do not attempt to construct one.
+
+Sections 1 and 2 introduce the parts of general relativity that are used later: the history from Newton to Einstein, the metric, coordinate invariance, Einstein's equations and gravitational waves.  Sections 3 to 5 give the arguments and proposed experiments for quantizing the geometry, and show why the standard method of quantization fails for it.  Sections 6 to 9 collect the results that any proposed theory is expected to reproduce: black holes and their thermodynamics, cosmology and the early universe, holography and the counting arguments of Susskind, and the checks and experiments.  Section 10 describes four proposals briefly: loop quantum gravity, string theory, causal dynamical triangulations and causal sets.
+
+The intended reader is a physicist who does not work on gravity, or a computer scientist with a good mathematical background.  We assume linear algebra, calculus and special relativity, and some familiarity with quantum states as vectors.  We do not assume general relativity or quantum field theory.  Every equation is followed by an explanation of its symbols, and most by a worked example.\footnote{The website of the tutorial, \href{https://relativity.trencseni.com}{\texttt{relativity.trencseni.com}}, has the text together with more than 30 interactive toy models, which allow readers to explore aspects of general relativity and quantum mechanics and to gain a deeper understanding of the interplay of these abstract theories.}
+
+The motivation to write the tutorial was the expected increase in proposals for quantum gravity, such as \cite{chandrasekaran2026}, after highly capable large language models became available to physicists in 2026.
+
+\section{Theories of relativity}
+\label{sec:history}
+
+\subsection{Galileo and Newton}
+\label{sec:galileo}
+
+For two thousand years the accepted theory of motion was due to Aristotle, who set it out in his \emph{Physics} around 350 BCE: a body falls with a speed proportional to its weight, and a body moves only while a force acts on it, and comes to rest when the force stops.  Around 1600 CE Galileo tested both statements, by rolling balls down inclined planes and timing them, and found both to be wrong.  The two principles that replaced them are the basis of every later theory of gravity and of relativity.
+
+The first principle, the \emph{universality of free fall}, is that all bodies fall with the same acceleration, whatever their mass and composition, once air resistance is removed.  In 1971 the astronaut David Scott released a hammer and a feather on the Moon, in near vacuum, at the same moment and from the same height, and observed that they reached the surface at the same time.
+
+The second is the \emph{principle of relativity}, also called Galilean relativity:
+\begin{quote}
+\emph{No experiment performed inside a closed laboratory can determine whether the laboratory is at rest or moving at constant velocity.}
+\end{quote}
+Galileo's example, in his \emph{Dialogue} of 1632, is the cabin of a ship.  Below deck, with the windows closed, butterflies fly to all sides, water drips from a bottle into a vessel placed under it, and a ball thrown to a friend needs the same effort in every direction, whether the ship is at rest or sailing steadily.  Galileo used the example to defend the theory of Copernicus, in which the Earth moves around the Sun.  The opponents of that theory argued that a moving Earth would be noticed: a stone dropped from a tower would land far behind the tower, because the Earth moves on while the stone falls.  By the principle the stone lands at the foot of the tower, as a stone dropped from the mast of a steadily sailing ship lands at the foot of the mast.  The Earth moves around the Sun at 30 km/s, but no experiment inside a closed laboratory, for example one built under a mountain in Italy, can detect this speed.
+
+According to the principle, a body does not have a velocity of its own.  A velocity is always the velocity of one body relative to another: the ball moves relative to the cabin, the cabin relative to the shore, and the shore relative to the Sun, and none of these is at rest in an absolute sense.  Observers who move at constant velocity relative to each other disagree about the velocity of a given body, but they find the same laws of mechanics, and none of them can be identified by an experiment as the one at rest.
+
+Acceleration, unlike velocity, can be detected from inside: a passenger below deck, with the windows closed, feels the ship turn or slow down.  This is the content of Galileo's correction to Aristotle's second statement.  A body continues to move at constant velocity without any force acting on it, and a force is needed only to change its velocity.
+
+\topic{Newton's theory}
+In 1687 Newton turned these principles into a mathematical theory, published in the \emph{Principia}.  The first part of the theory is a law of motion that holds for every body and every force: a force $F$ on a body of mass $m$ produces the acceleration $a = F/m$.  The law contains accelerations and no velocities, so it is the same for all observers in uniform motion, and for $F = 0$ the motion is at constant velocity, as Galileo's principle of relativity requires.  The second part is a law for one particular force, gravity: any two masses $m_1$ and $m_2$ at distance $r$ attract each other with the force
+\[
+F = \frac{G\, m_1 m_2}{r^2} ,
+\]
+where $G$ is a constant of nature.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\fill[ccol] (0,0) circle (0.6);
+\node at (0,0) {Earth};
+\fill (0,1.35) circle (1.8pt);
+\draw[->,thick] (0,1.35)--(0,0.68);
+\node[anchor=west] at (0.1,1.1) {stone: $g$};
+\draw[dashed,gray] (-25:5) arc (-25:50:5);
+\node[gray,anchor=west] at (50:5.1) {orbit};
+\fill[gcol!60!black] (5,0) circle (0.16);
+\node[anchor=west] at (5.25,-0.05) {Moon};
+\draw[->,thick] (4.8,0)--(3.6,0);
+\node[anchor=south] at (4.1,0.05) {$g/60^2$};
+\draw[->,thick,tcol!80!black] (5,0.18)--(5,1.3);
+\node[anchor=west] at (5.05,0.8) {$v$};
+\draw[dotted,thick] (5,1.3)--(5,2.9);
+\node[anchor=west,align=left] at (5.1,2.5) {path without\\gravity};
+\draw[<->] (0,-0.95)--(5,-0.95) node[midway,below]{$r = 60\, R_E$};
+\draw[gray] (0,-0.8)--(0,-1.1);
+\draw[gray] (5,-0.8)--(5,-1.1);
+\end{tikzpicture}
+\caption{Newton's check with the orbit of the Moon (not to scale).  If the force that makes a stone fall with the acceleration $g$ decreases with the square of the distance, the Moon, at 60 Earth radii, accelerates toward the Earth at $g/60^2$.  The same acceleration, $v^2/r$, is required to bend the path of the Moon from a straight line into its observed orbit.}
+\label{fig:moon}
+\end{figure}
+
+\topic{Orbit of the Moon}
+The law is universal: the force that makes a stone fall is the force that keeps the Moon in its orbit around the Earth and the planets in their orbits around the Sun.  Newton checked this with the orbit of the Moon (Figure~\ref{fig:moon}), using four measured numbers and one formula, all of which were available to him.
+\begin{enumerate}\renewcommand{\labelenumi}{\alph{enumi})}\setlength{\itemsep}{0pt}
+\item \emph{The distance of the Moon in Earth radii.}  Hipparchus obtained about 60 in the second century BCE, from the size of the Earth's shadow on the Moon during lunar eclipses.
+\item \emph{The period of the Moon's orbit.}  Babylonian astronomers already knew it to a fraction of an hour, from centuries of records.
+\item \emph{The radius of the Earth.}  Eratosthenes estimated it around 240 BCE.  An accurate value came from Picard's survey of a degree of latitude in France in 1669 and 1670.
+\item \emph{The acceleration $g$ of a falling body.}  Huygens measured it with pendulums in 1659.
+\item \emph{The formula $v^2/r$ for the acceleration on a circle.}  Huygens derived it in 1659, and Newton derived it independently a few years later.
+\end{enumerate}
+The speed of the Moon is not a separate input, because it follows from the distance and the period.  Newton first made the check in 1666 with a poor value of the Earth's radius and, by his own later account, found the two numbers to ``answer pretty nearly''.  With Picard's value the two numbers agree, by the following calculation.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item \emph{The postulate.}  The Earth attracts the Moon with the same force that makes a stone fall, and this force decreases with the square of the distance from the center of the Earth.  A stone at the surface is one Earth radius, $R_E = 6.37 \times 10^6$ m, from the center, and it falls with the acceleration $g = 9.8\ \mathrm{m/s^2}$.
+\item \emph{The prediction.}  The distance of the Moon is $r = 3.84 \times 10^8$ m, which is 60 Earth radii.  At 60 times the distance the force is $60^2 = 3600$ times weaker, so the Moon should accelerate toward the Earth at
+\[
+a_{\mathrm{predicted}} = \frac{g}{60^2} = \frac{9.8\ \mathrm{m/s^2}}{3600} = 2.7 \times 10^{-3}\ \mathrm{m/s^2} .
+\]
+\item \emph{The acceleration from the observed orbit.}  This number is not measured directly: it is computed from the observed distance and period of the Moon, with geometry only and no assumption about gravity.  The Moon moves around the Earth on a nearly circular orbit with the period $T = 27.3$ days $= 2.36 \times 10^6$ s.  Its speed is the circumference divided by the period, $v = 2\pi r/T = 1.02 \times 10^3$ m/s.  A body on a circle accelerates toward the center even at constant speed, because the direction of its velocity changes, and the acceleration is $v^2/r$:
+\[
+a_{\mathrm{orbit}} = \frac{v^2}{r} = \frac{(1.02 \times 10^3\ \mathrm{m/s})^2}{3.84 \times 10^8\ \mathrm{m}} = 2.7 \times 10^{-3}\ \mathrm{m/s^2} .
+\]
+\item \emph{The comparison.}  The two numbers agree: the acceleration derived from the postulate is the acceleration that the observed orbit requires.  In one second a stone falls $\tfrac12 g t^2 = 4.9$ m, and the Moon falls 1.4 mm below the straight line it would otherwise follow, which is 3600 times less.
+\end{enumerate}
+
+From the two laws Newton derived the elliptical orbits of the planets, which Kepler had found from observations, as well as the tides and the paths of comets.  Before 1687 the motion of bodies on the Earth and the motion of the Moon and the planets were separate subjects with separate rules.  After 1687 both followed from the same two equations.  In 1846 Le Verrier used them to predict the position of an unknown planet from deviations in the orbit of Uranus, and Neptune was found within one degree of the predicted position.
+
+Galileo's first principle also follows from the theory.  The force of gravity on a body is proportional to its mass, and so is its resistance to acceleration, so the mass cancels from $a = F/m$ and all bodies fall alike.  The mass in the force law, called the gravitational mass, and the mass in $a = F/m$, called the inertial mass, are different concepts, and nothing in the theory requires them to have the same value.  For a single body the question cannot be tested, because a constant ratio of the two masses, \emph{if it is the same for all bodies}, can be absorbed into the constant $G$.  What can be tested is that assumption, \emph{whether the ratio is the same for bodies made of different materials}.  If the gravitational mass divided by the inertial mass were larger for gold than for wood, a gold ball would fall faster than a wooden one.  Newton tested this with pendulums, for which the period at length $L$ is
+\[
+T = 2\pi \sqrt{\frac{L}{g}\, \frac{m_{\mathrm{inertial}}}{m_{\mathrm{gravitational}}}} ,
+\]
+so two pendulums of the same length swing with the same period only if the ratio of the two masses is the same for both.  Newton filled two equal boxes with different substances, among them gold, silver, lead, glass, sand, salt, wood, water and wheat, hung them from threads of equal length and found no difference in the periods.  He concluded that the ratio is the same for these materials to one part in 1000.  Between 1885 and 1909 the Hungarian physicist Lor\'and E\"otv\"os, working in Budapest, carried out experiments with a torsion balance, in the later years with his collaborators Pek\'ar and Fekete, which showed that the ratio is the same to a few parts in $10^9$ for bodies of different composition \cite{eotvos1922}.  Why two quantities with different definitions are equal to this precision has no explanation in Newton's theory.
+
+\subsection{Special relativity}
+\label{sec:specialrel}
+
+By the middle of the nineteenth century the laws of electricity and magnetism had been found one at a time in the laboratory: Coulomb's law for the force between charges, Amp\`ere's law for the magnetic field of a current, and Faraday's law of induction, by which a changing magnetic field produces an electric field.  In 1865 Maxwell combined them into one set of equations for the electric field $\mathbf{E}$ and the magnetic field $\mathbf{B}$.  To make the equations consistent he had added, in 1861, a term by which a changing electric field produces a magnetic field, the reverse of Faraday's law.  With this term the equations have a new kind of solution in empty space, far from all charges and currents: a changing $\mathbf{E}$ produces a changing $\mathbf{B}$, which in turn produces a changing $\mathbf{E}$, and the two fields travel together as a wave.  The speed of the wave is determined by two constants that are measured with charges and currents on a laboratory bench, the electric constant $\epsilon_0$ and the magnetic constant $\mu_0$:
+\[
+c = \frac{1}{\sqrt{\epsilon_0 \mu_0}} = 3.0 \times 10^8\ \mathrm{m/s} .
+\]
+This was the measured speed of light, and Maxwell concluded that light is an electromagnetic wave.
+
+The speed $c$ appears in Maxwell's equations as a constant, with no reference to an observer relative to whom the wave has this speed.  In Newton's mechanics velocities add, so an observer who follows a light wave at the speed $v$ should measure the speed $c - v$ for it.  This leaves two logical possibilities.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item The principle of relativity does not hold for electromagnetism, because the speed of light depends on its direction of travel in every laboratory except one.  Maxwell's equations are valid in one state of motion only, the one in which light has the speed $c$ in every direction.  Physicists of the time identified it with the rest frame of a medium, the ether, in which the waves travel.  In a laboratory that moves at the speed $v$ relative to the ether, light has the speed $c - v$ in the direction of the motion and $c + v$ in the opposite direction.  Maxwell's equations do not hold in such a laboratory for any values of $\epsilon_0$ and $\mu_0$, because in their solutions the wave has the same speed, $1/\sqrt{\epsilon_0 \mu_0}$, in all directions.  The laboratory can determine its own velocity from inside by comparing the speed of light in different directions.
+\item The principle of relativity holds for electromagnetism as well.  Maxwell's equations are valid in every laboratory, with the same $\epsilon_0$, $\mu_0$ and $c$ in all directions, but the addition of velocities of Newton's mechanics does not apply.  A new theory of relativity is then needed, with a different rule for combining the velocities of observers who move relative to each other.
+\end{enumerate}
+The two possibilities are compared in Figure~\ref{fig:ether}.  Physicists before 1905 strongly preferred the first possibility and assumed that it is the one realized in nature: there is a preferred frame, the ether, in which Maxwell's equations are valid.  They expected that the velocity of the Earth relative to the ether could be measured.  The Earth moves around the Sun at 30 km/s and reverses its direction every half year, so it cannot be at rest relative to the ether during the whole year.  In 1887 Michelson and Morley compared the speed of light along and across the direction of the Earth's motion, at different times of the day, and found no difference.  Later experiments, also at other times of the year, found none either.  The result was first explained within the first possibility.  FitzGerald and Lorentz proposed that a body moving through the ether contracts in the direction of its motion, by exactly the amount that hides the effect from the experiment.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\foreach \xs/\ttl/\la/\lb/\fa/\fb in {0/{Possibility 1: ether}/{$c - v$}/{$c + v$}/0.75/1.65, 8/{Possibility 2: Einstein}/{$c$}/{$c$}/1.2/1.2} {
+\begin{scope}[xshift=\xs cm]
+\draw[thick] (-1.8,-0.8) rectangle (1.8,0.8);
+\node[anchor=south] at (0,1.5) {\ttl};
+\draw[->,thick] (2.0,0)--(3.0,0) node[right]{$v$};
+\node[anchor=north] at (0,-0.85) {laboratory};
+\fill[tcol] (0,0) circle (2.5pt);
+\draw[->,thick,tcol!80!black,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt,post length=2mm}] (0.1,0.25)--(\fa,0.25);
+\draw[->,thick,tcol!80!black,decorate,decoration={snake,amplitude=1.2pt,segment length=5pt,post length=2mm}] (-0.1,-0.25)--(-\fb,-0.25);
+\node at (0.6,0.55) {\la};
+\node at (-0.8,-0.55) {\lb};
+\end{scope}}
+\end{tikzpicture}
+\caption{A lamp at the center of a laboratory that moves with the speed $v$ emits light forward and backward.  In the first possibility light has the speed $c$ relative to the ether, so in the laboratory its speed is $c - v$ forward and $c + v$ backward, and a measurement of the two speeds gives $v$.  In the second possibility the speed is $c$ in both directions in every laboratory, and no measurement inside the laboratory gives $v$.  The lengths of the wavy arrows indicate the speeds.}
+\label{fig:ether}
+\end{figure}
+
+\topic{Einstein's postulates}
+In 1905 Albert Einstein, then 26 years old and an examiner at the patent office in Bern, chose the second possibility in the paper ``On the electrodynamics of moving bodies'' \cite{einstein1905}.  He wrote that the ether is superfluous, and he took two statements as postulates: the laws of physics, including Maxwell's equations, are the same for all observers in uniform motion, and the speed of light is $c$ for all of them.  The theory built on these two postulates is the special theory of relativity, and it has the following consequences.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Velocities do not add.  If a body moves at the speed $u$ relative to a laboratory, and the laboratory moves at the speed $v$ in the same direction relative to a second observer, the speed $u'$ of the body relative to that observer is
+\[
+u' = \frac{u + v}{1 + uv/c^2} .
+\]
+For speeds far below $c$ this is $u + v$ to high accuracy.  For $u = v = 0.5\, c$ it is $0.8\, c$ and not $c$, and for $u = c$ it is $c$ for every $v$.
+\item Time is not the same for all observers.  While a time $\Delta t$ passes for an observer, a clock that moves with the speed $v$ relative to that observer advances by
+\[
+\Delta t' = \Delta t\, \sqrt{1 - v^2/c^2} ,
+\]
+which for $v = 0.6\, c$ is $0.8\, \Delta t$.  Two events that are simultaneous for one observer may not be simultaneous for an observer moving relative to the first.
+\item Distance is not the same for all observers.  A rod that has the length $L$ when at rest, and that moves with the speed $v$ along its own direction relative to an observer, has for that observer the length
+\[
+L' = L\, \sqrt{1 - v^2/c^2} ,
+\]
+which for $v = 0.6\, c$ is $0.8\, L$.  Lengths perpendicular to the motion are unchanged.  This is the contraction that FitzGerald and Lorentz had proposed, now as a consequence of the two postulates and without an ether.
+
+A moving rod is always shorter, never longer, and the contraction is mutual.  If two observers $A$ and $B$ in relative motion carry identical rods, $A$ finds the rod of $B$ shorter than their own, and $B$ finds the rod of $A$ shorter than their own (Figure~\ref{fig:contraction}).  The two findings do not contradict each other, because they are the results of two different measurements.  The length of a moving rod is the distance between the positions of its two ends at the same instant, and the two observers disagree about which instants are the same.  
+
+For example, let both rods have the length $L = 1$ m at rest, and let $B$ move at $v = 0.6\, c$ relative to $A$.  At one instant of $A$'s clocks, observer $A$ marks the positions of the two ends of the rod of $B$ on a ruler.  The two marks are 0.8 m apart.
+
+Now describe the making of the same two marks as $B$ sees it.  For $B$ the two marks were not made at the same instant.  The mark at the leading end was made first, and the mark at the trailing end $vL/c^2 = 2.0 \times 10^{-9}$ s later.  In this time the ruler of $A$ moved 0.36 m relative to $B$.
+
+The two marks stay on the ruler, 0.8 m apart for $A$.  For $B$ the ruler of $A$ is contracted as well, so for $B$ the marks are $0.8 \times 0.8 = 0.64$ m apart.  But the marks were made at two different instants for $B$, and the ruler moved 0.36 m between them.  The distance between the two ends of $B$'s own rod is therefore $0.64 + 0.36 = 1$ m, its length at rest.  Each observer therefore accounts for the measurement of the other, and both descriptions are consistent.
+\item No body and no signal travels faster than $c$.
+\item Mass is a form of energy.  A body of mass $m$ at rest has the energy
+\[
+E = mc^2 ,
+\]
+which for $m = 1$ kg is $9.0 \times 10^{16}$ J, the output of a large power plant of 1 GW over 2.8 years.  Energy can also be converted into the mass of new particles.
+\end{itemize}
+\topic{Spacetime interval}
+In 1908 Minkowski gave the theory its geometric form.  Two observers in relative motion measure different times $\Delta t$ and different distances $\Delta x, \Delta y, \Delta z$ between the same two events, but they agree on the combination
+\[
+\Delta s^2 = -c^2 \Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2 ,
+\]
+called the \emph{interval}.  Space and time form one four-dimensional \emph{spacetime}, and the interval is its geometry.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\foreach \xs/\ttl/\la/\lb/\dir/\va/\vb in {0/{For observer $A$}/2.5/2.0/1/0/1, 8.2/{For observer $B$}/2.0/2.5/-1/1/0} {
+\begin{scope}[xshift=\xs cm]
+\node[anchor=south] at (0,1.55) {\ttl};
+\fill[ccol] (-\la,0.45) rectangle (\la,0.75);
+\draw (-\la,0.45) rectangle (\la,0.75);
+\node[anchor=east] at (-3.5,0.6) {$A$};
+\fill[tcol] (-\lb,-0.75) rectangle (\lb,-0.45);
+\draw (-\lb,-0.75) rectangle (\lb,-0.45);
+\node[anchor=east] at (-3.5,-0.6) {$B$};
+\ifnum\va=1 \draw[->,thick] (-2.2,0.6)--(-3.0,0.6) node[left]{$v$}; \fi
+\ifnum\vb=1 \draw[->,thick] (2.2,-0.6)--(3.0,-0.6) node[right]{$v$}; \fi
+\draw[<->] (-\la,1.0)--(\la,1.0);
+\draw[<->] (-\lb,-1.0)--(\lb,-1.0);
+\end{scope}}
+\node[fill=white,inner sep=1.5pt] at (0,1.0) {1 m};
+\node[fill=white,inner sep=1.5pt] at (0,-1.0) {0.8 m};
+\node[fill=white,inner sep=1.5pt] at (8.2,1.0) {0.8 m};
+\node[fill=white,inner sep=1.5pt] at (8.2,-1.0) {1 m};
+\end{tikzpicture}
+\caption{Two identical rods, each 1 m long when at rest, in relative motion at $v = 0.6\, c$.  For observer $A$, who is at rest relative to the upper rod, the rod of $B$ moves to the right and is 0.8 m long.  For observer $B$, who is at rest relative to the lower rod, the rod of $A$ moves to the left and is 0.8 m long.  Each length is the distance between the two ends at one instant of the clocks of the observer who measures it.}
+\label{fig:contraction}
+\end{figure}
+
+\topic{Muon experiment}
+The time dilation formula for $\Delta t'$, one of the main predictions of special relativity, was confirmed by observations of muons, first by Rossi and Hall in 1941.  A muon is an unstable particle that decays with a mean lifetime of $2.2 \times 10^{-6}$ s when at rest.  Muons are produced high in the atmosphere by cosmic rays and reach the ground with speeds close to $c$.  In a later version of the experiment, in 1963, Frisch and Smith counted muons with speeds near $0.995\, c$ on Mount Washington in New Hampshire, at a height of 1907 m, and again at sea level \cite{frischsmith1963}.  The flight between the two heights takes $6.4 \times 10^{-6}$ s for an observer on the ground, which is 2.9 lifetimes, so without time dilation only $e^{-2.9} = 5\%$ of the muons would survive it.  At $0.995\, c$ the factor $\sqrt{1 - v^2/c^2}$ is $1/10$.  For the muons only $6.4 \times 10^{-7}$ s pass, which is 0.29 lifetimes, and $e^{-0.29} = 75\%$ should survive.  Frisch and Smith found that about 72\% survived.  The muons also slow down in the air, so the factor is not the same during the whole flight.  With this taken into account, Frisch and Smith expected a time dilation by the factor $8.4 \pm 2$ and measured $8.8 \pm 0.8$.  For an observer who moves with the muons the lifetime is the ordinary one, and the height of the mountain is contracted from 1907 m to 190 m, with the same result.  The two descriptions are compared in Figure~\ref{fig:muon}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+% ground frame
+\node[anchor=south] at (1.2,4.0) {For an observer on the ground};
+\draw[thick] (-2.2,0)--(4.6,0);
+\node[anchor=north] at (-1.0,0) {sea level};
+\fill[gcol] (-2.0,0)--(-0.2,3.4)--(1.4,0)--cycle;
+\draw (-2.0,0)--(-0.2,3.4)--(1.4,0);
+\draw[dashed,gray] (-0.2,3.4)--(4.6,3.4);
+\draw[<->] (1.9,0)--(1.9,3.4) node[midway,fill=white,inner sep=1.5pt]{1907 m};
+\fill[tcol] (2.9,3.4) circle (2.5pt);
+\node[anchor=south] at (2.9,3.5) {muon};
+\draw[->,thick,tcol!80!black] (2.9,3.25)--(2.9,2.3);
+\node[anchor=west] at (3.0,2.8) {$0.995\, c$};
+\node[anchor=west,align=left] at (3.0,1.2) {flight: $6.4 \times 10^{-6}$ s\\muon clock: $6.4 \times 10^{-7}$ s};
+% muon frame
+\begin{scope}[xshift=9.9cm]
+\node[anchor=south] at (1.2,4.0) {For an observer moving with the muon};
+\draw[thick] (-2.2,1.5)--(4.6,1.5);
+\node[anchor=north] at (-1.0,1.5) {sea level};
+\fill[gcol] (-2.0,1.5)--(-0.2,1.84)--(1.4,1.5)--cycle;
+\draw (-2.0,1.5)--(-0.2,1.84)--(1.4,1.5);
+\draw[dashed,gray] (-0.2,1.84)--(4.6,1.84);
+\draw (1.75,1.5)--(2.05,1.5);
+\draw[<-] (1.9,1.84)--(1.9,2.5) node[above]{190 m};
+\draw[<-] (1.9,1.5)--(1.9,1.1);
+\fill[tcol] (3.6,1.84) circle (2.5pt);
+\node[anchor=south] at (3.6,1.95) {muon at rest};
+\draw[->,thick] (-0.2,2.0)--(-0.2,2.95);
+\node[anchor=west] at (-0.1,2.6) {$0.995\, c$};
+\node[anchor=west,align=left] at (2.2,0.6) {flight: $6.4 \times 10^{-7}$ s};
+\end{scope}
+\end{tikzpicture}
+\caption{The experiment of Frisch and Smith on Mount Washington.  Left: for an observer on the ground the muon travels 1907 m at $0.995\, c$ in $6.4 \times 10^{-6}$ s, and the clock of the muon runs slow by the factor 10, so only $6.4 \times 10^{-7}$ s pass for the muon.  Right: for an observer moving with the muon the mountain moves upward at $0.995\, c$ and its height is contracted to 190 m, so sea level arrives after $6.4 \times 10^{-7}$ s.  In both descriptions 0.29 lifetimes pass for the muon and 75\% of the muons reach sea level.}
+\label{fig:muon}
+\end{figure}
+
+Newton's theory of gravity contradicts special relativity, because the force law contains the distance between the two bodies at one instant: if the Sun moves, the force on the Earth changes at the same instant, at any distance.  In special relativity ``the distance at the same instant'' has no meaning that all observers agree on.  This is the situation of the rod above: the distance between two bodies is the distance between their positions at one instant, and observers in relative motion disagree about which instants are the same and about the distance that results, so the $r$ in Newton's law has a different value for each of them.  In addition, a force that changes instantly at a distance would be a signal faster than light.  A new theory of gravity was therefore needed, one that is consistent with special relativity and agrees with the measurements that Newton's theory accounts for.
+
+\subsection{General relativity}
+
+\topic{Equivalence principle}
+Einstein started in 1907 from a thought experiment about the first of Galileo's principles.  Imagine a closed cabin falling freely in a gravitational field (Figure~\ref{fig:cabin}).  A person in the cabin does not feel their weight, and objects released inside the cabin float next to them, because everything in the cabin falls with the same acceleration.  Gravity therefore cannot be measured inside the cabin: no object in the cabin accelerates relative to any other, and there is no outside reference point relative to which the common acceleration could be measured.  Conversely, in a cabin far from all masses that a rocket accelerates at $g = 9.8\ \mathrm{m/s^2}$, released objects reach the floor exactly as they do on Earth.  Einstein made this a principle, the \emph{equivalence principle}: no experiment inside a small cabin can distinguish free fall from the absence of gravity, or rest in a gravitational field from uniform acceleration.  The equality of gravitational and inertial mass, which has no explanation in Newton's theory, follows from the principle.  The equality has been confirmed by experiment at the level of $10^{-15}$ \cite{touboul2022}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+% (a) free fall
+\begin{scope}
+\draw[thick] (-1,-1.2) rectangle (1,1.2);
+\foreach \p in {(-0.5,0.4),(0.3,0.6),(0.1,-0.3),(-0.4,-0.6)} \fill \p circle (2pt);
+\draw[->,thick] (1.3,0.5)--(1.3,-0.5) node[midway,right]{$g$};
+\node[align=center,anchor=north] at (0,-1.85) {(a) free fall:\\objects float};
+\end{scope}
+% (b) rocket
+\begin{scope}[xshift=5.6cm]
+\draw[thick] (-1,-1.2) rectangle (1,1.2);
+\fill[tcol] (-0.35,-1.2)--(0.35,-1.2)--(0,-1.75)--cycle;
+\foreach \x/\y in {-0.5/0.4,0.5/0.1} {\fill (\x,\y) circle (2pt); \draw[->] (\x,\y-0.1)--(\x,\y-0.6);}
+\draw[->,thick] (1.3,-0.5)--(1.3,0.5) node[midway,right]{$g$};
+\node[align=center,anchor=north] at (0,-1.85) {(b) accelerating rocket:\\objects reach the floor};
+\end{scope}
+% (c) light
+\begin{scope}[xshift=11.2cm]
+\draw[thick] (-1,-1.2) rectangle (1,1.2);
+\fill[tcol] (-0.35,-1.2)--(0.35,-1.2)--(0,-1.75)--cycle;
+\draw[dashed,gray] (-1.5,0.6)--(1,0.6);
+\draw[->,thick,tcol!80!black] (-1.5,0.6)--(-1,0.6) parabola (1,0.05);
+\draw[->,thick] (1.3,-0.5)--(1.3,0.5) node[midway,right]{$g$};
+\node[align=center,anchor=north] at (0,-1.85) {(c) accelerating rocket:\\a light ray curves down};
+\end{scope}
+\end{tikzpicture}
+\caption{The equivalence principle.  (a) In a cabin in free fall, everything falls with the same acceleration $g$ and released objects float.  (b) In a cabin that a rocket accelerates at $g$, released objects reach the floor as they do in a cabin at rest on the Earth.  (c) A light ray that crosses the accelerating cabin curves downward relative to the cabin, so by the principle gravity bends light.}
+\label{fig:cabin}
+\end{figure}
+
+Two predictions follow from the principle before any field equation is written.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Gravity bends light.}  While a light ray crosses the accelerating cabin horizontally, the floor moves up, so relative to the cabin the ray curves downward.  By the principle the same happens in a cabin at rest on Earth.
+\item \emph{Gravity changes the rate of clocks.}  Light is sent from the floor of the accelerating cabin to the ceiling, a height $h$ above.  During the flight time $h/c$ the ceiling gains the speed $gh/c$, so the light arrives Doppler shifted to a lower frequency by the fraction $gh/c^2$.  By the principle the same shift occurs in a cabin at rest on Earth.  There the floor and the ceiling do not move relative to each other, so the shift means that a clock on the floor runs slower than a clock at the ceiling by the fraction $gh/c^2$, which for $h = 1$ m is $1.1 \times 10^{-16}$.  The shift was first measured in 1960, over a height of 22.5 m \cite{poundrebka1960}.
+\end{itemize}
+
+\topic{Tidal effects}
+The principle holds only as long as the cabin is small.  Two objects released side by side in a cabin above the Earth both fall toward the center of the Earth, so they approach each other (Figure~\ref{fig:tidal}).  Near the surface, two objects 1 m apart approach with a relative acceleration of $1.5 \times 10^{-6}\ \mathrm{m/s^2}$, which an observer in the cabin can measure.  This is not the gravitational attraction of the two objects for each other, which is a separate and much smaller effect: for two objects of 1 kg at 1 m it is a relative acceleration of $1.3 \times 10^{-10}\ \mathrm{m/s^2}$.  A uniform gravitational field is removed by going into free fall, but the relative acceleration of neighboring freely falling bodies is not removed in any cabin.
+
+The surface of a sphere has the same property.  Two travelers who start side by side on the equator and both walk north, each going straight ahead, approach each other and meet at the pole.  On a plane, two travelers who start side by side and walk straight ahead in the same direction stay the same distance apart.  On the sphere they approach each other because the surface is curved, and the rate at which they approach is a measure of how strongly it is curved.  A small patch of the sphere is indistinguishable from a plane, as a small cabin in free fall is indistinguishable from a cabin without gravity.
+
+Einstein turned this analogy into a physical postulate.  Instead of treating gravity as a force that acts in the flat space and time of Newton's theory, he postulated that masses curve spacetime, as the surface of a sphere is curved, and that a freely falling body follows the straightest path available in the curved spacetime.  The two objects released in the cabin then approach each other for the same reason as the two travelers on the sphere, and no force acts on either of them.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+% left: falling objects
+\begin{scope}
+\fill[ccol] (0,-2.2) ++(25:1.6) arc (25:155:1.6) -- cycle;
+\fill (0,-2.2) circle (1.5pt) node[below]{center of the Earth};
+\draw[thick] (-0.9,0.9) rectangle (0.9,2.1);
+\fill (-0.5,1.6) circle (2pt);
+\fill (0.5,1.6) circle (2pt);
+\draw[dashed,gray] (-0.5,1.6)--(0,-2.2);
+\draw[dashed,gray] (0.5,1.6)--(0,-2.2);
+\draw[->,thick] (-0.5,1.6)--(-0.41,0.92);
+\draw[->,thick] (0.5,1.6)--(0.41,0.92);
+\node[anchor=west] at (1.0,1.5) {cabin};
+\node at (0,-1.1) {Earth};
+\end{scope}
+% right: sphere with two travelers
+\begin{scope}[xshift=6.5cm,yshift=-0.2cm]
+\def\rr{1.8}\def\bb{15}
+\draw[thick] (0,0) circle (\rr);
+\draw[gray] plot[domain=-90:90,samples=40] ({\rr*sin(\x)},{-\rr*cos(\x)*sin(\bb)});
+\draw[gray,dashed] plot[domain=-90:90,samples=40] ({\rr*sin(\x)},{\rr*cos(\x)*sin(\bb)});
+\foreach \l in {-20,20} {
+\draw[thick,tcol!80!black] plot[domain=0:90,samples=40] ({\rr*cos(\x)*sin(\l)},{\rr*(sin(\x)*cos(\bb)-cos(\x)*cos(\l)*sin(\bb))});
+\fill ({\rr*sin(\l)},{-\rr*cos(\l)*sin(\bb)}) circle (2pt);
+\draw[->,thick] ({\rr*cos(8)*sin(\l)},{\rr*(sin(8)*cos(\bb)-cos(8)*cos(\l)*sin(\bb))})--({\rr*cos(30)*sin(\l)},{\rr*(sin(30)*cos(\bb)-cos(30)*cos(\l)*sin(\bb))});
+}
+\fill (0,{\rr*cos(\bb)}) circle (2pt) node[above]{pole};
+\node[gray,anchor=west] at (\rr+0.05,-0.45) {equator};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: two objects released side by side in a cabin above the Earth both fall toward the center of the Earth, so they approach each other (angles exaggerated).  Right: two travelers who start side by side on the equator of a sphere and walk north, each going straight ahead, approach each other and meet at the pole.}
+\label{fig:tidal}
+\end{figure}
+
+The mathematics of curved spaces was available from the work of Gauss and Riemann in the nineteenth century, and Einstein learned it from 1912 with the mathematician Marcel Grossmann.  Finding the equation that relates the curvature to matter took until November 1915 \cite{einstein1915}.
+
+\topic{Orbit of Mercury}
+The completed theory explained a discrepancy in the orbit of Mercury that had been known since 1859.  The orbit is an ellipse, and the point of the ellipse closest to the Sun, the \emph{perihelion}, is not fixed: it advances around the Sun by about 574 arcseconds per century.  In Newton's theory the ellipse of a single planet around the Sun is fixed, and the advance is due to the attraction of the other planets, mainly Venus, Jupiter and the Earth.  Le Verrier, who had found Neptune by a calculation of this kind, computed this attraction for Mercury in 1859 and found it too small.  With modern values the other planets account for about 531 arcseconds per century, and 43 arcseconds per century are unexplained.  Le Verrier proposed an unseen planet inside the orbit of Mercury.  It was named Vulcan, astronomers searched for it for decades, and it was never found.  In general relativity the orbit of a single planet around the Sun is not a fixed ellipse.  The perihelion advances in each orbit by the angle
+\[
+\Delta\phi = \frac{6\pi G M}{c^2\, a\, (1 - e^2)} ,
+\]
+where $M$ is the mass of the Sun, $a$ is the half-length of the long axis of the ellipse and $e$ is its eccentricity.  For Mercury, with $a = 5.79 \times 10^{10}$ m and $e = 0.206$, this is $5.0 \times 10^{-7}$ radians per orbit.  Mercury completes 415 orbits per century, so the advance is 43 arcseconds per century, the unexplained amount, with no adjustable parameter.  Einstein obtained this number in November 1915, 56 years after Le Verrier's calculation.  The advance of the perihelion is shown in Figure~\ref{fig:mercury}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\foreach \w/\col in {0/black, 28/black!55, 56/black!30} {
+\draw[\col,thick,rotate=\w] (-1.21,0) ellipse (2.2 and 1.837);
+\draw[\col,dashed,rotate=\w] (0,0)--(0.99,0);
+\fill[\col,rotate=\w] (0.99,0) circle (2pt);
+}
+\fill[tcol] (0,0) circle (5pt);
+\node[anchor=north east] at (-0.1,-0.1) {Sun};
+\draw[->] (0:1.5) arc (0:28:1.5);
+\node at (14:1.85) {$\Delta\phi$};
+\node[anchor=west] at (1.6,-0.35) {perihelion, orbit 1};
+\draw[gray] (1.55,-0.35)--(1.05,-0.05);
+\node[anchor=west] at (1.75,0.95) {orbit 2};
+\draw[gray] (1.7,0.95)--(0.95,0.5);
+\node[anchor=west] at (1.2,1.75) {orbit 3};
+\draw[gray] (1.15,1.7)--(0.62,0.88);
+\end{tikzpicture}
+\caption{The advance of the perihelion (strongly exaggerated).  The orbit is an ellipse with the Sun at one focus, and the dots are the perihelion, the point closest to the Sun, in three successive orbits.  The ellipse turns in its own plane by the angle $\Delta\phi$ per orbit.  For Mercury the turn due to general relativity is $5.0 \times 10^{-7}$ radians per orbit, which is 43 arcseconds per century, in addition to 531 arcseconds per century due to the other planets.}
+\label{fig:mercury}
+\end{figure}
+
+\topic{Deflection of starlight}
+Other confirmations of the theory followed.  The first was the deflection of starlight that passes the edge of the Sun.  A deflection can be estimated already in Newton's theory, if light is treated as a particle that moves at the speed $c$.  By the universality of free fall, the acceleration of the particle does not depend on its mass.  At the edge of the Sun, at the solar radius $R$ from the center, the acceleration toward the Sun is $GM/R^2$, and the particle spends a time of about $2R/c$ in the region where the acceleration is close to this value.  In this time it acquires the velocity $(GM/R^2)(2R/c) = 2GM/(cR)$ toward the Sun, perpendicular to its direction of motion, so its direction changes by the angle
+\[
+\delta_{\mathrm{Newton}} = \frac{2GM}{c^2 R} = 0.88\ \mathrm{arcseconds} .
+\]
+The exact integral of the acceleration along the path gives the same result as this estimate.  In general relativity the deflection is twice as large,
+\[
+\delta = \frac{4GM}{c^2 R} = 1.75\ \mathrm{arcseconds} .
+\]
+Half of it is due to the dependence of clock rates on height derived above, which reproduces the Newtonian value, and the other half is due to the curvature of space, which has no counterpart in the Newtonian calculation.  The derivation requires the metric outside the Sun, and we give it in Section~\ref{sec:newtonian}.  Stars near the Sun are visible only during a total solar eclipse.  For the eclipse of May 1919, Dyson and Eddington organized two British expeditions, to the island of Pr\'incipe off the west coast of Africa and to Sobral in Brazil, which photographed the stars around the Sun.  The positions of the stars without the deflection were obtained from a second set of photographs.  Over the year the Sun moves along the sky relative to the stars, so some months before or after the eclipse the same stars are in the night sky, far from the Sun, and their light reaches the Earth without passing near it.  The astronomers photographed the same stars at night with the same telescopes and compared the two sets of photographs (Figure~\ref{fig:eclipse}).  On the eclipse photographs each star is displaced away from the Sun, by an angle that is 1.75 arcseconds at the edge of the Sun and decreases in inverse proportion to the distance from its center.  The two results that the astronomers used, converted to the edge of the Sun, were $1.61 \pm 0.30$ and $1.98 \pm 0.12$ arcseconds, both closer to 1.75 than to 0.88.  A third telescope, at Sobral, gave a value near 0.88, but its images were blurred and the astronomers discarded it.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\node[anchor=south] at (0,2.3) {At night, months apart};
+\draw (-2.6,-2.1) rectangle (2.6,2.1);
+\begin{scope}[xshift=8cm]
+\node[anchor=south] at (0,2.3) {During the eclipse};
+\draw (-2.6,-2.1) rectangle (2.6,2.1);
+\fill[gcol] (0,0) circle (0.75);
+\draw (0,0) circle (0.75);
+\node at (0,0) {Sun};
+\end{scope}
+\foreach \ang/\rad/\sh in {20/1.15/0.42, 75/1.7/0.28, 140/1.3/0.37, 200/2.0/0.24, 255/1.2/0.40, 310/1.75/0.27} {
+\fill (\ang:\rad) circle (1.8pt);
+\begin{scope}[xshift=8cm]
+\draw (\ang:\rad) circle (1.8pt);
+\fill (\ang:\rad+\sh) circle (1.8pt);
+\draw[->,tcol!80!black,thick] (\ang:\rad+0.07)--(\ang:\rad+\sh-0.07);
+\end{scope}}
+\end{tikzpicture}
+\caption{The measurement of 1919 (displacements strongly exaggerated).  Left: a photograph of a group of stars at night, when the Sun is in another part of the sky.  Right: the same stars during the eclipse, with the Sun, covered by the Moon, in front of them.  The open circles are the positions from the night photograph, and the filled circles are the positions during the eclipse.  Each star is displaced away from the Sun, and the displacement is larger for stars closer to the Sun.}
+\label{fig:eclipse}
+\end{figure}
+
+\topic{Gravitational waves}
+Another prediction of the theory is gravitational waves: ripples in spacetime that move at the speed of light and are caused by the motion of heavy objects, such as two black holes that orbit each other.  The change in the geometry therefore does not occur everywhere at the same instant, as the change of the force does in Newton's theory, which is consistent with special relativity.  Remarkably, Einstein already predicted the existence of gravitational waves in 1916.  They were first detected almost exactly one hundred years later, in September 2015 by the two detectors of the LIGO observatory, in the states of Washington and Louisiana, which recorded the waves emitted by two black holes that merged about 1.3 billion years ago \cite{ligo2016}.  Each detector has two perpendicular arms, 4 km long, with a mirror at the end of each.  Laser light travels along both arms and back, and the two returning beams are compared.  A passing wave lengthens one arm and shortens the other, and half a period later the reverse, so the light output of the detector oscillates with the wave (Figure~\ref{fig:ligo}).  We derive the waves and compute the size of the detected signal in Section~\ref{sec:waves}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\foreach \xs/\ttl/\armx/\army in {0/{no wave}/2.2/2.2, 5.4/{quarter period}/2.7/1.7, 10.8/{three quarters of a period}/1.7/2.7} {
+\begin{scope}[xshift=\xs cm]
+\node[anchor=south] at (1.1,3.3) {\ttl};
+\draw[tcol,line width=1.4pt] (-1.0,0)--(\armx,0);
+\draw[tcol,line width=1.4pt] (0,-0.8)--(0,\army);
+\draw[densely dashed] (2.2,-0.45)--(2.2,0.45);
+\draw[densely dashed] (-0.45,2.2)--(0.45,2.2);
+\draw[very thick] (\armx,-0.3)--(\armx,0.3);
+\draw[very thick] (-0.3,\army)--(0.3,\army);
+\draw[thick] (-0.22,-0.22)--(0.22,0.22);
+\fill[gcol] (-1.6,-0.2) rectangle (-1.0,0.2);
+\draw (-1.6,-0.2) rectangle (-1.0,0.2);
+\fill[ccol] (-0.25,-1.15) rectangle (0.25,-0.8);
+\draw (-0.25,-1.15) rectangle (0.25,-0.8);
+\end{scope}}
+\node[anchor=north] at (-1.3,-0.25) {laser};
+\node[anchor=west] at (0.3,-1.0) {detector};
+\node[anchor=west] at (2.3,0) {mirror};
+\node[anchor=west] at (0.5,2.2) {mirror};
+\node[anchor=south west] at (0.2,0.05) {beam splitter};
+\end{tikzpicture}
+\caption{The arms of a detector such as LIGO during the passage of a gravitational wave that arrives perpendicular to the plane of the arms (change of length strongly exaggerated).  Left: without a wave the two arms have the same length.  Middle: after a quarter of a period one arm is longer and the other is shorter.  Right: half a period later the changes are reversed.  The dashed marks are the positions of the mirrors without a wave.  The detector compares the light that returns from the two arms, and its output changes when the lengths of the arms differ.}
+\label{fig:ligo}
+\end{figure}
+
+So far we have used the word geometry without a formula.  To compute with a geometry one needs coordinates, and a rule that gives the distance between two nearby points from the differences of their coordinates.  On a sphere of radius $r_0$, with the latitude $\theta$ and the longitude $\phi$ as coordinates, the rule is
+\[
+\dd s^2 = r_0^2 \left( \dd\theta^2 + \cos^2\theta\, \dd\phi^2 \right) .
+\]
+The coefficient $\cos^2\theta$ depends on the position: the same step $\dd\phi$ in longitude is a shorter distance near the pole than on the equator.  Every geometric property of the sphere, including the approach of the two travelers who walk north, can be computed from this rule.  In special relativity the corresponding rule is Minkowski's interval, in which the coefficients are constants.  In general relativity the rule has the same form, with coefficients that vary from event to event as they do on the sphere.  The set of these coefficients is called the \emph{metric}, and all of the geometry of spacetime is computed from it.
+
+\subsection{Summary}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Newton.}  Gravity is a force between masses that acts at a distance and without delay, in a space and a time that are the same for all observers.  The theory accounts for falling bodies and for the orbits of the Moon and the planets.
+\item \emph{Special relativity.}  The speed of light is the same for all inertial observers.  Lengths, durations and which events are at the same time depend on the observer, and the interval between two events does not.  No signal is faster than light, which Newton's law of gravity does not respect.
+\item \emph{General relativity.}  By the equivalence principle, free fall cannot be distinguished locally from the absence of gravity.  Gravity is therefore not a force: it is the curvature of spacetime, and bodies in free fall follow the straightest paths.
+\item \emph{Tests.}  The theory gives the 43 arcseconds per century of the orbit of Mercury that Newton's theory leaves unexplained and the deflection of starlight by 1.75 arcseconds at the edge of the Sun, and it predicts gravitational waves, which have been detected.
+\end{itemize}
+
+\section{Spacetime and Einstein's equations}
+\label{sec:metric}
+
+\subsection{The metric as a matrix}
+\label{sec:metricmatrix}
+
+The rule for the sphere at the end of Section~\ref{sec:history} has two coordinates and two coefficients, $r_0^2$ and $r_0^2 \cos^2\theta$.  The general rule of this kind for a surface with two coordinates $x^1$ and $x^2$ is
+\[
+\dd s^2 = g_{11}\, (\dd x^1)^2 + 2 g_{12}\, \dd x^1 \dd x^2 + g_{22}\, (\dd x^2)^2 ,
+\]
+where the three coefficients can depend on the position.  For the sphere the coordinates are $x^1 = \theta$ and $x^2 = \phi$, and the coefficients are $g_{11} = r_0^2$, $g_{22} = r_0^2 \cos^2\theta$ and $g_{12} = 0$.  Note that a coefficient can depend on the coordinates themselves, as $g_{22}$ depends on $\theta$.  The radius $r_0$ is a fixed number and not a coordinate, because a point on the surface is specified by its latitude and longitude alone.  The expression is quadratic in the coordinate differences because in a small enough region of a smooth surface the theorem of Pythagoras holds.  The condition for the term with $\dd x^1 \dd x^2$ is local.  Through every point passes one line of constant $x^1$ and one line of constant $x^2$, and the coefficient $g_{12}$ at that point is zero if these two lines are perpendicular where they cross, and nonzero otherwise.  The coefficient can therefore be zero at some points of a surface and nonzero at others.  For example, in a flat plane with two straight axes that meet at an angle $\alpha$, the law of cosines gives $\dd s^2 = (\dd x^1)^2 + 2\cos\alpha\, \dd x^1 \dd x^2 + (\dd x^2)^2$, and the cross term vanishes only for $\alpha = 90^\circ$.
+
+Spacetime has four coordinates, $x^\mu = (ct, x, y, z)$, and the rule has a coefficient for every pair of coordinate differences.  The coefficients are written $g_{\mu\nu}$, and together they are the \emph{metric}:
+\[
+\dd s^2 = g_{\mu\nu}(x)\, \dd x^\mu\, \dd x^\nu ,
+\]
+which is a sum of 16 terms.  An index that appears twice in a product, once above and once below, is summed over its values, here $\mu$ and $\nu$ over $0, 1, 2, 3$.  This rule is the \emph{summation convention}, and it is used throughout.  The quantity $\dd s^2$ is the squared interval between two nearby events whose coordinates differ by $\dd x^\mu$.  The 16 coefficients can be arranged in a $4 \times 4$ matrix, with $\mu$ numbering the rows and $\nu$ the columns.  Four properties of this matrix are used throughout.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{The matrix is symmetric.}  Since $\dd x^\mu \dd x^\nu = \dd x^\nu \dd x^\mu$, the coefficients $g_{\mu\nu}$ and $g_{\nu\mu}$ multiply the same product, and only their sum appears in $\dd s^2$.  An antisymmetric part, with $g_{\mu\nu} = -g_{\nu\mu}$, would cancel in every interval and would have no measurable consequence.  The metric is therefore defined with $g_{\mu\nu} = g_{\nu\mu}$.
+\item \emph{It has 10 independent entries}: the 4 on the diagonal and the 6 above the diagonal, which are equal to the 6 below it.
+\item \emph{The off-diagonal entries are the cross terms.}  As for the two axes in the plane, an entry such as $g_{12}$ is nonzero when the corresponding coordinate lines are not perpendicular.  An entry that mixes time and space, such as $g_{01}$, is nonzero for example in coordinates that rotate with the Earth.  By the symmetry, each cross term appears twice in the sum, which is the factor 2 in the formula for the surface.
+\item \emph{The entries are functions of the spacetime event $x$.}  Here $x$ without an index stands for all four coordinates $x^\mu$ of the event, that is, for a place and a time.  The rule that converts coordinate differences into intervals can be different at different events, as the coefficient $\cos^2\theta$ is different at different latitudes on the sphere.  For example, near the Earth the coefficient of $c^2 \dd t^2$ is $-(1 + 2\Phi/c^2)$, where $\Phi$ is the Newtonian gravitational potential, which increases with height (Section~\ref{sec:newtonian}).  Its dependence on height is the difference in clock rates derived in Section~\ref{sec:history}.  A dependence on $x$ can also be due only to the choice of coordinates, which is the subject of Section~\ref{sec:diffeo}.
+\end{itemize}
+
+\topic{Example: the Minkowski metric}
+The simplest example is special relativity.  Its interval, $\dd s^2 = -c^2 \dd t^2 + \dd x^2 + \dd y^2 + \dd z^2$, has constant coefficients and no cross terms, so with $\dd x^0 = c\, \dd t$ the metric is the same diagonal matrix at every event:
+\[
+g_{\mu\nu} = \eta_{\mu\nu} =
+\begin{pmatrix}
+-1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{pmatrix} .
+\]
+This is the metric of flat spacetime, the spacetime without gravity.  Textbooks differ in how they write it: some use the opposite overall sign, with $+1$ for time and $-1$ for space, and some use $t$ in place of $ct$ as the time coordinate, which puts $-c^2$ in the first entry.  These are conventions.  The physical content is in $\dd s^2$, that is, in which pairs of events a light ray connects and in what clocks and rulers measure between events, and it is the same in every convention.  Figure~\ref{fig:interval} shows the computation of the interval for three pairs of events.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.8,font=\small,>={Stealth[length=2mm]}]
+\draw[->] (-0.6,0)--(6.6,0) node[right]{$x$};
+\draw[->] (0,-0.6)--(0,6.4) node[above]{$ct$};
+\foreach \k in {1,...,5} {\draw (\k,0.08)--(\k,-0.08) node[below]{\k}; \draw (0.08,\k)--(-0.08,\k) node[left]{\k};}
+\draw[dashed,gray] (0,0)--(6,6);
+\node[gray,anchor=west] at (5.3,6.0) {light ray};
+\fill (0,0) circle (2pt);
+\node[anchor=north east] at (0,0) {$O$};
+% timelike
+\draw[dotted] (3,0)--(3,5)--(0,5);
+\draw[->,thick,ccol!70!black] (0,0)--(3,5);
+\fill (3,5) circle (2pt);
+\node[anchor=south] at (3,5.1) {$A$};
+% lightlike
+\draw[->,thick,tcol!80!black] (0,0)--(4,4);
+\fill (4,4) circle (2pt);
+\node[anchor=west] at (4.15,3.95) {$B$};
+% spacelike
+\draw[dotted] (5,0)--(5,3)--(0,3);
+\draw[->,thick] (0,0)--(5,3);
+\fill (5,3) circle (2pt);
+\node[anchor=west] at (5.1,3) {$C$};
+\node[anchor=west,align=left] at (8.0,4.8) {$O \to A$:\quad $c\,\Delta t = 5$, $\Delta x = 3$,\quad $\Delta s^2 = -5^2 + 3^2 = -16$};
+\node[anchor=west,align=left] at (8.0,3.4) {$O \to B$:\quad $c\,\Delta t = 4$, $\Delta x = 4$,\quad $\Delta s^2 = -4^2 + 4^2 = 0$};
+\node[anchor=west,align=left] at (8.0,2.0) {$O \to C$:\quad $c\,\Delta t = 3$, $\Delta x = 5$,\quad $\Delta s^2 = -3^2 + 5^2 = +16$};
+\end{tikzpicture}
+\caption{A spacetime diagram with the position $x$ on the horizontal axis and the time, multiplied by $c$, on the vertical axis, in the same unit of length.  A light ray is a line at $45^\circ$.  The interval between the event $O$ and each of the events $A$, $B$ and $C$ is computed from the differences of the coordinates, with a minus sign for the time: $\Delta s^2 = -(c\,\Delta t)^2 + \Delta x^2$.  A body moving at constant speed below $c$ can travel from $O$ to $A$, a light ray travels from $O$ to $B$, and neither a body nor a light ray can travel from $O$ to $C$.}
+\label{fig:interval}
+\end{figure}
+
+\topic{Example: the metric near the Earth}
+The second example is the metric near the Earth, which is derived in Section~\ref{sec:newtonian}.  It is also diagonal, and its entries depend on the position through the Newtonian potential $\Phi = -GM/r$, where $M$ is the mass of the Earth and $r = \sqrt{x^2 + y^2 + z^2}$ is the distance from its center.  The entries therefore depend on the three space coordinates and not on the time:
+\[
+g_{\mu\nu}(x, y, z) =
+\begin{pmatrix}
+-(1 + 2\Phi/c^2) & 0 & 0 & 0 \\
+0 & 1 - 2\Phi/c^2 & 0 & 0 \\
+0 & 0 & 1 - 2\Phi/c^2 & 0 \\
+0 & 0 & 0 & 1 - 2\Phi/c^2
+\end{pmatrix} .
+\]
+At the surface of the Earth $2\Phi/c^2 = -1.4 \times 10^{-9}$, so the entries differ from those of $\eta_{\mu\nu}$ by about one part in a billion.  For a clock at rest, $\dd x = \dd y = \dd z = 0$ and the interval is $\dd s^2 = -(1 + 2\Phi/c^2)\, c^2 \dd t^2$.  The time shown by the clock is $\sqrt{-\dd s^2}/c$, which is $(1 + \Phi/c^2)\, \dd t$ to first order.  A clock at a height $h$ above another is at a potential higher by $gh$, so it runs faster by the fraction $gh/c^2$, the result obtained from the equivalence principle in Section~\ref{sec:history}.
+
+In the convention used here, the sign of $\dd s^2$ classifies the separation of two nearby events:
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $\dd s^2 < 0$ (timelike): a massive body can travel between the two events.  A clock carried along measures the proper time $\dd\tau = \sqrt{-\dd s^2}/c$.
+\item $\dd s^2 = 0$ (null): a light ray connects the two events.
+\item $\dd s^2 > 0$ (spacelike): no signal connects them, and $\sqrt{\dd s^2}$ is a distance.
+\end{itemize}
+Example: a clock moving with speed $v$ along $x$ has $\dd x = v\, \dd t$, so $\dd\tau = \dd t \sqrt{1 - v^2/c^2}$, the time dilation of special relativity.
+
+\topic{Worldlines}
+A body is at one place at each instant, so its history is a sequence of events, which form a curve in spacetime.  This curve is called the \emph{worldline} of the body.  Any two nearby events on the worldline of a massive body are timelike separated, and the sum of the proper times $\dd\tau$ between them, from a chosen starting event, is the time $\tau$ shown by a clock that the body carries.  The worldline is described by giving the four coordinates of the body as functions of this time, $x^\mu(\tau)$: the functions state where and when the body is when its own clock shows $\tau$.  Figure~\ref{fig:worldline} shows three worldlines in flat spacetime.  A body at rest at $x = x_0$ has the worldline $ct(\tau) = c\tau$, $x(\tau) = x_0$, a vertical line in the diagram.  A body that moves at the constant speed $v$ has the worldline $ct(\tau) = \gamma c \tau$, $x(\tau) = \gamma v \tau$ with $\gamma = 1/\sqrt{1 - v^2/c^2}$, a straight line tilted from the vertical.  The worldline of an accelerating body is curved.  Since no body reaches the speed $c$, a worldline is at every event closer to the vertical than the line of a light ray.  The derivatives $\dd x^\mu/\dd\tau$ are the rates at which the coordinates change per unit of proper time, and they are the components of the velocity of the body in spacetime.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.8,font=\small,>={Stealth[length=2mm]}]
+\draw[->] (-0.6,0)--(10.2,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,5.6) node[above]{$ct$};
+\draw[dashed,gray] (0,0)--(5.2,5.2);
+\node[gray,anchor=west] at (5.25,5.2) {light ray};
+% at rest
+\draw[thick,ccol!60!black] (1.9,0)--(1.9,5.2);
+\foreach \k in {0,...,5} {\fill[ccol!60!black] (1.9,\k) circle (1.8pt);}
+\node[anchor=east] at (1.8,3.5) {at rest};
+\node[anchor=east,fill=white,inner sep=1.5pt] at (1.75,1.0) {$\tau = 1$};
+\node[anchor=east,fill=white,inner sep=1.5pt] at (1.75,2.0) {$\tau = 2$};
+% constant speed 0.6c, gamma = 1.25
+\draw[thick,tcol!80!black] (3,0)--(6.12,5.2);
+\foreach \k in {0,...,4} {\fill[tcol!80!black] ({3+0.75*\k},{1.25*\k}) circle (1.8pt);}
+\node[anchor=west] at (3.9,1.2) {$\tau = 1$};
+\node[anchor=west] at (4.65,2.45) {$\tau = 2$};
+\node[anchor=west] at (5.5,3.7) {constant speed};
+% constant proper acceleration: x = 6.6 + 2 (cosh(tau/2) - 1), ct = 2 sinh(tau/2)
+\draw[thick] plot[domain=0:1.6,samples=40] ({6.6+2*(cosh(\x)-1)},{2*sinh(\x)});
+\foreach \k in {0,0.5,1,1.5} {\fill ({6.6+2*(cosh(\k)-1)},{2*sinh(\k)}) circle (1.6pt);}
+\node[anchor=west] at (8.1,1.9) {accelerating};
+\end{tikzpicture}
+\caption{Worldlines of three bodies in a spacetime diagram.  The dots on each worldline are the events at which the clock carried by the body shows $\tau = 0, 1, 2, \dots$, in a common unit.  For the body at rest the dots are one unit of $ct$ apart.  For the body that moves at $0.6\, c$ they are 1.25 units of $ct$ apart, which is the time dilation.  The worldline of the accelerating body is curved, and it stays closer to the vertical than the line of a light ray.}
+\label{fig:worldline}
+\end{figure}
+
+\topic{Light cones}
+The null directions at an event form its \emph{light cone}.  The light cones determine which events can influence which, and this is called the causal structure.  Two constructions from the causal structure are used later (Figure~\ref{fig:diamond}).  A \emph{null surface} is a surface made of light rays, such as the light cone of an event.  A \emph{causal diamond} is defined by two events $p$ and $q$, with $q$ in the future of $p$: it is the set of events that $p$ can influence and that can influence $q$.  It is the region accessible to an experiment that starts at $p$ and ends at $q$.  Its boundary consists of the future light cone of $p$ and the past light cone of $q$, and the two cones intersect in a two-dimensional surface called the \emph{corner}.  In flat spacetime, if a clock at rest measures a time $T$ between $p$ and $q$, the corner is a sphere of radius $cT/2$: for $T = 2$ s the radius is $3.0 \times 10^8$ m.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small]
+% left: light cone
+\begin{scope}
+\draw[->,gray] (-2.1,0)--(2.1,0) node[right,black]{$x$};
+\draw[->,gray] (0,-1.9)--(0,2.2) node[above,black]{$ct$};
+\fill[ccol,opacity=0.5] (0,0)--(-1.7,1.7)--(1.7,1.7)--cycle;
+\fill[gcol,opacity=0.7] (0,0)--(-1.7,-1.7)--(1.7,-1.7)--cycle;
+\draw[thick] (-1.7,-1.7)--(1.7,1.7);
+\draw[thick] (-1.7,1.7)--(1.7,-1.7);
+\fill (0,0) circle (1.8pt);
+\node at (0,1.3) {future};
+\node at (0,-1.3) {past};
+\node at (-1.45,0.3) {spacelike};
+\node at (1.45,0.3) {spacelike};
+\node[anchor=west] at (1.75,1.7) {null};
+\node[anchor=west] at (1.75,-1.7) {null};
+\end{scope}
+% right: causal diamond
+\begin{scope}[xshift=7cm]
+\draw[->,gray] (-2.4,-1.6)--(2.4,-1.6) node[right,black]{$x$};
+\draw[->,gray] (-2.4,-1.6)--(-2.4,2.2) node[above,black]{$ct$};
+\fill[tcol,opacity=0.35] (0,-1.5)--(1.6,0.1)--(0,1.7)--(-1.6,0.1)--cycle;
+\draw[thick] (0,-1.5)--(1.6,0.1)--(0,1.7)--(-1.6,0.1)--cycle;
+\fill (0,-1.5) circle (1.8pt) node[below]{$p$};
+\fill (0,1.7) circle (1.8pt) node[above]{$q$};
+\fill (1.6,0.1) circle (1.8pt) node[right,xshift=1mm]{corner};
+\fill (-1.6,0.1) circle (1.8pt) node[left,xshift=-1.5mm]{corner};
+\draw[dashed] (0,-1.5)--(0,1.7);
+\node[align=center] at (-0.75,0.75) {clock\\time $T$};
+\draw[<->] (0,0.1)--(1.6,0.1);
+\node at (0.8,-0.15) {$cT/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the light cone of an event, with one space dimension shown.  Right: the causal diamond of two events $p$ and $q$.  The corner appears as two points; in four dimensions it is a sphere.}
+\label{fig:diamond}
+\end{figure}
+
+\subsection{One geometry, many matrices}
+\label{sec:diffeo}
+
+\topic{Example: the plane in Cartesian and polar coordinates}
+The entries of the metric depend on the coordinates used, but the geometry does not.  For the flat plane in Cartesian coordinates $(x, y)$ the distance is $\dd s^2 = \dd x^2 + \dd y^2$.  In polar coordinates, $x = r\cos\theta$ and $y = r\sin\theta$, the same distance is $\dd s^2 = \dd r^2 + r^2 \dd\theta^2$ (Figure~\ref{fig:grids}):
+\[
+g_{\text{Cartesian}} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix},
+\qquad
+g_{\text{polar}} = \begin{pmatrix} 1 & 0 \\ 0 & r^2 \end{pmatrix}.
+\]
+The two matrices are related by the rule $g' = J^\top g\, J$, where $J$ is the matrix of partial derivatives of the old coordinates with respect to the new ones, called the \emph{Jacobian matrix}:
+\[
+J = \begin{pmatrix} \partial x/\partial r & \partial x/\partial\theta \\ \partial y/\partial r & \partial y/\partial\theta \end{pmatrix}
+= \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix},
+\qquad
+J^\top \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} J
+= \begin{pmatrix} 1 & 0 \\ 0 & r^2 \end{pmatrix}.
+\]
+The second matrix has an entry that depends on position and vanishes at $r = 0$, but it is the metric of the same flat plane.  The entry $g_{\theta\theta} = r^2$ and its zero at the origin are properties of the coordinates.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\begin{scope}
+\clip (-0.05,-0.05) rectangle (3.65,3.05);
+\foreach \x in {0,0.6,...,3.7} \draw[gray!60] (\x,0)--(\x,3);
+\foreach \y in {0,0.6,...,3.1} \draw[gray!60] (0,\y)--(3.6,\y);
+\end{scope}
+\draw[->] (0,0)--(3.9,0) node[right]{$x$};
+\draw[->] (0,0)--(0,3.3) node[above]{$y$};
+\draw[dashed] (1.8,1.2)--(2.4,1.2) node[midway,below]{$\dd x$};
+\draw[dashed] (2.4,1.2)--(2.4,2.4) node[midway,right]{$\dd y$};
+\draw[very thick,tcol!80!black] (1.8,1.2)--(2.4,2.4) node[midway,left=2pt,black,fill=white,inner sep=1pt]{$\dd s$};
+\fill (1.8,1.2) circle (1.6pt); \fill (2.4,2.4) circle (1.6pt);
+\node at (1.8,-0.75) {$\dd s^2 = \dd x^2 + \dd y^2$};
+\begin{scope}[xshift=7cm]
+\begin{scope}
+\clip (-0.05,-0.05) rectangle (3.65,3.05);
+\foreach \r in {0.6,1.2,...,4.9} \draw[gray!60] (\r,0) arc (0:90:\r);
+\foreach \a in {0,15,...,90} \draw[gray!60] (0,0)--(\a:5);
+\end{scope}
+\draw[->] (0,0)--(3.9,0) node[right]{$x$};
+\draw[->] (0,0)--(0,3.3) node[above]{$y$};
+% P=(1.8,1.2): r=2.163, th=33.69 ; Q=(2.4,2.4): r=3.394, th=45
+\draw[dashed] (33.69:2.163)--(33.69:3.394) node[midway,below right,inner sep=1pt]{$\dd r$};
+\draw[dashed] (33.69:3.394) arc (33.69:45:3.394);
+\node at (2.95,2.45) {$r\,\dd\theta$};
+\draw[very thick,tcol!80!black] (1.8,1.2)--(2.4,2.4) node[midway,left,black]{$\dd s$};
+\fill (1.8,1.2) circle (1.6pt); \fill (2.4,2.4) circle (1.6pt);
+\node at (1.8,-0.75) {$\dd s^2 = \dd r^2 + r^2 \dd\theta^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{The same two points of the flat plane, and the same distance $\dd s$ between them, in Cartesian coordinates (left) and in polar coordinates (right).  The coordinate lines and the entries of the metric are different, and the distance is the same.  The step is drawn large for visibility; the formulas hold for small steps.}
+\label{fig:grids}
+\end{figure}
+
+\topic{Example: the metric near the Earth in spherical coordinates}
+The second example is the metric near the Earth of Section~\ref{sec:metricmatrix}, which was written there in the coordinates $(ct, x, y, z)$.  In spherical coordinates $(ct, r, \theta, \phi)$, with the angle $\theta$ measured from the north pole, the same metric is again diagonal, with the entries
+\[
+g_{00} = -\left( 1 + \frac{2\Phi}{c^2} \right) , \qquad
+g_{rr} = 1 - \frac{2\Phi}{c^2} , \qquad
+g_{\theta\theta} = \left( 1 - \frac{2\Phi}{c^2} \right) r^2 , \qquad
+g_{\phi\phi} = \left( 1 - \frac{2\Phi}{c^2} \right) r^2 \sin^2\theta .
+\]
+The potential now depends on the single coordinate $r$, and the angular entries have acquired the factors $r^2$ and $r^2 \sin^2\theta$, which are the coefficients of the sphere of Section~\ref{sec:history} with the angle measured from the pole.  The two matrices are different, but they describe the same geometry: every interval computed from one is equal to the interval computed from the other.
+
+\topic{Diffeomorphism invariance}
+The two examples are cases of a general property of general relativity.  The four spacetime coordinates can be replaced by any four smooth functions of them.  Under such a change the entries of the metric change by the rule $g' = J^\top g\, J$, with $J$ now a $4 \times 4$ matrix, and the geometry does not change: every interval between two events, and therefore every reading of a clock or a ruler, is the same when computed in the old coordinates and in the new ones.  Smooth changes of coordinates are called \emph{diffeomorphisms}.  In plain language, a diffeomorphism is a relabeling of the events of spacetime, in which every event receives one new set of four numbers, nearby events receive nearby numbers, and the old numbers can be recovered from the new ones.
+
+Two metrics related by a diffeomorphism are the same physical spacetime, in the same way that two vector potentials related by a gauge transformation are the same electromagnetic field.  Coordinates are therefore labels with no physical meaning, and a statement such as ``the value of the field at the point with coordinates $(3, 0, 0, 0)$'' has no physical content until one says how that point is identified physically.  This property of general relativity is called \emph{diffeomorphism invariance}, and it is the source of the conceptual obstacles to quantization described in Section~\ref{sec:background}.
+
+\subsection{Curvature on a sphere}
+\label{sec:curvature}
+
+The two travelers of Section~\ref{sec:history}, who start side by side on a sphere and walk straight ahead, approach each other, and on a plane they would stay the same distance apart.  The property of the sphere that causes the difference is its \emph{curvature}, and it can be defined with triangles.  On a plane the angles of a triangle add up to $180^\circ$.  On a sphere of radius $r_0$, consider the triangle whose corners are the north pole and two points on the equator a quarter of the circumference apart, and whose sides are arcs of great circles.  It has three right angles, which add up to $270^\circ$ (Figure~\ref{fig:triangle}).  The amount by which the sum of the angles of a triangle exceeds $180^\circ$ is called the \emph{angle excess}, and it is $90^\circ$ for this triangle.  For every triangle on the sphere whose sides are straightest paths, the angle excess, measured in radians, is equal to the area of the triangle divided by $r_0^2$.  For the triangle above the area is one eighth of the area $4\pi r_0^2$ of the sphere, and $(\pi r_0^2/2)/r_0^2 = \pi/2$, which is $90^\circ$.  The curvature $K$ of a surface at a point is defined as the angle excess of a small triangle around the point (the sum of its angles minus $180^\circ$, in radians), divided by the area of the triangle.  It is $K = 1/r_0^2$ at every point of the sphere and zero at every point of the plane.  Where the curvature is the same at every point, as on the sphere, it follows from the definition that the angle excess of a triangle of any size is the curvature multiplied by the area of the triangle.  For the triangle with three right angles this is $(1/r_0^2)(\pi r_0^2/2) = \pi/2$ radians, or $90^\circ$, so the angles add up to $180^\circ + 90^\circ = 270^\circ$.  A triangle that covers one hundredth of this area has an excess of $0.9^\circ$, and on the plane, where the curvature is zero, every triangle has $180^\circ$.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\begin{scope}
+\draw[thick,fill=gcol!50] (0,-1.3)--(3,-1.3)--(1.5,1.3)--cycle;
+\node at (0.42,-1.1) {$60^\circ$};
+\node at (2.58,-1.1) {$60^\circ$};
+\node at (1.5,0.75) {$60^\circ$};
+\node[align=center] at (1.5,-2.0) {plane: $180^\circ$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\def\rr{1.8}\def\bb{20}
+\draw[thick] (0,0) circle (\rr);
+\draw[gray,dashed] plot[domain=-90:90,samples=40] ({\rr*sin(\x)},{\rr*cos(\x)*sin(\bb)});
+\draw[gray] plot[domain=-90:90,samples=40] ({\rr*sin(\x)},{-\rr*cos(\x)*sin(\bb)});
+\fill[tcol,opacity=0.35]
+ plot[domain=0:90,samples=30] ({\rr*cos(\x)*sin(-45)},{\rr*(sin(\x)*cos(\bb)-cos(\x)*cos(-45)*sin(\bb))})
+ -- plot[domain=90:0,samples=30] ({\rr*cos(\x)*sin(45)},{\rr*(sin(\x)*cos(\bb)-cos(\x)*cos(45)*sin(\bb))})
+ -- plot[domain=45:-45,samples=30] ({\rr*sin(\x)},{-\rr*cos(\x)*sin(\bb)}) -- cycle;
+\foreach \l in {-45,45}
+\draw[thick] plot[domain=0:90,samples=30] ({\rr*cos(\x)*sin(\l)},{\rr*(sin(\x)*cos(\bb)-cos(\x)*cos(\l)*sin(\bb))});
+\draw[thick] plot[domain=-45:45,samples=30] ({\rr*sin(\x)},{-\rr*cos(\x)*sin(\bb)});
+\node at (0,1.25) {$90^\circ$};
+\node at (-0.83,-0.22) {$90^\circ$};
+\node at (0.83,-0.22) {$90^\circ$};
+\node[align=center] at (0,-2.2) {sphere: $270^\circ$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: on a plane the angles of a triangle add up to $180^\circ$.  Right: on a sphere, the triangle with corners at the north pole and at two points of the equator a quarter of the circumference apart has three right angles.  Its angle excess of $90^\circ$ is equal to its area divided by $r_0^2$.}
+\label{fig:triangle}
+\end{figure}
+
+\topic{Christoffel symbols}
+The curvature can be computed from the metric, but in most cases it cannot be read off from the entries, and a derivation is required.  For example, the metric of the flat plane in polar coordinates (Section~\ref{sec:diffeo}) has the entry $r^2$, which depends on the position, although the curvature of the plane is zero.  The curvature is computed from the first and second derivatives of the entries, and the result is the same in every coordinate system.  We carry out the computation for the sphere of radius $r_0$ with coordinates $(\theta, \phi)$, where $\theta$ is now the angle from the north pole, not the latitude, so that the equator is at $\theta = \pi/2$:
+\[
+\dd s^2 = r_0^2\, \dd\theta^2 + r_0^2 \sin^2\!\theta\, \dd\phi^2,
+\qquad
+g = \begin{pmatrix} r_0^2 & 0 \\ 0 & r_0^2 \sin^2\!\theta \end{pmatrix}.
+\]
+The first step is the \emph{Christoffel symbols}, which are built from first derivatives of the metric:
+\[
+\Gamma^a_{bc} = \tfrac12\, g^{ad} \left( \partial_b g_{dc} + \partial_c g_{db} - \partial_d g_{bc} \right).
+\]
+Each of the indices $a$, $b$, $c$ takes the values $\theta$ and $\phi$, the index $d$ is summed over both values, and $\partial_b$ is the partial derivative with respect to the coordinate $x^b$.  The quantity $g^{ad}$, with upper indices, is the inverse of the matrix $g$.  The metric lowers an index, $v_a = g_{ab} v^b$, and the inverse raises one, $v^a = g^{ab} v_b$.  With the flat metric of spacetime this gives $v_0 = -v^0$ and $v_i = v^i$.  For a diagonal matrix the inverse has the inverse entries on the diagonal:
+\[
+g^{-1} = \begin{pmatrix} g^{\theta\theta} & g^{\theta\phi} \\ g^{\phi\theta} & g^{\phi\phi} \end{pmatrix}
+= \begin{pmatrix} 1/r_0^2 & 0 \\ 0 & 1/(r_0^2 \sin^2\!\theta) \end{pmatrix}.
+\]
+Only $g_{\phi\phi}$ depends on a coordinate, through $\partial_\theta g_{\phi\phi} = 2r_0^2 \sin\theta\cos\theta$, so a symbol is nonzero only if this derivative appears in it:
+\[
+\Gamma^\theta_{\phi\phi} = -\tfrac12\, g^{\theta\theta}\, \partial_\theta g_{\phi\phi} = -\sin\theta\cos\theta,
+\qquad
+\Gamma^\phi_{\theta\phi} = \Gamma^\phi_{\phi\theta} = \tfrac12\, g^{\phi\phi}\, \partial_\theta g_{\phi\phi} = \cot\theta .
+\]
+There are $2 \times 2 \times 2 = 8$ symbols.  They can be arranged in two matrices, one for each value of the upper index, with the first lower index numbering the rows and the second the columns, both in the order $\theta$, $\phi$:
+\[
+\Gamma^\theta_{bc} =
+\begin{pmatrix} \Gamma^\theta_{\theta\theta} & \Gamma^\theta_{\theta\phi} \\ \Gamma^\theta_{\phi\theta} & \Gamma^\theta_{\phi\phi} \end{pmatrix}
+= \begin{pmatrix} 0 & 0 \\ 0 & -\sin\theta\cos\theta \end{pmatrix},
+\qquad
+\Gamma^\phi_{bc} =
+\begin{pmatrix} \Gamma^\phi_{\theta\theta} & \Gamma^\phi_{\theta\phi} \\ \Gamma^\phi_{\phi\theta} & \Gamma^\phi_{\phi\phi} \end{pmatrix}
+= \begin{pmatrix} 0 & \cot\theta \\ \cot\theta & 0 \end{pmatrix}.
+\]
+Both matrices are symmetric, because the formula is symmetric in the two lower indices, so 6 of the 8 symbols are independent.
+
+\topic{Geodesics}
+The Christoffel symbols are needed to state, in arbitrary coordinates, that a path is straight.  A path on a surface is described by giving each of the two coordinates of the moving point as a function of the distance $\tau$ traveled along the path.  As in Section~\ref{sec:metricmatrix}, we write $x^1$ and $x^2$ for the two coordinates, whichever they are, and $x^a$ with $a = 1, 2$ for both together.  A path is then the pair of functions $x^a(\tau)$, in the same way as a worldline is the four functions $x^\mu(\tau)$ of the proper time.  On the sphere $x^1 = \theta$ and $x^2 = \phi$, and for example the equator, traversed eastward, is the path $\theta(\tau) = \pi/2$, $\phi(\tau) = \tau/r_0$.  On the plane in Cartesian coordinates $x^1$ and $x^2$ are the usual $x$ and $y$.  The derivatives $\dd x^a/\dd\tau$ are the rates at which the coordinates change along the path, and they are the components of the velocity.  A straight line on the plane in Cartesian coordinates is $x(\tau) = x_0 + u\,\tau$, $y(\tau) = y_0 + w\,\tau$ with constants $x_0, y_0, u, w$.  Its velocity $(u, w)$ is constant, so both second derivatives vanish, which in the general notation is $\dd^2 x^a/\dd\tau^2 = 0$.  In other coordinates this is not the condition for a straight path, because the directions of the coordinate lines may change from point to point, while the path itself is perfectly straight.  For example, along a straight line on the plane that does not pass through the origin, the polar coordinate $r$ first decreases and then increases, so $\dd^2 r/\dd\tau^2$ is not zero, although the direction of the line does not change.
+
+The Christoffel symbols are the rates at which the coordinate directions change from point to point, and with them the condition for a straight path in arbitrary coordinates is
+\[
+\frac{\dd^2 x^a}{\dd\tau^2} + \Gamma^a_{bc}\, \frac{\dd x^b}{\dd\tau} \frac{\dd x^c}{\dd\tau} = 0 ,
+\]
+which is called the \emph{geodesic equation}.  The first term is the rate of change of the velocity components.  In Cartesian coordinates the Christoffel symbols are zero, and the equation reduces to just the first term, $\dd^2 x^a/\dd\tau^2 = 0$.  On a curved surface the same equation is the definition of a straight path: its solutions are the paths that turn neither left nor right within the surface.  They are called \emph{geodesics}, and they are the straightest paths of Section~\ref{sec:history}.
+On the sphere the equator $\theta = \pi/2$, traversed at constant $\dd\phi/\dd\tau$, is a solution, because $\Gamma^\theta_{\phi\phi} = 0$ there.  The geodesics of the sphere are the great circles.  Two geodesics that start parallel show the difference between a flat and a curved surface (Figure~\ref{fig:geodesics}).  On the plane, two parallel straight lines keep their distance.  On the sphere, two great circles that leave the equator toward the north at the distance $d_0$ from each other are parallel at the start.  After each has covered the distance $s$, their distance, measured along the circle of latitude, is $d_0 \cos(s/r_0)$, and they meet at the north pole.  In spacetime, the geodesics are the worldlines $x^\mu(\tau)$ of bodies in free fall (Section~\ref{sec:metricmatrix}), and $\tau$ is the proper time of the body.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+% plane
+\draw[gray] (0,0) -- (3.4,0) -- (4.2,3.2) -- (0.8,3.2) -- cycle;
+\draw[->, mcol, thick] (1.5,0.5) -- (2.0,2.8);
+\draw[->, mcol, thick] (2.5,0.5) -- (3.0,2.8);
+\draw[<->, ecol] (1.5,0.5) -- (2.5,0.5);
+\node[ecol, below] at (2.0,0.5) {$d_0$};
+\draw[<->, ecol] (1.89,2.3) -- (2.89,2.3);
+\node[ecol, above] at (2.39,2.3) {$d_0$};
+\node[below] at (2.1,-0.15) {plane: the distance stays $d_0$};
+% sphere: radius 1.7, viewed from 20 degrees above the equator
+\begin{scope}[shift={(8.2,1.45)}]
+\def\R{1.7}
+\draw[gray] (0,0) circle (\R);
+\draw[gray, domain=-90:90, samples=60, smooth] plot ({\R*sin(\x)}, {-\R*cos(\x)*sin(20)});
+\draw[gray, dashed, domain=90:270, samples=60, smooth] plot ({\R*sin(\x)}, {-\R*cos(\x)*sin(20)});
+\foreach \f in {-20,20}
+  \draw[mcol, thick, domain=0:90, samples=60, smooth] plot ({\R*cos(\x)*sin(\f)}, {\R*(sin(\x)*cos(20) - cos(\x)*cos(\f)*sin(20))});
+\foreach \f in {-20,20}
+  \draw[->, mcol, thick, domain=0:25, samples=20, smooth] plot ({\R*cos(\x)*sin(\f)}, {\R*(sin(\x)*cos(20) - cos(\x)*cos(\f)*sin(20))});
+\draw[ecol, thick, domain=-20:20, samples=20, smooth] plot ({\R*sin(\x)}, {-\R*cos(\x)*sin(20)});
+\node[ecol, below] at (0,{-\R*sin(20)-0.02}) {$d_0$};
+\draw[ecol, thick, domain=-20:20, samples=20, smooth] plot ({\R*cos(50)*sin(\x)}, {\R*(sin(50)*cos(20) - cos(50)*cos(\x)*sin(20))});
+\draw[ecol] ({\R*cos(50)*sin(20)},{\R*(sin(50)*cos(20) - cos(50)*cos(20)*sin(20))}) -- (2.1,1.0);
+\node[ecol, right] at (2.1,1.0) {$d_0 \cos(s/r_0)$};
+\fill (0,{\R*cos(20)}) circle (1.2pt);
+\draw (0,{\R*cos(20)}) -- (-1.0,2.05);
+\node[left] at (-1.0,2.05) {north pole};
+\node[gray, left] at ({-\R-0.05},{-0.25}) {equator};
+\node[below] at (0,{-\R-0.15}) {sphere: the distance shrinks to zero};
+\end{scope}
+\end{tikzpicture}
+\caption{Two geodesics that start parallel.  On the plane they keep the distance $d_0$.  On a sphere of radius $r_0$, two great circles that leave the equator toward the north are at the distance $d_0 \cos(s/r_0)$ after the distance $s$, and they meet at the north pole.}
+\label{fig:geodesics}
+\end{figure}
+
+\topic{Riemann tensor}
+The Christoffel symbols are not yet the curvature: they can be nonzero for a flat geometry, as shown below for the plane in polar coordinates.  The quantity that contains the curvature is the \emph{Riemann tensor}, built from derivatives and products of Christoffel symbols:
+\[
+R^a{}_{bcd} = \partial_c \Gamma^a_{bd} - \partial_d \Gamma^a_{bc} + \Gamma^a_{ce} \Gamma^e_{bd} - \Gamma^a_{de} \Gamma^e_{bc} .
+\]
+In two dimensions it has one independent component, which for the sphere is
+\[
+R^\theta{}_{\phi\theta\phi} = \partial_\theta \Gamma^\theta_{\phi\phi} - \Gamma^\theta_{\phi\phi}\, \Gamma^\phi_{\theta\phi}
+= -(\cos^2\!\theta - \sin^2\!\theta) + \sin\theta\cos\theta \cot\theta = \sin^2\!\theta .
+\]
+This component is the curvature $K$ defined above with triangles, multiplied by an entry of the metric: $R^\theta{}_{\phi\theta\phi} = K\, g_{\phi\phi}$.  With $g_{\phi\phi} = r_0^2 \sin^2\!\theta$ this gives $K = 1/r_0^2$, the value obtained from the triangle with three right angles.  The component itself depends on the coordinates through $g_{\phi\phi}$, and two further steps remove this dependence.  Summing over the first and third index gives the \emph{Ricci tensor} $R_{bd} = R^a{}_{bad}$, here $R_{\theta\theta} = 1$ and $R_{\phi\phi} = \sin^2\!\theta$.  Contracting with the inverse metric gives the \emph{Ricci scalar}:
+\[
+R = g^{\theta\theta} R_{\theta\theta} + g^{\phi\phi} R_{\phi\phi} = \frac{1}{r_0^2} + \frac{1}{r_0^2} = \frac{2}{r_0^2} .
+\]
+The result is a number that does not depend on $\theta$ or $\phi$, as expected for a sphere, and it goes to zero as the sphere becomes large.  It is twice the curvature of the triangles: for every surface $R = 2K$.  The Ricci scalar is therefore twice the curvature, computed from the metric, and it has the same value in every coordinate system.  On the sphere $K$ and $R$ are the same at every point.  In general they are functions of the position: the surface of an egg is curved more strongly at its ends than at its middle (Figure~\ref{fig:eggcurv}).  In more than two dimensions a small triangle at a point can also be oriented in different ways, and there is one curvature $K$ for every orientation, that is, for every two-dimensional plane through the point.  In three dimensions there are three mutually perpendicular planes at a point, those of the coordinate pairs $(x, y)$, $(x, z)$ and $(y, z)$, and in four dimensions there are six.  The Riemann tensor contains the curvatures of all planes through the point, including the tilted ones, and the Ricci scalar is twice the sum of the curvatures of the mutually perpendicular planes.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+% plane
+\fill[gcol!50] (-2.2,-0.6)--(0.8,-0.6)--(1.8,0.6)--(-1.2,0.6)--cycle;
+\draw (-2.2,-0.6)--(0.8,-0.6)--(1.8,0.6)--(-1.2,0.6)--cycle;
+\fill (-0.9,0.1) circle (2pt);
+\fill (0.6,-0.2) circle (2pt);
+\node[anchor=south] at (-0.9,0.15) {$0$};
+\node[anchor=south] at (0.6,-0.15) {$0$};
+\node at (-0.2,-2.1) {plane: $K = 0$};
+% sphere
+\begin{scope}[xshift=5.4cm]
+\fill[gcol!50] (0,0) circle (1.2);
+\draw (0,0) circle (1.2);
+\draw[gray,dashed] (-1.2,0) arc (180:0:1.2 and 0.3);
+\draw[gray] (-1.2,0) arc (180:360:1.2 and 0.3);
+\fill (0.4,0.9) circle (2pt);
+\fill (0.3,-0.29) circle (2pt);
+\node[anchor=north] at (0.4,0.85) {$1/r_0^2$};
+\node[anchor=north] at (0.3,-0.35) {$1/r_0^2$};
+\draw[<->] (0,0)--(-1.2,0) node[midway,above]{$r_0$};
+\node at (0,-2.1) {sphere: $K = 1/r_0^2$};
+\end{scope}
+% egg
+\begin{scope}[xshift=10.6cm]
+\fill[gcol!50] (0,0) ellipse (1.2 and 1.8);
+\draw (0,0) ellipse (1.2 and 1.8);
+\draw[gray,dashed] (-1.2,0) arc (180:0:1.2 and 0.3);
+\draw[gray] (-1.2,0) arc (180:360:1.2 and 0.3);
+\fill (0,1.62) circle (2pt);
+\fill (0.3,-0.29) circle (2pt);
+\node[anchor=north] at (0,1.55) {$2.25/r_0^2$};
+\node[anchor=north] at (0.3,-0.35) {$0.44/r_0^2$};
+\draw[<->] (0,0)--(-1.2,0) node[midway,above]{$r_0$};
+\draw[<->] (1.6,0)--(1.6,1.8) node[midway,right]{$1.5\, r_0$};
+\node at (0,-2.1) {egg: $K$ depends on the point};
+\end{scope}
+\end{tikzpicture}
+\caption{The curvature $K$ at two points of three surfaces.  On the plane it is zero at every point, and on the sphere of radius $r_0$ it is $1/r_0^2$ at every point.  The egg is drawn here as a sphere stretched by the factor 1.5 along one axis.  Its curvature is $2.25/r_0^2$ at the two ends and $0.44/r_0^2$ on the circle around its middle.}
+\label{fig:eggcurv}
+\end{figure}
+
+\topic{Example: flat geometries}
+The same computation gives zero for a flat geometry, in any coordinates.  In special relativity the entries of $\eta_{\mu\nu}$ are constants, so all their derivatives vanish, and with them the Christoffel symbols, the Riemann tensor, the Ricci tensor and the Ricci scalar.  The same holds for the plane in Cartesian coordinates.  For the plane in polar coordinates, with $g_{rr} = 1$ and $g_{\theta\theta} = r^2$, the Christoffel symbols do not vanish: from $\partial_r g_{\theta\theta} = 2r$,
+\[
+\Gamma^r_{\theta\theta} = -\tfrac12\, g^{rr}\, \partial_r g_{\theta\theta} = -r ,
+\qquad
+\Gamma^\theta_{r\theta} = \Gamma^\theta_{\theta r} = \tfrac12\, g^{\theta\theta}\, \partial_r g_{\theta\theta} = \frac{1}{r} .
+\]
+In the Riemann tensor the two nonzero terms cancel:
+\[
+R^r{}_{\theta r\theta} = \partial_r \Gamma^r_{\theta\theta} - \Gamma^r_{\theta\theta}\, \Gamma^\theta_{\theta r}
+= -1 - (-r)\, \frac{1}{r} = 0 .
+\]
+This is the one independent component, so the Ricci tensor and the Ricci scalar are also zero, in agreement with the triangles.  A metric is the metric of flat space if and only if its Riemann tensor vanishes, whatever its entries look like.  In four dimensions the Riemann tensor has 20 independent components, and the definitions of $R_{\mu\nu}$ and $R$ are the same.
+
+\subsection{The equations and the action}
+\label{sec:einstein}
+
+The subsections above contained several examples of metrics: the Minkowski metric of special relativity, the metric near the Earth with the Newtonian potential in it, and the metrics of the plane and of the sphere.  In each example the metric was given, and distances, clock rates, geodesics and curvature were computed from it.  What determines the metric of the spacetime we live in was not discussed.
+
+In the physical theories before 1915 this question did not arise.  For Newton, and still in special relativity, space and time are a fixed background: bodies and fields move in it, and nothing that happens changes it.  Einstein's insight, reached after eight years of work from 1907 to 1915, was that the geometry of spacetime is itself a physical quantity, and that matter determines it.  A mass changes the metric of the spacetime around it, so that the spacetime is curved, and other bodies move on the geodesics of this curved spacetime.  In this description there is no force of gravity.  A planet moves as straight as it can in a spacetime that the Sun has curved, and this motion is what Newton's theory describes as the attraction of the Sun.  When matter moves, the metric changes with it, so the geometry of space and time takes part in physics in the same way as the electromagnetic field does.  John Wheeler summarized the theory in one sentence: ``Spacetime tells matter how to move; matter tells spacetime how to curve'' \cite{wheelerford1998}.  Few ideas in the history of science have changed the picture of the physical world as much as this one.
+
+In general relativity the metric is therefore not given in advance: it is a field with its own equations of motion.  In 1915, Einstein captured this tug of war between matter, energy and spacetime in what are now known as Einstein's equations \cite{einstein1915}.  Before writing them down, we introduce their parts one by one.
+
+\topic{Matter and energy}
+In special relativity mass is a form of energy, $E = mc^2$ (Section~\ref{sec:specialrel}).  A hot body has more mass than the same body when cold, by its additional thermal energy divided by $c^2$.  A theory in which only mass curves spacetime would therefore not be consistent.  In general relativity every form of energy curves spacetime: the mass of bodies, their energy of motion, the energy of light and of other fields, and also pressure.  In what follows, ``matter'' means all of these.
+
+As a first sketch, the theory relates two things:
+\[
+\text{matter and energy} \;\longleftrightarrow\; \text{geometry of spacetime} .
+\]
+The arrow points in both directions.  Matter and energy determine the geometry, and the geometry determines how matter and energy move.
+
+\topic{Differential equations}
+When two quantities determine each other at every place and at every moment, physics describes them with a differential equation.  A mass on a spring is the simplest example (Figure~\ref{fig:spring}).  Let $x$ be the position of the mass, measured from the position where the spring has its natural length, and let $k$ be the stiffness of the spring.  The position determines the force $F = -kx$ of the spring on the mass, which always points back toward $x = 0$.  The force determines how the position changes, so that $m\, \dd^2 x/\dd t^2 = -kx$.  The unknown in this equation is not a number but a function, $x(t)$.  The equation relates the function to its derivatives at each time $t$, and solving it means finding the functions for which it holds at all times.  Einstein's equations are of this kind.  The unknown is the metric, which is 10 functions $g_{\mu\nu}(x)$ of the four coordinates $x = (ct, x, y, z)$, and the equations relate these functions to their derivatives at each point of spacetime.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
+\def\xo{5.0}
+\draw[dashed,gray] (\xo,0.75) -- (\xo,-4.55);
+\fill[gcol] (-0.25,-0.50) rectangle (0,0.50); \draw[thick] (0,-0.50) -- (0,0.50);
+\draw[thick] (0,-0.00) -- (0.2,-0.00); \draw[thick,decorate,decoration={coil,aspect=0.5,amplitude=4pt,segment length=0.236cm}] (0.2,-0.00) -- (2.80,-0.00); \draw[thick] (2.80,-0.00) -- (3.00,-0.00);
+\draw[thick,fill=ccol!60] (3.00,-0.40) rectangle (4.00,0.40); \node at (3.50,-0.00) {$m$};
+\draw[->,very thick,tcol] (3.50,0.58) -- (4.85,0.58);
+\node[anchor=west,align=left] at (8.3,-0.00) {compressed, $x < 0$\\ $F = -kx > 0$};
+\fill[gcol] (-0.25,-2.00) rectangle (0,-1.00); \draw[thick] (0,-2.00) -- (0,-1.00);
+\draw[thick] (0,-1.50) -- (0.2,-1.50); \draw[thick,decorate,decoration={coil,aspect=0.5,amplitude=4pt,segment length=0.373cm}] (0.2,-1.50) -- (4.30,-1.50); \draw[thick] (4.30,-1.50) -- (4.50,-1.50);
+\draw[thick,fill=ccol!60] (4.50,-1.90) rectangle (5.50,-1.10); \node at (5.00,-1.50) {$m$};
+\node[anchor=west,align=left] at (8.3,-1.50) {natural length, $x = 0$\\ $F = 0$};
+\fill[gcol] (-0.25,-3.50) rectangle (0,-2.50); \draw[thick] (0,-3.50) -- (0,-2.50);
+\draw[thick] (0,-3.00) -- (0.2,-3.00); \draw[thick,decorate,decoration={coil,aspect=0.5,amplitude=4pt,segment length=0.509cm}] (0.2,-3.00) -- (5.80,-3.00); \draw[thick] (5.80,-3.00) -- (6.00,-3.00);
+\draw[thick,fill=ccol!60] (6.00,-3.40) rectangle (7.00,-2.60); \node at (6.50,-3.00) {$m$};
+\draw[->,very thick,tcol] (6.50,-2.42) -- (5.15,-2.42);
+\node[anchor=west,align=left] at (8.3,-3.00) {stretched, $x > 0$\\ $F = -kx < 0$};
+\draw[->] (2.6,-4.3) -- (7.6,-4.3) node[right] {$x$};
+\foreach \x/\l in {3.5/{$-x_0$},5/{$0$},6.5/{$x_0$}} { \draw (\x,-4.2) -- (\x,-4.4) node[below] {\l}; }
+\draw[dotted,gray] (3.5,-0.4) -- (3.5,-4.2); \draw[dotted,gray] (6.5,-3.4) -- (6.5,-4.2);
+\end{tikzpicture}
+\caption{A mass $m$ on a spring that is fixed to a wall, at three positions.  The position $x$ is measured from the position where the spring has its natural length (dashed line).  The orange arrows are the force $F = -kx$ of the spring on the mass.  The force points toward $x = 0$, and its size is proportional to the distance from $x = 0$.}
+\label{fig:spring}
+\end{figure}
+
+\topic{Coordinates}
+The argument $x$ of these functions is not space or spacetime itself.  The four coordinates are labels for the points of spacetime, in the same way as latitude and longitude are labels for the points of the surface of the Earth.  The labels alone contain no distances and no times.  As an example, take three points at the same time $t = 0$, with $y = z = 0$ and with $x = 1$ for $A$, $x = 2$ for $B$ and $x = 3$ for $C$.  The coordinate $x$ increases by 1 from $A$ to $B$ and by 1 from $B$ to $C$, but this does not mean that the distances $AB$ and $BC$ are equal.  The coordinates contain no information about the distances: each of the two could be arbitrarily small or large.  The distances are in the metric, which converts differences of the labels into distances and times (Section~\ref{sec:metricmatrix}).  The length of the line from $A$ to $B$ along the $x$ axis is the sum of the lengths $\dd s = \sqrt{g_{xx}}\, \dd x$ of its small pieces,
+\[
+AB = \int_1^2 \sqrt{g_{xx}}\; \dd x ,
+\]
+and the distance from $A$ to $B$ is the length of the shortest curve between them, which is a geodesic.  If $g_{xx} = 1$, then $AB = BC = 1$.  If $g_{xx} = 1/x^2$, then $AB = \ln 2 = 0.69$ and $BC = \ln 1.5 = 0.41$.  The same spacetime can be labeled in many ways, and the entries of the metric change with the labels while the geometry stays the same (Section~\ref{sec:diffeo}).
+
+\topic{Coordinate choice}
+Since every choice of coordinates is allowed, it is up to us to choose coordinates in which the problem at hand is simple.  The choice usually follows the symmetry of the problem:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{A star or a black hole that does not rotate} looks the same in all directions.  We use a time $t$, a radius $r$ and two angles $\theta, \phi$, and the entries of the metric then depend only on $r$ (Section~\ref{sec:bh}).
+\item \emph{A rotating star or black hole} looks the same only under rotations around its axis.  With the angle $\phi$ around the axis as one coordinate, the entries of the metric do not depend on $t$ and $\phi$.
+\item \emph{Weak gravity}, as in the solar system or in a gravitational wave far from its source.  We use coordinates $(ct, x, y, z)$ in which the metric is the Minkowski metric plus a small correction (Sections~\ref{sec:newtonian} and \ref{sec:waves}).
+\item \emph{The universe as a whole} is on average the same at every place.  We use coordinates in which every galaxy keeps the same three space coordinates while the universe expands, and the time coordinate is the time on the clocks of the galaxies.  The entries of the metric then depend only on the time.
+\end{itemize}
+A choice of coordinates that does not fit the problem does not change the physics, but the equations become harder to solve.  Coordinates can also fail at some points although nothing happens to the geometry there.  Latitude and longitude fail at the poles of a sphere, where the longitude has no definite value.
+
+\topic{Energy-momentum tensor}
+A differential equation needs a quantity that describes the matter and energy at each point.  One number per point, such as the mass density, is not enough, because energy and momentum also flow from place to place.  The quantity that contains all of this is the \emph{energy-momentum tensor} $T_{\mu\nu}(x)$, a symmetric $4 \times 4$ matrix at each point:
+\[
+T_{\mu\nu}(x) =
+\begin{pmatrix}
+\cEn{T_{00}} & \cMo{T_{01}} & \cMo{T_{02}} & \cMo{T_{03}} \\
+\cMo{T_{01}} & \cPr{T_{11}} & \cSh{T_{12}} & \cSh{T_{13}} \\
+\cMo{T_{02}} & \cSh{T_{12}} & \cPr{T_{22}} & \cSh{T_{23}} \\
+\cMo{T_{03}} & \cSh{T_{13}} & \cSh{T_{23}} & \cPr{T_{33}}
+\end{pmatrix} .
+\]
+The colors mark four kinds of entries: energy density (orange), momentum density (blue), pressure (green) and shear stress (magenta).  They are shown in Figure~\ref{fig:tmunu}.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $\cEn{T_{00}}$ is the \emph{energy density}: the energy per volume, in $\mathrm{J/m^3}$.  It includes the energy $mc^2$ of the masses.
+\item The three entries $\cMo{T_{0i}}$, with $i = 1, 2, 3$, are the \emph{momentum density} multiplied by $c$: the momentum per volume of matter that moves in the direction $x^i$.  With both indices written below, as here, these entries have a minus sign, which comes from the $-1$ in the Minkowski metric.  They are zero for matter at rest.
+\item The nine entries $T_{ij}$ with $i, j = 1, 2, 3$ are the \emph{stresses}, and each of the two indices has its own meaning.  Take a small flat surface inside the matter.  The matter on one side of it exerts a force on the matter on the other side.  The second index $j$ gives the orientation of the surface: the surface is perpendicular to the direction $x^j$.  The first index $i$ gives the direction of the force.  The entry $T_{ij}$ is the part of the force in the direction $x^i$, divided by the area of the surface.  For example, $T_{21}$ belongs to a surface that is perpendicular to $x^1$, so the surface lies along the directions $x^2$ and $x^3$, and it is the force in the direction $x^2$ per area.
+\item For the three diagonal entries $\cPr{T_{11}}, \cPr{T_{22}}, \cPr{T_{33}}$ the two indices are equal, so the force is perpendicular to the surface.  This is the \emph{pressure}.  In a gas or a liquid at rest the pressure is the same in all directions, $T_{11} = T_{22} = T_{33} = p$.
+\item For the off-diagonal entries the two indices are different, so the force is parallel to the surface.  These are the \emph{shear stresses}.  The matrix is symmetric, $T_{12} = T_{21}$, so there are three of them, $\cSh{T_{12}}, \cSh{T_{13}}, \cSh{T_{23}}$.  Shear stresses are present in a twisted rod, and in honey that flows in layers of different speeds.  They are zero in a gas or a liquid at rest.
+\end{itemize}
+A force per area has the same unit as an energy per volume, $1\ \mathrm{N/m^2} = 1\ \mathrm{J/m^3}$, so all entries have the same unit.  Each of the 10 independent entries is a function of the four coordinates, and its value at a point is determined by the matter and the fields at that point.  For matter at rest with the mass density $\rho$, the entry $T_{00} = \rho c^2$ is much larger than all the others.  For water it is $9.0 \times 10^{19}\ \mathrm{J/m^3}$, while the pressure of the atmosphere is $1.0 \times 10^{5}\ \mathrm{J/m^3}$.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=1.8mm]}]
+\begin{scope}[xshift=0.00cm]
+\draw[thick,ecol,fill=ecol!10] (0,0) rectangle (3,3);
+\node[anchor=north,align=center] at (1.5,-0.15) {\textcolor{ecol}{energy density $T_{00}$}\\ energy per volume};
+\fill[ecol] (0.37,0.46) circle (2pt);
+\fill[ecol] (0.41,1.18) circle (2pt);
+\fill[ecol] (0.49,1.72) circle (2pt);
+\fill[ecol] (0.30,2.65) circle (2pt);
+\fill[ecol] (1.08,0.37) circle (2pt);
+\fill[ecol] (1.30,1.14) circle (2pt);
+\fill[ecol] (1.25,1.84) circle (2pt);
+\fill[ecol] (1.19,2.45) circle (2pt);
+\fill[ecol] (1.89,0.56) circle (2pt);
+\fill[ecol] (1.86,1.22) circle (2pt);
+\fill[ecol] (1.90,1.72) circle (2pt);
+\fill[ecol] (1.93,2.58) circle (2pt);
+\fill[ecol] (2.49,0.31) circle (2pt);
+\fill[ecol] (2.66,1.14) circle (2pt);
+\fill[ecol] (2.62,1.96) circle (2pt);
+\fill[ecol] (2.61,2.68) circle (2pt);
+\end{scope}
+\begin{scope}[xshift=4.25cm]
+\draw[thick,mcol,fill=mcol!10] (0,0) rectangle (3,3);
+\node[anchor=north,align=center] at (1.5,-0.15) {\textcolor{mcol}{momentum density $T_{0i}/c$}\\ momentum per volume};
+\fill[mcol] (0.22,0.46) circle (2pt); \draw[->,mcol,thick] (0.22,0.46) -- ++(0.42,0);
+\fill[mcol] (0.26,1.18) circle (2pt); \draw[->,mcol,thick] (0.26,1.18) -- ++(0.42,0);
+\fill[mcol] (0.34,1.72) circle (2pt); \draw[->,mcol,thick] (0.34,1.72) -- ++(0.42,0);
+\fill[mcol] (0.15,2.65) circle (2pt); \draw[->,mcol,thick] (0.15,2.65) -- ++(0.42,0);
+\fill[mcol] (0.93,0.37) circle (2pt); \draw[->,mcol,thick] (0.93,0.37) -- ++(0.42,0);
+\fill[mcol] (1.15,1.14) circle (2pt); \draw[->,mcol,thick] (1.15,1.14) -- ++(0.42,0);
+\fill[mcol] (1.10,1.84) circle (2pt); \draw[->,mcol,thick] (1.10,1.84) -- ++(0.42,0);
+\fill[mcol] (1.04,2.45) circle (2pt); \draw[->,mcol,thick] (1.04,2.45) -- ++(0.42,0);
+\fill[mcol] (1.74,0.56) circle (2pt); \draw[->,mcol,thick] (1.74,0.56) -- ++(0.42,0);
+\fill[mcol] (1.71,1.22) circle (2pt); \draw[->,mcol,thick] (1.71,1.22) -- ++(0.42,0);
+\fill[mcol] (1.75,1.72) circle (2pt); \draw[->,mcol,thick] (1.75,1.72) -- ++(0.42,0);
+\fill[mcol] (1.78,2.58) circle (2pt); \draw[->,mcol,thick] (1.78,2.58) -- ++(0.42,0);
+\fill[mcol] (2.34,0.31) circle (2pt); \draw[->,mcol,thick] (2.34,0.31) -- ++(0.42,0);
+\fill[mcol] (2.51,1.14) circle (2pt); \draw[->,mcol,thick] (2.51,1.14) -- ++(0.42,0);
+\fill[mcol] (2.47,1.96) circle (2pt); \draw[->,mcol,thick] (2.47,1.96) -- ++(0.42,0);
+\fill[mcol] (2.46,2.68) circle (2pt); \draw[->,mcol,thick] (2.46,2.68) -- ++(0.42,0);
+\end{scope}
+\begin{scope}[xshift=8.50cm]
+\draw[thick,pcol,fill=pcol!10] (0,0) rectangle (3,3);
+\node[anchor=north,align=center] at (1.5,-0.15) {\textcolor{pcol}{pressure $T_{11}$}\\ force per area,\\ perpendicular to the surface};
+\draw[very thick,dashed] (1.5,0.25) -- (1.5,2.75);
+\draw[->,pcol,very thick] (0.55,0.70) -- (1.42,0.70); \draw[->,pcol,very thick] (2.45,0.70) -- (1.58,0.70);
+\draw[->,pcol,very thick] (0.55,1.20) -- (1.42,1.20); \draw[->,pcol,very thick] (2.45,1.20) -- (1.58,1.20);
+\draw[->,pcol,very thick] (0.55,1.70) -- (1.42,1.70); \draw[->,pcol,very thick] (2.45,1.70) -- (1.58,1.70);
+\draw[->,pcol,very thick] (0.55,2.20) -- (1.42,2.20); \draw[->,pcol,very thick] (2.45,2.20) -- (1.58,2.20);
+\end{scope}
+\begin{scope}[xshift=12.75cm]
+\draw[thick,scol,fill=scol!10] (0,0) rectangle (3,3);
+\node[anchor=north,align=center] at (1.5,-0.15) {\textcolor{scol}{shear stress $T_{21}$}\\ force per area,\\ parallel to the surface};
+\draw[very thick,dashed] (1.5,0.25) -- (1.5,2.75);
+\draw[->,scol,very thick] (0.70,0.9) -- (0.70,2.1); \draw[->,scol,very thick] (2.30,2.1) -- (2.30,0.9);
+\draw[->,scol,very thick] (1.20,0.9) -- (1.20,2.1); \draw[->,scol,very thick] (1.80,2.1) -- (1.80,0.9);
+\end{scope}
+\draw[->] (-1.15,0.3) -- (-0.5,0.3) node[right=-2pt] {\scriptsize $x^1$}; \draw[->] (-1.15,0.3) -- (-1.15,0.95) node[above=-2pt] {\scriptsize $x^2$};
+\end{tikzpicture}
+\caption{The four kinds of entries of the energy-momentum tensor, for a small volume of matter.  Energy density: the energy in the volume, including the energy $mc^2$ of the masses, divided by the volume.  Momentum density: the momentum in the volume divided by the volume, here for matter that moves in the direction $x^1$.  Pressure and shear stress: the force that the matter on one side of a surface (dashed line, perpendicular to $x^1$) exerts on the matter on the other side, divided by the area.  For the pressure $T_{11}$ the force is in the direction $x^1$, perpendicular to the surface.  For the shear stress $T_{21}$ it is in the direction $x^2$, parallel to the surface.}
+\label{fig:tmunu}
+\end{figure}
+
+\topic{Examples of energy-momentum tensors}
+Which entries are needed depends on the matter in the problem.  From the simplest case to the most general:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Empty space}: $T_{\mu\nu} = 0$.  This holds outside a star or a black hole (Section~\ref{sec:schwarzschild}) and for a gravitational wave on its way from the source to the detector (Section~\ref{sec:waves}).  The metric is not flat there: Einstein's equations with zero on the right side have solutions with curvature.
+\item \emph{Matter at rest with negligible pressure}: only $\cEn{T_{00}} = \rho c^2$.  This is used for the Sun and the planets as sources of gravity in the solar system (Section~\ref{sec:newtonian}), and for the galaxies in the universe today.  At the center of the Sun the pressure is about $10^{-6}$ of $\rho c^2$.
+\item \emph{Moving matter}: also $\cMo{T_{0i}}$.  This is needed for a rotating star or planet.  The rotation of the Earth changes the metric around it by a small amount, which satellite experiments have measured.
+\item \emph{A gas or a liquid with large pressure}: $\cEn{T_{00}}$ and the pressure $\cPr{T_{11}} = \cPr{T_{22}} = \cPr{T_{33}} = p$.  In a neutron star the pressure is comparable to $\rho c^2$ and contributes to the gravity of the star.  For light and other radiation $p = \rho c^2/3$, which applies to the early universe.
+\item \emph{Shear stresses} $\cSh{T_{ij}}$ are needed in three kinds of problems.  The first is a solid, such as the crust of a neutron star.  The second is a viscous fluid, such as the disk of gas that orbits a black hole and slowly falls into it, where neighboring rings of gas rotate at different speeds and rub against each other.  The third is the electromagnetic field, whose energy-momentum tensor has entries of all four kinds.
+\end{itemize}
+
+\topic{Curvature}
+The quantities that describe the curvature at each point were computed for the sphere in Section~\ref{sec:curvature}.  In four dimensions the indices are Greek and run from 0 to 3, and each quantity is computed from the one before it:
+\[
+g_{\mu\nu}(x) \;\longrightarrow\; \Gamma^\lambda_{\mu\nu}(x) \;\longrightarrow\; R^\lambda{}_{\mu\sigma\nu}(x) \;\longrightarrow\; R_{\mu\nu}(x) \;\longrightarrow\; R(x) .
+\]
+The Christoffel symbols contain the first derivatives of the metric, and the Riemann tensor contains the second derivatives.  The Ricci tensor $R_{\mu\nu}$ is a sum of components of the Riemann tensor.  Like $T_{\mu\nu}$ it is a symmetric $4 \times 4$ matrix, so it has 10 independent entries.  The Ricci scalar $R$ is one number at each point.  All of these are functions of the four coordinates, and all of them are determined by the 10 functions $g_{\mu\nu}(x)$ and their first and second derivatives.
+
+\topic{Einstein's equations}
+Einstein's equations set a combination of the quantities of the geometry side equal to the energy-momentum tensor, multiplied by a constant:
+\[
+R_{\mu\nu} - \tfrac12 R\, g_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu} .
+\]
+The left side is called the \emph{Einstein tensor} and is written $G_{\mu\nu} = R_{\mu\nu} - \tfrac12 R\, g_{\mu\nu}$, so the equations are also written $G_{\mu\nu} = (8\pi G/c^4)\, T_{\mu\nu}$.  Both sides are symmetric $4 \times 4$ matrices at each point of spacetime, and the equation holds for each pair of indices $\mu\nu$ at each point.  The left side depends only on the metric and its first and second derivatives.  The right side describes the matter.  Written out, these are 10 coupled nonlinear partial differential equations that contain the 10 functions $g_{\mu\nu}(x)$ and the 10 functions $T_{\mu\nu}(x)$.  The term $-\tfrac12 R\, g_{\mu\nu}$ is required for consistency with the conservation of energy and momentum, which we do not show.  The constant $8\pi G/c^4 = 2.1 \times 10^{-43}\ \mathrm{s^2/(kg\, m)}$ is small: a large energy density produces a small curvature.  The equations give the geometry that a distribution of matter produces, and the geodesic equation of Section~\ref{sec:curvature} gives the motion of matter in that geometry (Figure~\ref{fig:loop}).
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
+\node[draw,thick,fill=tcol!30,minimum width=3.6cm,minimum height=1.2cm,align=center] (M) at (0,0) {matter\\energy-momentum $T_{\mu\nu}$};
+\node[draw,thick,fill=ccol!45,minimum width=3.6cm,minimum height=1.2cm,align=center] (G) at (9,0) {geometry\\metric $g_{\mu\nu}$, curvature};
+\draw[->,thick] (M.north east) to[bend left=18] node[above,align=center]{Einstein's equations:\\matter determines the curvature} (G.north west);
+\draw[->,thick] (G.south west) to[bend left=18] node[below,align=center]{geodesic equation:\\the geometry determines how matter moves} (M.south east);
+\end{tikzpicture}
+\caption{The two relations between matter and geometry in general relativity.  Since the motion of matter changes $T_{\mu\nu}$, and $T_{\mu\nu}$ changes the geometry, the two have to be solved together.}
+\label{fig:loop}
+\end{figure}
+
+In general neither side is known in advance.  The matter moves in the geometry, so $T_{\mu\nu}(x)$ changes in time and depends on the metric, in the same way as the metric depends on $T_{\mu\nu}(x)$.  The unknowns are then the metric and the quantities that describe the matter, such as its density, velocity and pressure at each point.  Einstein's equations are solved together with the equations of motion of the matter, starting from the state of both at an initial time.  Which equations of motion these are depends on the matter.  For bodies in free fall, on which no force other than gravity acts, it is the geodesic equation.  For a gas or a liquid with pressure, it is the equations of fluid dynamics, written with the metric $g_{\mu\nu}$ in them.  For the electromagnetic field, it is Maxwell's equations, also written with the metric in them.  The collision of two neutron stars is computed in this way, on large computers.  In simpler problems the matter is known, and only the 10 functions $g_{\mu\nu}(x)$ are unknown.  One example is empty space, $T_{\mu\nu} = 0$, which gives the metric outside a star and the metric of a black hole (Section~\ref{sec:schwarzschild}).  Another is a small body, such as a planet or a satellite: its own contribution to $T_{\mu\nu}$ is neglected, and it moves on a geodesic of the metric that the Sun or the Earth produces.
+
+\topic{Action}
+Einstein's equations can also be obtained in a second way, from a single quantity called the \emph{action}.  This way of formulating physical laws is older than relativity.  In 1662 Fermat showed that the path of a light ray through air, water and glass is the path that takes the least time.  Maupertuis and Euler proposed in the 1740s that the motion of bodies follows a similar rule, Lagrange made this the basis of mechanics in 1788, and Hamilton gave it its present form in 1834.  Since then every fundamental theory of physics has been written in this form: mechanics, Maxwell's theory of electromagnetism, general relativity, and the quantum field theories of the particles.  In each case one formula, the action, contains all equations of the theory.  In 1918 Emmy Noether showed that the conservation laws follow from it as well: every symmetry of the action gives a conserved quantity, for example energy for the symmetry under shifts in time.
+
+The rule is the following.  A \emph{history} of a system is a complete description of what it does between an initial and a final time.  The action $S$ assigns a number to every history, including those that never occur.  The histories that do occur are those for which $S$ does not change to first order when the history is changed by a small amount.  This condition is written $\delta S = 0$.
+
+\topic{Example: the action of a mass on a spring}
+The mass on a spring of Figure~\ref{fig:spring} is a simple example.  A history is a function $x(t)$ between the times $t_1$ and $t_2$, and the action is the kinetic energy minus the energy stored in the spring, summed over time:
+\[
+S[x] = \int_{t_1}^{t_2} \left( \tfrac12 m \left(\frac{\dd x}{\dd t}\right)^{\!2} - \tfrac12 k x^2 \right) \dd t .
+\]
+Change the history by a small function $\varepsilon(t)$ that is zero at $t_1$ and at $t_2$, so that the start and the end stay the same.  To first order in $\varepsilon$ the action changes by
+\[
+\delta S = \int_{t_1}^{t_2} \left( m\, \frac{\dd x}{\dd t} \frac{\dd \varepsilon}{\dd t} - k x\, \varepsilon \right) \dd t
+= - \int_{t_1}^{t_2} \left( m\, \frac{\dd^2 x}{\dd t^2} + k x \right) \varepsilon\; \dd t ,
+\]
+where the second form follows from an integration by parts.  This is zero for every $\varepsilon(t)$ only if the expression in the parentheses is zero at every time, which is the equation of the spring, $m\, \dd^2 x/\dd t^2 = -kx$.  The action is one number for each history, and the condition $\delta S = 0$ gives the differential equation.
+
+Figure~\ref{fig:springaction} shows this with numbers.  All histories in the figure start at the same position and end at the same position, and each has its own value of the action.  The history $x(t) = \sin t$ has the smallest action of all histories with this start and end, $S = -0.189$ J\,s.  Changing it by a small amount changes the action only to second order: for the histories $\sin t + a \sin(\pi t/2)$ the action is $-0.189 + 0.734\, a^2$, with no term proportional to $a$.  For every other history some small change does change the action to first order, so $\delta S \neq 0$.  The sine is therefore the one history in the figure that satisfies $\delta S = 0$, and it is the motion that the mass on the spring actually performs.  The condition $\delta S = 0$ requires only that the action is flat there, not that it is smallest: for longer times the actual motion is still a sine, but some histories have a smaller action.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]}]
+\draw[->] (0,0) -- (5.60,0) node[right] {$t$ (s)}; \draw[->] (0,0) -- (0,3.45) node[above] {$x$ (m)};
+\foreach \v in {1,2} { \draw (\v*2.60,0.07) -- (\v*2.60,-0.07) node[below] {\v}; }
+\foreach \v in {0.5,1} { \draw (0.07,\v*2.30) -- (-0.07,\v*2.30) node[left] {\v}; }
+\node[below left] at (0,0) {0};
+\draw[black!55,thick] plot[domain=0:2,samples=50,smooth] ({\x*2.60},{(0.4546*\x)*2.30});
+\draw[scol,thick] plot[domain=0:2,samples=50,smooth] ({\x*2.60},{(sin(\x r)+0.25*sin(180*\x))*2.30});
+\draw[pcol,thick] plot[domain=0:2,samples=50,smooth] ({\x*2.60},{(sin(\x r)-0.3*sin(90*\x))*2.30});
+\draw[mcol,thick] plot[domain=0:2,samples=50,smooth] ({\x*2.60},{(sin(\x r)+0.4*sin(90*\x))*2.30});
+\draw[ecol,ultra thick] plot[domain=0:2,samples=50,smooth] ({\x*2.60},{(sin(\x r))*2.30});
+\fill (0,0) circle (2pt); \fill (5.200,2.091) circle (2pt);
+\draw[ecol,ultra thick] (6.3,3.10) -- (6.9,3.10); \node[anchor=west] at (7.0,3.10) {$\sin t$: $S = -0.189$};
+\draw[mcol,thick] (6.3,2.55) -- (6.9,2.55); \node[anchor=west] at (7.0,2.55) {$a = 0.4$: $S = -0.072$};
+\draw[pcol,thick] (6.3,2.00) -- (6.9,2.00); \node[anchor=west] at (7.0,2.00) {$a = -0.3$: $S = -0.123$};
+\draw[scol,thick] (6.3,1.45) -- (6.9,1.45); \node[anchor=west] at (7.0,1.45) {two bends: $S = +0.088$};
+\draw[black!55,thick] (6.3,0.90) -- (6.9,0.90); \node[anchor=west] at (7.0,0.90) {line: $S = -0.069$};
+\begin{scope}[xshift=13.6cm]
+\draw[->] (-2.2,0) -- (2.4,0) node[right] {$a$}; \draw[->] (-2.2,0) -- (-2.2,3.3) node[above] {$S$ (J\,s)};
+\foreach \v in {-0.5,0,0.5} { \draw (\v*3.2,0.07) -- (\v*3.2,-0.07) node[below] {\v}; }
+\draw (-2.13,0.00) -- (-2.27,0.00) node[left] {$-0.2$};
+\draw (-2.13,0.90) -- (-2.27,0.90) node[left] {$-0.1$};
+\draw (-2.13,1.80) -- (-2.27,1.80) node[left] {$0$};
+\draw (-2.13,2.70) -- (-2.27,2.70) node[left] {$0.1$};
+\draw[thick] plot[domain=-0.62:0.62,samples=40,smooth] ({\x*3.2},{(-0.189+0.734*\x*\x+0.2)*9.0});
+\fill[ecol] (0.00,0.10) circle (2.6pt);
+\fill[mcol] (1.28,1.15) circle (2.6pt);
+\fill[pcol] (-0.96,0.69) circle (2.6pt);
+\end{scope}
+\end{tikzpicture}
+\caption{The action of the mass on a spring, for $m = 1$ kg and $k = 1$ N/m.  Left: five histories $x(t)$ with the same start, $x = 0$ at $t = 0$, and the same end, $x = 0.91$ m at $t = 2$ s, and their actions in J\,s.  The thick orange curve, $\sin t$, is the actual motion.  Right: the action of the histories $x(t) = \sin t + a \sin(\pi t/2)$ as a function of $a$.  The curve is flat at $a = 0$, the sine: a small change of this history does not change the action to first order.}
+\label{fig:springaction}
+\end{figure}
+
+\topic{Einstein-Hilbert action}
+For gravity the history is the metric $g_{\mu\nu}(x)$ in a region of spacetime.  Hilbert found the action in November 1915, in the same days in which Einstein found the equations \cite{hilbert1915}.  The Einstein-Hilbert action is
+\[
+S[g] = \frac{c^3}{16\pi G} \int R\, \sqrt{-g}\; \dd^4 x + S_{\text{matter}} ,
+\]
+where $g$ under the square root is the determinant of the metric and $\sqrt{-g}\, \dd^4 x$ is the volume element.  Requiring $\delta S = 0$ under variations of $g_{\mu\nu}$ gives Einstein's equations.  One additional term can be added to the equations, $\Lambda g_{\mu\nu}$ on the left side, where the \emph{cosmological constant} $\Lambda$ is a constant of nature.  The observed value of $\Lambda$ is small and positive, and we omit the term here.  It is used in Sections~\ref{sec:wdw} and \ref{sec:cosmology}.  The action is needed here because it is the starting point of both standard methods of quantization, described in Sections~\ref{sec:feynmanball} and \ref{sec:gravitons}.
+
+General relativity differs from other field theories in that the metric is both the field that the equations determine and the object that defines distances, times and causal structure for all other fields.  In addition, the equations hold in any coordinates, so diffeomorphism invariance (Section~\ref{sec:diffeo}) is a symmetry of the action.
+
+\subsection{The Newtonian limit}
+\label{sec:newtonian}
+
+The simplest use of Einstein's equations is the gravity of a body such as the Earth or the Sun: the field is weak, nothing changes in time, and the matter is at rest.  We go through it in four steps and state in each step what is a function of what.
+
+\topic{Metric}
+In general the metric is 10 functions of the four coordinates $(ct, x, y, z)$.  In this situation it reduces to one function $\Phi(x, y, z)$ of the three space coordinates, which does not depend on the time.  The interval is
+\[
+\dd s^2 = -\left( 1 + \frac{2\Phi}{c^2} \right) c^2 \dd t^2 + \left( 1 - \frac{2\Phi}{c^2} \right) \left( \dd x^2 + \dd y^2 + \dd z^2 \right) , \qquad |\Phi| \ll c^2 ,
+\]
+and as a matrix, the same as in Section~\ref{sec:metricmatrix},
+\[
+g_{\mu\nu}(x, y, z) =
+\begin{pmatrix}
+-\left(1 + 2\Phi(x,y,z)/c^2\right) & 0 & 0 & 0 \\
+0 & 1 - 2\Phi(x,y,z)/c^2 & 0 & 0 \\
+0 & 0 & 1 - 2\Phi(x,y,z)/c^2 & 0 \\
+0 & 0 & 0 & 1 - 2\Phi(x,y,z)/c^2
+\end{pmatrix} .
+\]
+The six entries off the diagonal are zero, and the four entries on the diagonal contain the same function $\Phi$.  For $\Phi = 0$ this is the Minkowski metric.  The function $\Phi$ is the unknown.
+
+\topic{Matter}
+The matter is at rest and its pressure is negligible, so the only nonzero entry of the energy-momentum tensor is the energy density (Section~\ref{sec:einstein}).  It is given by the mass density $\rho(x, y, z)$, which is also a function of the three space coordinates:
+\[
+T_{\mu\nu}(x, y, z) =
+\begin{pmatrix}
+\rho(x,y,z)\, c^2 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix} .
+\]
+For the Earth, $\rho$ is the density of rock and iron inside the Earth and zero outside.  With $r = \sqrt{x^2 + y^2 + z^2}$ the distance from the center and $R$ the radius of the Earth, $\rho > 0$ for $r < R$ and $\rho = 0$ for $r > R$.  The function $\rho$ is given.
+
+\topic{Poisson's equation}
+Inserting the two matrices into Einstein's equations and keeping only terms of first order in $\Phi/c^2$, the time-time component of the left side is $(2/c^2)\, \nabla^2\Phi$ and that of the right side is $(8\pi G/c^4)\, \rho c^2$.  The equation with $\mu\nu = 00$ is therefore
+\[
+\nabla^2 \Phi = 4\pi G \rho ,
+\qquad\text{written out}\qquad
+\frac{\partial^2 \Phi}{\partial x^2} + \frac{\partial^2 \Phi}{\partial y^2} + \frac{\partial^2 \Phi}{\partial z^2} = 4\pi G\, \rho(x, y, z) ,
+\]
+and the other nine equations hold to the same accuracy.  This is Poisson's equation of Newtonian gravity, and $\Phi$ is the Newtonian gravitational potential.  It is one differential equation for the one unknown function $\Phi(x, y, z)$, with the given function $\rho(x, y, z)$ on the right side.
+
+\topic{Example: the potential and the force of a spherical body}
+Outside a spherical body of mass $M$, for $r > R$, the solution of Poisson's equation is $\Phi = -GM/r$.  The potential is not zero there although $\rho = 0$: the equation relates $\rho$ at a point to the second derivatives of $\Phi$ at that point, not to its value.  Inside the body the potential is not zero either.  For a body of constant density $\rho_0$ the solution is
+\[
+\Phi(r) = -\frac{GM}{2R^3} \left( 3R^2 - r^2 \right) \quad\text{for } r < R , \qquad
+\Phi(r) = -\frac{GM}{r} \quad\text{for } r > R ,
+\]
+with $M = \tfrac43 \pi R^3 \rho_0$ (Figure~\ref{fig:phirho}).  The density jumps at the surface, but the potential and its slope are continuous there.  The potential is lowest at the center, $\Phi(0) = -\tfrac32\, GM/R$.  The force on a small body of mass $m$ is $m$ times the acceleration of free fall, and the acceleration is given by the slope of the potential.  Since $\Phi$ increases with $r$ everywhere, the acceleration points toward lower $r$, which is toward the center of the body, at every point inside and outside.  Its size is
+\[
+g(r) = \frac{\dd\Phi}{\dd r} = \frac{GM}{R^3}\, r \quad\text{for } r < R , \qquad
+g(r) = \frac{GM}{r^2} \quad\text{for } r > R .
+\]
+Outside, this is Newton's inverse-square law.  Inside, only the mass closer to the center than $r$ contributes, and the acceleration decreases toward the center.  At the center it is zero: a body there is pulled equally in all directions.  In this model the acceleration is largest at the surface.  At the surface of the Earth it is $9.8\ \mathrm{m/s^2}$.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]}]
+\draw[->] (0,0) -- (3.95,0) node[right=-2pt] {$r$}; \draw[->] (0,0) -- (0,2.3) node[above] {$\rho$};
+\draw[ultra thick,ecol] (0,1.5) -- (1.15,1.5); \draw[ultra thick,ecol] (1.15,0) -- (3.62,0); \draw[ecol,dashed] (1.15,1.5) -- (1.15,0);
+\draw (0.07,1.5) -- (-0.07,1.5) node[left] {$\rho_0$}; \node[below left] at (0,0) {0};
+\foreach \v/\l in {1.15/$R$,2.30/$2R$,3.45/$3R$} { \draw (\v,0.07) -- (\v,-0.07) node[below] {\l}; }
+\node[ecol,anchor=west] at (1.35,1.5) {inside: $\rho_0$}; \node[ecol,anchor=west] at (1.35,0.4) {outside: $0$};
+\node at (1.9,-0.9) {mass density};
+\begin{scope}[xshift=6.0cm,yshift=2.1cm]
+\draw[->] (0,0) -- (3.95,0) node[right=-2pt] {$r$}; \draw[->] (0,-2.5) -- (0,0.4) node[above] {$\Phi$};
+\draw[gray,dashed] (1.15,0.1) -- (1.15,-2.4);
+\draw[ultra thick,mcol] plot[domain=0:1,samples=30,smooth] ({\x*1.15},{-1.4*0.5*(3-\x*\x)});
+\draw[ultra thick,mcol] plot[domain=1:3.15,samples=40,smooth] ({\x*1.15},{-1.4/\x});
+\foreach \v/\l in {1.15/$R$,2.30/$2R$,3.45/$3R$} { \draw (\v,0.07) -- (\v,-0.07) node[above=2pt] {\l}; }
+\draw (0.07,-1.4) -- (-0.07,-1.4) node[left] {$-\frac{GM}{R}$}; \draw (0.07,-2.1) -- (-0.07,-2.1) node[left] {$-\frac32 \frac{GM}{R}$};
+\node[left] at (0,0) {0};
+\draw[gray,dotted] (0,-1.4) -- (1.15,-1.4);
+\node[mcol,anchor=west] at (1.7,-1.3) {$-GM/r$};
+\node at (1.9,-3.0) {potential};
+\end{scope}
+\begin{scope}[xshift=11.6cm]
+\draw[->] (0,0) -- (3.95,0) node[right=-2pt] {$r$}; \draw[->] (0,0) -- (0,2.3) node[above] {$g$};
+\draw[gray,dashed] (1.15,0) -- (1.15,1.5);
+\draw[ultra thick,pcol] plot[domain=0:1,samples=10] ({\x*1.15},{1.5*\x});
+\draw[ultra thick,pcol] plot[domain=1:3.15,samples=40,smooth] ({\x*1.15},{1.5/(\x*\x)});
+\foreach \v/\l in {1.15/$R$,2.30/$2R$,3.45/$3R$} { \draw (\v,0.07) -- (\v,-0.07) node[below] {\l}; }
+\draw (0.07,1.5) -- (-0.07,1.5) node[left] {$\frac{GM}{R^2}$}; \node[below left] at (0,0) {0};
+\node[pcol,anchor=west] at (1.7,0.95) {$GM/r^2$};
+\node at (1.9,-0.9) {acceleration of free fall};
+\end{scope}
+\end{tikzpicture}
+\caption{The mass density $\rho$, the gravitational potential $\Phi$ and the acceleration of free fall $g = \dd\Phi/\dd r$ of a body of radius $R$ and constant density, as functions of the distance $r$ from the center.  The density drops to zero at the surface $r = R$.  The potential is continuous there, is lowest at the center, and approaches zero far from the body.  The acceleration points toward the center everywhere.  It is zero at the center, increases in proportion to $r$ inside the body, is largest at the surface, and decreases as $1/r^2$ outside.}
+\label{fig:phirho}
+\end{figure}
+
+\topic{Motion of a body}
+A small body in free fall moves on a geodesic of this metric.  Its worldline is the position of the body as a function of time, the three functions $x(t), y(t), z(t)$.  For a slow body the proper time is the coordinate time to a good approximation, and only the Christoffel symbols $\Gamma^i_{00} = (1/c^2)\, \partial\Phi/\partial x^i$ contribute, which come from the time-time entry of the metric.  The geodesic equation becomes $\dd^2 \mathbf{x}/\dd t^2 = -\nabla\Phi$, or written out,
+\[
+\frac{\dd^2 x}{\dd t^2} = -\frac{\partial\Phi}{\partial x} , \qquad
+\frac{\dd^2 y}{\dd t^2} = -\frac{\partial\Phi}{\partial y} , \qquad
+\frac{\dd^2 z}{\dd t^2} = -\frac{\partial\Phi}{\partial z} ,
+\]
+where the derivatives of $\Phi$ on the right are taken at the place where the body is at the time $t$, the point $(x(t), y(t), z(t))$.  This is Newton's law of motion in the potential $\Phi$.  The two kinds of functions should be kept apart.  The potential $\Phi(x, y, z)$ is a field: it has a value at every point of space, whether a body is there or not.  The functions $x(t), y(t), z(t)$ are the path of one body: they are the unknowns of these three equations, and $\Phi$ is given.  The mass of the body does not appear, so all bodies fall in the same way.
+
+\topic{Summary}
+In summary, the given density $\rho(x,y,z)$ determines the potential $\Phi(x,y,z)$ through Einstein's equations, the potential determines the metric $g_{\mu\nu}(x,y,z)$, and the metric determines the paths $x(t), y(t), z(t)$ of bodies through the geodesic equation.  The same function $\Phi$ determines the rate of clocks at different heights, through $g_{00}$, and the acceleration of free fall.
+
+\topic{Example: the surface of the Earth}
+At the surface of the Earth $\Phi = -GM/R$, and $2GM/(Rc^2) = 1.4 \times 10^{-9}$.  The metric at the Earth's surface differs from the flat Minkowski metric by about one part in a billion, and the gradient of this deviation, multiplied by $c^2/2$, is the acceleration $g = GM/R^2 = 9.8\ \mathrm{m/s^2}$.
+
+\topic{Example: the deflection of light by the Sun}
+In this example we compute, from the metric of the weak field, the angle by which the Sun deflects the light of a star (Figure~\ref{fig:deflection}).  This is the 1.75 arcseconds that general relativity predicts and that the eclipse expeditions of 1919 tested (Section~\ref{sec:history}).  The computation has three steps:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item The metric contains the rule for the motion of light: along a light ray $\dd s^2 = 0$.
+\item From this rule we compute how fast the ray advances through the coordinates $(x, y, z)$ at each place.  The result is that, in terms of the coordinates, it advances more slowly close to the Sun than far from it.
+\item A wave that advances more slowly through the coordinates on one side turns toward that side, as light does when it enters glass.  Adding up the turning along the whole ray gives the deflection angle.
+\end{enumerate}
+Throughout the computation the light moves at the speed $c$.  Every observer along the ray who measures the speed of the light that passes them finds $c$, close to the Sun and far from it.  The coordinate velocity of step 2 is not a second speed of light.  It is a tool of the computation: close to the Sun the metric assigns more distance and less time to the same differences of the coordinates, so light that moves at $c$ advances through the coordinates more slowly there.  The physical effect that this produces is not a slower light, but a ray that bends toward the Sun.  The deflection angle is the angle between the directions of the ray far from the Sun, before and after it passes the Sun.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small,>={Stealth[length=2mm]}]
+\fill[tcol!70] (0,0) circle (0.8);
+\node at (0,-0.3) {Sun};
+\draw[dashed,gray] (-5,1.522)--(0.6,0.84);
+\draw[thick,tcol!80!black] (-5,0.9)--(-0.6,0.9) .. controls (0,0.9) .. (0.6,0.84);
+\draw[->,thick,tcol!80!black] (0.6,0.84)--(5,0.305);
+\fill (-5,0.9) circle (2pt) node[left]{star};
+\draw (-5,1.522) circle (2pt) node[left,align=right]{apparent\\position};
+\fill[ccol!70!black] (5.15,0.29) circle (3pt) node[right,black]{Earth};
+\draw[<->] (0,0.82)--(0,0.02);
+\node[anchor=west] at (0.02,0.45) {$R$};
+\draw (-2.6,0.9) arc (180:173.06:3.2);
+\node at (-3.0,1.08) {$\delta$};
+\foreach \x in {-4,-3.2,-1.6} \draw[gray] (\x,0.75)--(\x,1.05);
+\foreach \x/\a in {1.4/-6.9,2.4/-6.9,3.4/-6.9} \draw[gray,rotate around={\a:(\x,{0.84-(\x-0.6)*0.1216})}] (\x,{0.84-(\x-0.6)*0.1216-0.15})--(\x,{0.84-(\x-0.6)*0.1216+0.15});
+\draw[->] (-5,-0.9)--(-4.2,-0.9) node[right]{$x$};
+\draw[->] (-5,-0.9)--(-5,-0.1) node[above]{$y$};
+\end{tikzpicture}
+\caption{Deflection of starlight by the Sun (angle exaggerated).  The ray passes the Sun at the distance $R$ from its center.  The coordinate velocity of light is smaller closer to the Sun, so the wavefronts, drawn as short lines across the ray, turn toward the Sun, and the ray arrives at the Earth from a direction that differs by the angle $\delta$ from the direction of the star.  The star is seen displaced away from the Sun.}
+\label{fig:deflection}
+\end{figure}
+
+\emph{Step 1: the rule for light.}  For a light ray $\dd s^2 = 0$ for all observers, both in special relativity and in general relativity, for every spacetime and every kind of matter (Section~\ref{sec:metricmatrix}).  With the metric of the weak field this is
+\[
+0 = \dd s^2 = -\left( 1 + \frac{2\Phi}{c^2} \right) c^2 \dd t^2 + \left( 1 - \frac{2\Phi}{c^2} \right) \left( \dd x^2 + \dd y^2 + \dd z^2 \right) .
+\]
+
+\emph{Step 2: the coordinate velocity.}  The \emph{coordinate velocity} of the ray is, by definition, the coordinate distance that it covers divided by the coordinate time that this takes:
+\[
+v = \frac{\sqrt{\dd x^2 + \dd y^2 + \dd z^2}}{\dd t} .
+\]
+In the equation of step 1, moving the first term to the other side and dividing by $(1 - 2\Phi/c^2)\, \dd t^2$ gives
+\[
+\frac{\dd x^2 + \dd y^2 + \dd z^2}{\dd t^2} = c^2\, \frac{1 + 2\Phi/c^2}{1 - 2\Phi/c^2} ,
+\qquad\text{so}\qquad
+v = c\, \sqrt{\frac{1 + 2\Phi/c^2}{1 - 2\Phi/c^2}} \approx c \left( 1 + \frac{2\Phi}{c^2} \right) .
+\]
+The last step uses that $\varepsilon = 2\Phi/c^2$ is small: to first order $1/(1 - \varepsilon) \approx 1 + \varepsilon$, so the fraction is $(1 + \varepsilon)^2$ and its square root is $1 + \varepsilon$.  Since $\Phi = -GM/r$ is negative and is lower closer to the Sun, the coordinate velocity is smaller than $c$, and smaller the closer the ray is to the Sun.  At the edge of the Sun it is smaller than $c$ by 4 parts in a million.
+
+This result does not contradict the constancy of the speed of light, because $v$ is a coordinate velocity.  It is a ratio of differences of coordinates, and coordinates are labels that contain no distances and no times (Section~\ref{sec:einstein}).  The velocity that an observer measures for light that passes them is $c$, for every observer and in every spacetime.  The measured velocity is obtained from the coordinate velocity by converting the coordinate differences into a distance and a time with the metric.  For an observer at rest next to the ray, the metric gives the distance $\sqrt{1 - 2\Phi/c^2}\, \sqrt{\dd x^2 + \dd y^2 + \dd z^2}$ on a ruler and the time $\sqrt{1 + 2\Phi/c^2}\, \dd t$ on a clock.  Their ratio is
+\[
+\frac{\sqrt{1 - 2\Phi/c^2}}{\sqrt{1 + 2\Phi/c^2}}\; v = c ,
+\]
+exactly, by the formula for $v$ above.  What the smaller coordinate velocity does mean is a statement about the whole path, made by an observer far away: a light signal that passes close to the Sun arrives later than it would if the Sun were not there.  This delay has been measured with radar signals sent past the Sun to other planets and back.
+
+\emph{Step 3: the turning of the ray.}  Consider a ray that travels in the $x$ direction and passes the Sun at the distance $y = R$ (Figure~\ref{fig:deflection}).  The part of a wavefront that is farther from the Sun advances faster than the part that is closer, so the wavefront turns toward the Sun, as in the refraction of light in glass.  Two points of the wavefront that are $\dd y$ apart differ in velocity by $(\partial v/\partial y)\, \dd y$.  In the time $\dd t$ the farther point therefore advances by $(\partial v/\partial y)\, \dd y\, \dd t$ more than the closer one (Figure~\ref{fig:wavefront}), and the wavefront turns by this extra distance divided by $\dd y$, the angle $(\partial v/\partial y)\, \dd t$.  Two substitutions bring this into a form that can be added up along the ray.  First, in the time $\dd t$ the ray advances by $\dd x = v\, \dd t$, so $\dd t = \dd x/v$.  Since $v$ differs from $c$ by only a few parts in a million, we can write $\dd t = \dd x/c$.  Second, the formula of step 2, $v = c\, (1 + 2\Phi/c^2) = c + 2\Phi/c$, gives the derivative $\partial v/\partial y = (2/c)\, \partial\Phi/\partial y$.  Together,
+\[
+\dd\theta = \frac{\partial v}{\partial y}\, \dd t = \frac{\partial v}{\partial y}\, \frac{\dd x}{c} = \frac{2}{c}\, \frac{\partial\Phi}{\partial y}\, \frac{\dd x}{c} = \frac{2}{c^2}\, \frac{\partial\Phi}{\partial y}\, \dd x .
+\]
+This is the angle by which the ray turns over the step $\dd x$.  The total angle is the sum over all steps, the integral over $x$.  For the potential of the Sun, $\Phi = -GM/\sqrt{x^2 + y^2}$, the derivative is $\partial\Phi/\partial y = GMy/(x^2 + y^2)^{3/2}$, taken on the ray at $y = R$.  The total angle along the ray is
+\[
+\delta = \frac{2}{c^2} \int_{-\infty}^{\infty} \frac{\partial\Phi}{\partial y}\, \dd x
+= \frac{2}{c^2} \int_{-\infty}^{\infty} \frac{G M R}{(x^2 + R^2)^{3/2}}\, \dd x
+= \frac{4GM}{c^2 R} .
+\]
+For a ray that passes the edge of the Sun, $R$ is the radius of the Sun.  Inserting the gravitational constant $G = 6.67 \times 10^{-11}\ \mathrm{m^3/(kg\, s^2)}$, the mass of the Sun $M = 1.99 \times 10^{30}$ kg, its radius $R = 6.96 \times 10^{8}$ m and the speed of light $c = 3.00 \times 10^{8}$ m/s gives $\delta = 8.48 \times 10^{-6}$ radians, which is 1.75 arcseconds.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]}]
+\draw[very thick] (0,0) -- (0,3); \node[anchor=south] at (0,3.75) {wavefront at $t$};
+\draw[very thick,ecol] (2.4,0) -- (3.4,3); \node[ecol,anchor=south west] at (3.6,2.6) {wavefront at $t + \dd t$};
+\draw[dashed,gray] (2.4,0) -- (2.4,3);
+\fill (0,0) circle (2pt); \fill (0,3) circle (2pt); \fill[ecol] (2.4,0) circle (2pt); \fill[ecol] (3.4,3) circle (2pt);
+\draw[->,thick,mcol] (0.1,0) -- (2.3,0) node[midway,above] {$v\, \dd t$}; \draw[<->] (0,-0.75) -- (2.4,-0.75) node[midway,below] {$\dd x = v\, \dd t \approx c\, \dd t$};
+\draw[->,thick,mcol] (0.1,3) -- (3.3,3);
+\node[mcol,above] at (1.2,3) {$v\, \dd t$ plus the extra};
+\draw[<->] (2.4,3.45) -- (3.4,3.45); \node[above] at (4.4,3.4) {$(\partial v/\partial y)\, \dd y\, \dd t$};
+\draw[<->] (-0.45,0) -- (-0.45,3) node[midway,left] {$\dd y$};
+\draw (2.4,1.5) arc (90:71.57:1.5); \node at (2.72,1.85) {$\dd\theta$};
+\draw[->,thick] (5.2,1.5) -- (6.9,1.5) node[right] {ray before};
+\draw[->,thick,ecol] (5.2,1.5) -- ++(-18.43:1.8) node[right] {ray after};
+\draw (6.3,1.5) arc (0:-18.43:1.1); \node at (6.65,1.25) {$\dd\theta$};
+\draw[->,gray] (-2.6,2.6) -- (-2.6,0.4) node[midway,left,align=right,black] {toward\\the Sun};
+\draw[->] (5.4,-0.6) -- (6.2,-0.6) node[right] {$x$}; \draw[->] (5.4,-0.6) -- (5.4,0.2) node[above] {$y$};
+\end{tikzpicture}
+\caption{The turning of a wavefront (angle exaggerated).  In the time $\dd t$ the point of the wavefront that is closer to the Sun advances by $v\, \dd t$ in the coordinates, and the point that is farther by $\dd y$ advances by $(\partial v/\partial y)\, \dd y\, \dd t$ more.  The wavefront turns by the angle $\dd\theta = (\partial v/\partial y)\, \dd t$, which is the extra distance divided by $\dd y$.  The step of the ray in this time is $\dd x = v\, \dd t$, so $\dd\theta = (\partial v/\partial y)\, \dd x/c$ to first order.  The ray is perpendicular to the wavefront, so it turns by the same angle, toward the Sun.}
+\label{fig:wavefront}
+\end{figure}
+
+\emph{The factor 2.}  Newton's theory also predicts a deflection of light.  In Newton's theory the acceleration of a body in a gravitational field does not depend on its mass, because the mass cancels (Section~\ref{sec:history}).  The mass of the body therefore does not have to be known, and the same acceleration applies to anything that passes the Sun, including light treated as particles that move at the speed $c$.  The path of such a particle turns by the angle $2GM/(c^2 R)$, which is 0.88 arcseconds, half of the result above, as stated in Section~\ref{sec:history}.  With the derivation above we can now say what the two halves are, and connect each of them to a part of the metric $g_{\mu\nu}$.
+
+The correction $2\Phi/c^2$ in $v \approx c\, (1 + 2\Phi/c^2)$ is the sum of two equal parts, $\Phi/c^2 + \Phi/c^2$.  The first part comes from the numerator, $\sqrt{1 + 2\Phi/c^2} \approx 1 + \Phi/c^2$, which is the coefficient of $\dd t^2$ in the metric, the entry $g_{00}$.  This is the entry that gives the Newtonian acceleration of slow bodies and the different rates of clocks at different heights.  For light it gives the Newtonian half of the deflection.  The second part comes from the denominator, $1/\sqrt{1 - 2\Phi/c^2} \approx 1 + \Phi/c^2$, which is the coefficient of the spatial part of the metric, the entries $g_{11}, g_{22}, g_{33}$.  It means that near the Sun not only the rates of clocks differ from place to place: \emph{space itself is curved}.  Newton's theory has nothing that corresponds to this part.  For slow bodies its effect is negligible, because a slow body covers little distance in a given time, and the spatial terms of the interval are smaller than the time term by the factor $v^2/c^2$.  This is why Newton's theory describes the planets so well.  For a particle that passes the Sun at the speed $v$, the same derivation gives the deflection angle
+\[
+\delta = \frac{2GM}{R\, v^2} \left( 1 + \frac{v^2}{c^2} \right) ,
+\]
+where the first term is the Newtonian value and the second is due to the spatial part of the metric.  A neutron that passes the edge of the Sun at $v = c/100$ is deflected by 2.4 degrees, and the spatial part adds only one part in $10^4$ to this, so Newton's theory is sufficient.  Light moves at $c$, so for light the spatial part contributes as much as the time part, and the deflection is twice the Newtonian value.
+
+The neutron and the light ray both move on geodesics, and still their paths in space differ.  The reason is that a geodesic is a curve in spacetime, not in space.  It is determined by an event and a direction in spacetime at that event, and the direction in spacetime includes the speed: in a spacetime diagram (Section~\ref{sec:metricmatrix}) the worldline of a slow body is steep and the worldline of light is at 45 degrees.  A neutron and a light ray that pass the same point of space in the same direction of space therefore start in different directions of spacetime, and they follow different geodesics, in the same way as two great circles that leave one point of a sphere in different directions.  The paths in space are the projections of these two geodesics, and they are different curves.
+
+The same happens on the Earth with a ball and a bullet (Figure~\ref{fig:ballbullet}).  A person throws a ball at a small target that is 10 m away and at the same height, and a rifle at the same place fires a bullet at the same target.  The bullet is much faster.  It reaches the target after a very short time, in which it falls very little, so its path rises and falls by less than a millimeter.  The ball is much slower.  In the longer time that it needs it would fall far below the target, so the person throws it upward at an angle, and it follows a high arc.  From the moment they are released both the ball and the bullet are in free fall, so both worldlines are geodesics of the spacetime near the Earth.  Their paths in space are visibly different, and the only reason is that their velocities are different.  The same holds for a light ray and a neutron that travel from the same starting point past the Sun to the same detector: both worldlines are geodesics, and the neutron, which is slower, follows a path in space that is bent more.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]}]
+\draw[gray] (-1.2,0) -- (11.2,0);
+\draw[very thick,ecol] plot[domain=0:10,samples=50,smooth] ({\x},{2.6*4*\x*(10-\x)/100});
+\draw[very thick,mcol] plot[domain=0:10,samples=30,smooth] ({\x},{0.22*4*\x*(10-\x)/100});
+\fill (0,0) circle (2.2pt) node[below=3pt] {start};
+\draw[very thick] (10,-0.35) -- (10,0.35); \node[below=3pt] at (10,-0.35) {target};
+\draw[->,very thick,ecol] (0,0) -- (0.75,0.78) node[above left=-2pt] {slow};
+\draw[->,very thick,mcol] (0,0) -- (3.2,0.28); \node[mcol,anchor=north] at (2.3,-0.08) {fast};
+\node[ecol] at (5,2.9) {ball: high arc};
+\node[mcol] at (6.2,0.5) {bullet: almost straight};
+\draw[<->] (0,-1.1) -- (10,-1.1) node[midway,below] {10 m};
+\draw[->,gray] (12.2,2.4) -- (12.2,1.2) node[midway,right,black] {gravity};
+\end{tikzpicture}
+\caption{A ball and a bullet that travel from the same starting point to the same target (the arc of the bullet is exaggerated).  The arrows at the start are the two velocities.  Both bodies are in free fall, so both worldlines are geodesics, but the paths in space differ because the velocities differ.}
+\label{fig:ballbullet}
+\end{figure}
+
+\subsection{Gravitational waves}
+\label{sec:waves}
+
+In the Newtonian limit of the previous subsection nothing changed with time: the matter was at rest and so was the metric.  This subsection is about what happens when the matter moves, for example when two stars orbit each other.  By Einstein's equations the metric around them then changes as well, and the changes travel outward, away from the stars, at the speed of light as a \emph{wave of the metric, a gravitational wave}, of the kind that LIGO detected (Section~\ref{sec:history}).
+
+Gravitational waves are needed in this tutorial for two reasons.  First, they show that the metric is a field with a dynamics of its own, in the same way as the electromagnetic field: a wave continues to travel through empty space after it has left its source, and it carries energy.  Second, they are the part of the gravitational field that is quantized first.  The quanta of electromagnetic waves are photons, and the corresponding quanta of gravitational waves are the hypothetical gravitons, which have not been observed (Section~\ref{sec:gravitons}).
+
+The waves detected so far come from pairs of black holes or neutron stars that merge in distant galaxies, more than a hundred million light-years away.  When they reach the Earth they are extremely weak: they change distances by about one part in $10^{21}$.  The computation can therefore be done with an approximation.  When the gravitational field is weak we write $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ with all $|h_{\mu\nu}| \ll 1$.  This says that the metric is the Minkowski metric of special relativity plus a small correction $h_{\mu\nu}(x)$.  The split simplifies the mathematics.  Einstein's equations contain products of the metric and its derivatives, and in general they cannot be solved in closed form.  With the split, every term that contains two factors of $h_{\mu\nu}$ or of its derivatives, such as $h^2$, $(\partial h)^2$ or $h\, \partial^2 h$, is much smaller than the terms with one factor, and we drop it.  For a wave with $h \approx 10^{-21}$ the dropped terms are smaller by this factor.  What remains are linear equations for $h_{\mu\nu}$, which can be solved exactly.  This is \emph{linearized gravity}: a field $h_{\mu\nu}$ on flat spacetime.
+
+The metric $g_{\mu\nu}$ is symmetric, and so is the Minkowski metric $\eta_{\mu\nu}$, so their difference $h_{\mu\nu}$ is symmetric as well.  It has 10 independent entries, but not all of them describe something physical.  Coordinates are labels (Section~\ref{sec:diffeo}), and the entries of the metric change when the labels are changed, although the geometry stays the same.  Before solving the equations we therefore have to know which changes of $h_{\mu\nu}$ are only a relabeling.  Take a change of the coordinates in which the event with the old labels $x^\mu$ gets the new labels
+\[
+x'^\mu = x^\mu + \xi^\mu(x) ,
+\]
+with four functions $\xi^\mu(x)$ whose derivatives are small.  For example, with $\xi^\mu = (0, 0.1, 0, 0)$ the event that had the labels $x = (0, 0, 0, 0)$ now has the labels $x' = (0, 0.1, 0, 0)$.  It is the same event, with a new name.  In the new coordinates the metric is a new set of 10 functions $g'_{\mu\nu}(x')$.  They are related to the old functions by the rule of Section~\ref{sec:diffeo},
+\[
+g'(x') = J^\top g(x)\, J ,
+\]
+where both sides are taken at the same event, which has the labels $x$ in the old coordinates and $x'$ in the new ones, and $J$ is the matrix of derivatives of the old coordinates with respect to the new ones.  The old coordinates are $x^\mu = x'^\mu - \xi^\mu$, so for this change of coordinates $J$ is, to first order, the identity matrix minus the derivatives $\partial_\mu \xi^\nu$.  Writing $g = \eta + h$ on the right and $g' = \eta + h'$ on the left, and keeping terms of first order, gives the new correction in terms of the old one:
+\[
+h'_{\mu\nu} = h_{\mu\nu} - \partial_\mu \xi_\nu - \partial_\nu \xi_\mu .
+\]
+The functions $h'_{\mu\nu}$ and $h_{\mu\nu}$ are different functions.  To first order it makes no difference whether they are compared at the same event or at the same values of the labels, because the difference between the two is a product of two small quantities.  Only the derivatives of $\xi^\mu$ appear in the result: in the example above $\xi^\mu$ is constant, all labels are shifted by the same amount, and the entries of the metric do not change.
+
+Two fields $h_{\mu\nu}$ and $h'_{\mu\nu}$ that are related in this way describe the same spacetime in different coordinates.  That a change of coordinates is always allowed was known before the derivation.  What the derivation adds is the exact form of the change of $h_{\mu\nu}$, and this is used in three ways.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Physical gravitational waves.}  Suppose we are given a metric $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ and find that $h_{\mu\nu}$ can be written as $\partial_\mu \xi_\nu + \partial_\nu \xi_\mu$ with some functions $\xi^\mu$.  Then the change of coordinates with these $\xi^\mu$ gives $h'_{\mu\nu} = 0$, so the metric in the new coordinates is $\eta_{\mu\nu}$.  The spacetime is flat Minkowski spacetime, and there is no gravitational wave, even if the original entries of $h_{\mu\nu}$ oscillate like a wave.
+\item \emph{Simplifying a given field.}  Whatever field $h_{\mu\nu}(x)$ we start with, we can choose four functions $\xi^\mu(x)$ and go over to the coordinates $x'$, in which the field is $h'_{\mu\nu}$.  The four functions can be chosen so that $h'_{\mu\nu}$ satisfies four conditions that simplify the equations.  This is the coordinate choice of Section~\ref{sec:einstein}, applied to waves.
+\item \emph{Counting.}  The 10 functions $h_{\mu\nu}$ can be changed by 4 freely chosen functions without any physical change, so at most $10 - 4 = 6$ of them carry physical information.  The subtraction is justified as follows.  With four functions at our disposal we can impose four conditions.  For example, we can require that the four entries $h'_{00}, h'_{01}, h'_{02}, h'_{03}$ of the new field are zero.  By the formula above this means
+\[
+2\, \partial_0 \xi_0 = h_{00} , \qquad \partial_0 \xi_i + \partial_i \xi_0 = h_{0i} \quad (i = 1, 2, 3) ,
+\]
+which are four equations for the four unknown functions $\xi_\mu$.  They can be solved one after the other by integrating over the time, first for $\xi_0$ and then for the three $\xi_i$.  Every field $h_{\mu\nu}$ can therefore be brought, by a change of coordinates, to a form with only the six entries $h'_{ij}$.  The count is completed below.
+\end{itemize}
+Electromagnetism has a freedom of the same kind: the potential $A_\mu$, from which the electric and magnetic fields are computed, can be changed to $A_\mu + \partial_\mu \chi$ with any function $\chi$ without changing the fields.  Such a freedom is called a \emph{gauge freedom}.
+
+In empty space, and with a suitable choice of $\xi^\mu$, the linearized Einstein equations become the wave equation
+\[
+\left( -\frac{1}{c^2} \frac{\partial^2}{\partial t^2} + \nabla^2 \right) h_{\mu\nu} = 0 .
+\]
+This equation holds for every weak field in empty space.  No particular shape of the wave has been assumed so far.  Its solutions that change with time are gravitational waves traveling at the speed of light.  (The static field outside a body, as in Section~\ref{sec:newtonian}, also satisfies the equation and is not a wave.)  The simplest waves are plane waves, which travel in one direction with one frequency, and every wave is a sum of plane waves with different directions and frequencies.  For a plane wave traveling along $z$ with the frequency $\omega$, the choice of $\xi^\mu$ can be made so that
+\[
+h_{\mu\nu} =
+\begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & h_+ & h_\times & 0 \\ 0 & h_\times & -h_+ & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+\cos\!\big(\omega (t - z/c)\big) .
+\]
+Compared with the six entries $h_{ij}$ that were left after the change of coordinates above, four more conditions hold here: the three entries that involve the direction of travel are zero, $h_{zz} = h_{xz} = h_{yz} = 0$, and $h_{xx} = -h_{yy}$.  They are not a further choice of ours.  They follow from Einstein's equations in empty space together with the coordinate freedom that is still left, and they hold for every plane wave, with its direction of travel in place of $z$.  Two numbers remain, $h_+ = h_{xx} = -h_{yy}$ and $h_\times = h_{xy}$, the amplitudes of the two polarizations (Figure~\ref{fig:hreduce}).  The form above takes the same phase for both; in general the two polarizations can also differ in phase.  A wave with $h_+$ stretches distances along $x$ by the fraction $h_+/2$ while compressing them along $y$ by the same fraction, and half a period later the reverse.  A wave with $h_\times$ does the same along the two diagonals (Figure~\ref{fig:polar}).  The particles in the figure are freely falling: no force other than gravity acts on them.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2mm]}]
+\begin{scope}[xshift=0.00cm]
+\node[black] at (0.00,0.00) {$h_{00}$};
+\node[black] at (0.74,0.00) {$h_{01}$};
+\node[black] at (1.48,0.00) {$h_{02}$};
+\node[black] at (2.22,0.00) {$h_{03}$};
+\node[black] at (0.00,-0.60) {$h_{10}$};
+\node[black] at (0.74,-0.60) {$h_{11}$};
+\node[black] at (1.48,-0.60) {$h_{12}$};
+\node[black] at (2.22,-0.60) {$h_{13}$};
+\node[black] at (0.00,-1.20) {$h_{20}$};
+\node[black] at (0.74,-1.20) {$h_{21}$};
+\node[black] at (1.48,-1.20) {$h_{22}$};
+\node[black] at (2.22,-1.20) {$h_{23}$};
+\node[black] at (0.00,-1.80) {$h_{30}$};
+\node[black] at (0.74,-1.80) {$h_{31}$};
+\node[black] at (1.48,-1.80) {$h_{32}$};
+\node[black] at (2.22,-1.80) {$h_{33}$};
+\draw[thick] (-0.42,0.32) to[bend right=18] (-0.42,-2.12); \draw[thick] (2.64,0.32) to[bend left=18] (2.64,-2.12);
+\node[anchor=north,align=center] at (1.11,-2.30) {16 entries\\ };
+\end{scope}
+\begin{scope}[xshift=4.25cm]
+\node[mcol] at (0.00,0.00) {$\boldsymbol{h_{00}}$};
+\node[mcol] at (0.74,0.00) {$\boldsymbol{h_{01}}$};
+\node[mcol] at (1.48,0.00) {$\boldsymbol{h_{02}}$};
+\node[mcol] at (2.22,0.00) {$\boldsymbol{h_{03}}$};
+\node[black!35] at (0.00,-0.60) {$h_{01}$};
+\node[mcol] at (0.74,-0.60) {$\boldsymbol{h_{11}}$};
+\node[mcol] at (1.48,-0.60) {$\boldsymbol{h_{12}}$};
+\node[mcol] at (2.22,-0.60) {$\boldsymbol{h_{13}}$};
+\node[black!35] at (0.00,-1.20) {$h_{02}$};
+\node[black!35] at (0.74,-1.20) {$h_{12}$};
+\node[mcol] at (1.48,-1.20) {$\boldsymbol{h_{22}}$};
+\node[mcol] at (2.22,-1.20) {$\boldsymbol{h_{23}}$};
+\node[black!35] at (0.00,-1.80) {$h_{03}$};
+\node[black!35] at (0.74,-1.80) {$h_{13}$};
+\node[black!35] at (1.48,-1.80) {$h_{23}$};
+\node[mcol] at (2.22,-1.80) {$\boldsymbol{h_{33}}$};
+\draw[thick] (-0.42,0.32) to[bend right=18] (-0.42,-2.12); \draw[thick] (2.64,0.32) to[bend left=18] (2.64,-2.12);
+\node[anchor=north,align=center] at (1.11,-2.30) {10 independent\\ symmetry};
+\end{scope}
+\begin{scope}[xshift=8.50cm]
+\node[black!35] at (0.00,0.00) {$0$};
+\node[black!35] at (0.74,0.00) {$0$};
+\node[black!35] at (1.48,0.00) {$0$};
+\node[black!35] at (2.22,0.00) {$0$};
+\node[black!35] at (0.00,-0.60) {$0$};
+\node[mcol] at (0.74,-0.60) {$\boldsymbol{h_{11}}$};
+\node[mcol] at (1.48,-0.60) {$\boldsymbol{h_{12}}$};
+\node[mcol] at (2.22,-0.60) {$\boldsymbol{h_{13}}$};
+\node[black!35] at (0.00,-1.20) {$0$};
+\node[black!35] at (0.74,-1.20) {$h_{12}$};
+\node[mcol] at (1.48,-1.20) {$\boldsymbol{h_{22}}$};
+\node[mcol] at (2.22,-1.20) {$\boldsymbol{h_{23}}$};
+\node[black!35] at (0.00,-1.80) {$0$};
+\node[black!35] at (0.74,-1.80) {$h_{13}$};
+\node[black!35] at (1.48,-1.80) {$h_{23}$};
+\node[mcol] at (2.22,-1.80) {$\boldsymbol{h_{33}}$};
+\draw[thick] (-0.42,0.32) to[bend right=18] (-0.42,-2.12); \draw[thick] (2.64,0.32) to[bend left=18] (2.64,-2.12);
+\node[anchor=north,align=center] at (1.11,-2.30) {6 independent\\ choice of coordinates};
+\end{scope}
+\begin{scope}[xshift=12.75cm]
+\node[black!35] at (0.00,0.00) {$0$};
+\node[black!35] at (0.74,0.00) {$0$};
+\node[black!35] at (1.48,0.00) {$0$};
+\node[black!35] at (2.22,0.00) {$0$};
+\node[black!35] at (0.00,-0.60) {$0$};
+\node[ecol] at (0.74,-0.60) {$\boldsymbol{h_+}$};
+\node[pcol] at (1.48,-0.60) {$\boldsymbol{h_\times}$};
+\node[black!35] at (2.22,-0.60) {$0$};
+\node[black!35] at (0.00,-1.20) {$0$};
+\node[black!35] at (0.74,-1.20) {$h_\times$};
+\node[black!35] at (1.48,-1.20) {$-h_+$};
+\node[black!35] at (2.22,-1.20) {$0$};
+\node[black!35] at (0.00,-1.80) {$0$};
+\node[black!35] at (0.74,-1.80) {$0$};
+\node[black!35] at (1.48,-1.80) {$0$};
+\node[black!35] at (2.22,-1.80) {$0$};
+\draw[thick] (-0.42,0.32) to[bend right=18] (-0.42,-2.12); \draw[thick] (2.64,0.32) to[bend left=18] (2.64,-2.12);
+\node[anchor=north,align=center] at (1.11,-2.30) {2 independent\\ Einstein's equations};
+\end{scope}
+\draw[->,thick] (2.84,-0.90) -- (3.63,-0.90);
+\draw[->,thick] (7.09,-0.90) -- (7.88,-0.90);
+\draw[->,thick] (11.34,-0.90) -- (12.13,-0.90);
+\end{tikzpicture}
+\caption{The independent entries of the field $h_{\mu\nu}$, step by step, in color and bold.  Gray entries are zero or equal to another entry.  First: the full $4 \times 4$ matrix.  Second: the matrix is symmetric, so the entries below the diagonal repeat those above it.  Third: with a suitable choice of the four functions $\xi^\mu$ the entries with an index 0 are zero.  Fourth: for a plane wave that travels in the direction $z$ (index 3), the linearized Einstein equations, together with the remaining coordinate freedom, limit the matrix to this form, with the two amplitudes $h_+$ and $h_\times$.}
+\label{fig:hreduce}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small]
+\foreach \k/\lab/\e in {0/{0}/0.3, 1/{\pi/2}/0, 2/{\pi}/-0.3, 3/{3\pi/2}/0, 4/{2\pi}/0.3} {
+\node at (2.8*\k,1.2) {$\omega t = \lab$};
+\begin{scope}[xshift=2.8*\k cm]
+\draw[gray,dashed] (0,0) circle (0.72);
+\foreach \a in {0,30,...,330} \fill ({0.72*(1+\e)*cos(\a)},{0.72*(1-\e)*sin(\a)}) circle (1.6pt);
+\end{scope}
+\begin{scope}[xshift=2.8*\k cm,yshift=-2.2cm,rotate=45]
+\draw[gray,dashed] (0,0) circle (0.72);
+\foreach \a in {0,30,...,330} \fill ({0.72*(1+\e)*cos(\a)},{0.72*(1-\e)*sin(\a)}) circle (1.6pt);
+\end{scope}}
+\node[anchor=east] at (-1.2,0) {$h_+$};
+\node[anchor=east] at (-1.2,-2.2) {$h_\times$};
+\draw[->] (12.5,-1.5)--(13.3,-1.5) node[right]{$x$};
+\draw[->] (12.5,-1.5)--(12.5,-0.7) node[above]{$y$};
+\end{tikzpicture}
+\caption{The two polarizations of a gravitational wave that travels along $z$, toward the reader.  Each panel shows a ring of freely falling particles in the $xy$ plane at one moment, with the undisturbed ring dashed.  The wave $h_+$ stretches the ring along $x$ while compressing it along $y$, and half a period later the reverse.  The wave $h_\times$ does the same along the two diagonals.  The deformation is exaggerated: for the wave detected in 2015 it was one part in $10^{21}$.}
+\label{fig:polar}
+\end{figure}
+
+The two polarizations are independent: the pattern of $h_\times$ is the pattern of $h_+$ turned by 45 degrees in space, and at no time is the ring of $h_+$ stretched along a diagonal.  For light the two polarizations are oscillations along $x$ and along $y$, because the electric field of a light wave is an arrow in the $xy$ plane, with two components.  The field of a gravitational wave is not an arrow but a pattern of stretching.  In empty space gravity deforms a small cloud of freely falling particles without changing its volume, as in the tidal stretching near the Earth (Figure~\ref{fig:tidal}).  A wave does not act along its direction of travel, so a stretching along $x$ always comes with an equal compression along $y$, which is the condition $h_{xx} = -h_{yy}$.  ``Stretching along $x$'' and ``stretching along $y$'' are therefore the same wave $h_+$ with opposite signs, and the second independent wave is the same pattern along the diagonals.
+
+The two fields also differ in how they behave under a rotation around the direction of travel.  An arrow turned by 180 degrees is the opposite arrow, and it returns to itself after 360 degrees.  Its independent direction is at 90 degrees.  For the stretching pattern all these angles are half as large.  The ellipse of $h_+$, which is long along $x$, turned by 90 degrees is long along $y$: this is the opposite pattern, the one that the same wave has half a period later (Figure~\ref{fig:polar}).  The ellipse returns to itself after 180 degrees, and the independent pattern $h_\times$ is at 45 degrees.  This factor of two is the reason why the photon is called a particle of spin 1 and the graviton a particle of spin 2 (Section~\ref{sec:gravitons}).
+
+\topic{Degrees of freedom}
+The count of two holds in general: the metric has 10 components at each point, the four functions $\xi^\mu$ of a coordinate change remove four, and four of the 10 Einstein equations, which contain no second time derivatives, remove four more.  These four equations are called \emph{constraints}, because they restrict the initial data and do not determine propagation.  That leaves $10 - 4 - 4 = 2$ degrees of freedom per point of space.  Electromagnetism has the same structure with smaller numbers: 4 components of $A_\mu$, one gauge function, one constraint (Gauss's law), and $4 - 1 - 1 = 2$ polarizations of light.  The number two is used when the waves are quantized: a graviton, like a photon, has two polarization states (Section~\ref{sec:gravitons}).
+
+\topic{Example: the first detected wave}
+The first detected wave, GW150914, came from two black holes of about 36 and 29 solar masses that orbited each other and merged, at a distance of about 1.3 billion light years (Figure~\ref{fig:gw150914}).  At the Earth it had a peak amplitude $h \approx 10^{-21}$ \cite{ligo2016}.  A wave of this amplitude that arrives from straight above, with the polarization $h_+$ along the arms, changes the length $L = 4$ km of a LIGO detector arm by $hL/2 = 2 \times 10^{-18}$ m, about a thousandth of the diameter of a proton: while one arm is longer by this amount, the other is shorter, and half a period later the reverse (Figure~\ref{fig:ligo}).  A detector of this kind measures one number at each moment, the difference of the lengths of its two arms.  This number is one combination of $h_+$ and $h_\times$, which depends on the direction of the source and on the orientation of the arms.  The two LIGO detectors that recorded GW150914 have nearly parallel arms, so both measured nearly the same combination, and the two polarizations could not be separated.  Separating them requires detectors with different orientations.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2mm]}]
+\draw[gray,dotted] (0,0) circle (0.5);
+\fill (-0.5,0) circle (0.2); \fill (0.5,0) circle (0.17);
+\node[align=center] at (0,-1.25) {two black holes\\36 and 29 solar masses};
+\foreach \r/\o in {1.1/90,1.6/80,2.1/70,2.6/60,3.1/50,3.6/40} { \draw[mcol!\o,thick] (0,0) ++(-28:\r) arc (-28:28:\r); }
+\draw[->,thick,mcol] (4.0,0) -- (5.0,0);
+\node[mcol] at (2.6,1.75) {gravitational wave};
+\draw[dashed] (5.2,0) -- (7.4,0);
+\node[above] at (6.3,0.05) {1.3 billion light-years};
+\foreach \r/\o in {7.9/40,8.4/40,8.9/40} { \draw[mcol!\o,thick] (0,0) ++(-6:\r) arc (-6:6:\r); }
+\begin{scope}[xshift=10.0cm,yshift=-0.9cm]
+\draw[gray,dashed] (0,0) -- (2.2,0); \draw[gray,dashed] (0,0) -- (0,2.2);
+\draw[line width=1.6pt,ecol] (0,0) -- (2.6,0); \draw[line width=1.6pt,ecol] (0,0) -- (0,1.8);
+\fill (0,0) circle (2pt);
+\draw[thick] (2.6,-0.18) -- (2.6,0.18); \draw[thick] (-0.18,1.8) -- (0.18,1.8);
+\draw[gray] (2.2,-0.18) -- (2.2,0.18); \draw[gray] (-0.18,2.2) -- (0.18,2.2);
+\node[anchor=south] at (1.5,0.08) {longer by $hL/2$};
+\node[anchor=west] at (0.3,1.8) {shorter by $hL/2$};
+\node[align=center] at (1.3,-0.75) {LIGO detector, arms $L = 4$ km\\ $hL/2 = 2 \times 10^{-18}$ m};
+\end{scope}
+\end{tikzpicture}
+\caption{The first detected gravitational wave, GW150914 (not to scale).  Two black holes orbit each other and merge, and the wave travels outward at the speed of light.  After 1.3 billion years it passes the Earth, where it makes one arm of the detector longer and the other shorter by $hL/2$, with $h \approx 10^{-21}$.  The dashed gray lines are the arms without the wave, and the change of length is strongly exaggerated.}
+\label{fig:gw150914}
+\end{figure}
+
+\subsection{Summary}
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Metric.}  The geometry of spacetime is given by the metric $g_{\mu\nu}$, a matrix at each event from which the interval between neighboring events is computed.  The worldlines of bodies in free fall and the light cones follow from it.
+\item \emph{Coordinates.}  Coordinates are labels of events without physical meaning.  The same geometry is described by different matrices in different coordinates, and only statements that do not depend on the labels are physical (diffeomorphism invariance).
+\item \emph{Curvature.}  Curvature is computed from the metric through the Christoffel symbols and the Riemann tensor.  It vanishes for a flat geometry in any coordinates, and for a sphere of radius $r_0$ it is $1/r_0^2$.
+\item \emph{Einstein's equations.}  The curvature is determined by the energy and momentum of matter, $G_{\mu\nu} = (8\pi G/c^4)\, T_{\mu\nu}$.  The equations follow from the Einstein-Hilbert action, which is used for the quantization in the later sections.
+\item \emph{Newtonian limit.}  For weak fields that do not change in time and slow matter, the equations reduce to Newton's law of gravity.
+\item \emph{Gravitational waves.}  Small deviations of the metric from flat spacetime travel as waves at the speed of light, with two polarizations.  These two functions are the physical degrees of freedom of the gravitational field.
+\end{itemize}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">The curves show entropies during the evaporation of a black hole, in units of its initial entropy. Drag the slider to move through the evaporation.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Evaporation and the Page curve</span><a class="lnk" href="../index.html#sec-6-4">Section 6.4</a></div>
+      <div class="ty-row"><label for="rng-t">Time</label><input type="range" id="rng-t" min="0" max="0.999" step="0.001"><span class="val" id="val-t"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-start">Start</button>
+        <button class="btn" id="btn-page">Page time</button>
+        <button class="btn" id="btn-late">Late</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The information problem</span></div>
+      <div class="ty-note">
+        <p>The mass falls as the black hole radiates, slowly at first and fast at the end. The temperature is proportional to 1/M and the entropy of the black hole to M².</p>
+        <p>In Hawking's calculation every quantum of the radiation is entangled with a partner inside, so the entropy of the radiation only rises (dashed).</p>
+        <p>If the evaporation obeys the rules of quantum mechanics, the entropy of the radiation cannot be larger than the entropy of the black hole that is left. For a typical quantum system it turns around at the Page time and returns to zero (the Page curve).</p>
+        <p>The curves are schematic: the radiation is assumed to carry exactly the entropy that the black hole loses.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

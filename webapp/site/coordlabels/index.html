@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">One flat spacetime with two particles, each with a clock. Time runs upward. The sliders change the coordinate system: the grid lines move, and the particles and their collision stay where they are.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Coordinates as labels</span><a class="lnk" href="../index.html#sec-5-2">Section 5.2</a></div>
+      <div class="ty-row"><label for="rng-a">Tilt of the grid, a</label><input type="range" id="rng-a" min="-0.4" max="0.4" step="0.01"><span class="val" id="val-a"></span></div>
+      <div class="ty-row"><label for="rng-b">Wave of the grid, b</label><input type="range" id="rng-b" min="-0.4" max="0.4" step="0.01"><span class="val" id="val-b"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-1" title="a = 0, b = 0">Coordinates 1 (undeformed)</button>
+        <button class="btn" id="btn-2" title="a = 0.24, b = 0.31">Coordinates 2</button>
+        <button class="btn" id="btn-3" title="a = −0.3, b = −0.4">Coordinates 3</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What is computed</span></div>
+      <div class="ty-note">
+        <p>Coordinates are labels of the events. Every coordinate system here describes the same spacetime. In coordinates 1 the first coordinate is the position x and the second is the time t, in units with c = 1, and the interval is <span class="ty-eq">ds² = −dt² + dx²</span></p>
+        <p>In a deformed system the numbers (p, q) label the event with <span class="ty-eq">x = p + a q,&emsp;t = q + b sin(2π p/5)</span></p>
+        <p>The particles move on straight lines with the velocities 0.5 and −0.6. Each clock shows 0 at the lower end of its line. Its reading after the time Δt is the proper time <span class="ty-eq">Δτ = Δt √(1 − v²)</span></p>
+        <p>The page also computes each reading in the current coordinates: it writes the interval in the coordinates (p, q) and adds up √(−ds²) along the line.</p>
+        <p>A quantity at the collision, such as the reading of a clock or the value of a field, is the same in all coordinate systems. A quantity at the coordinates (2, 3) is not: in another system these numbers label a different event.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

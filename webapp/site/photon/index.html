@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Light rays come in from the left. The black disk is the black hole, and the dashed circle is r = 1.5 r_s, where light can circle.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Light rays near a black hole</span><a class="lnk" href="../index.html#sec-6-1">Section 6.1</a></div>
+      <div class="ty-row"><label for="rng-b">Aiming distance b</label><input type="range" id="rng-b" min="0.2" max="10" step="0.001"><span class="val" id="val-b"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-weak">Far away, b = 8</button>
+        <button class="btn" id="btn-close">Close, b = 3</button>
+        <button class="btn" id="btn-crit">Just outside the critical value</button>
+        <button class="btn" id="btn-cap">Captured, b = 2.5</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Result</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Three kinds of path</span></div>
+      <div class="ty-note">
+        <p>The aiming distance b is the distance at which the ray would pass the center if there were no gravity.</p>
+        <p>A ray that is aimed far away is deflected by a small angle, which is 2 r_s/b for large b. This is the deflection of starlight of Section 2.5.</p>
+        <p>Closer in, the deflection grows. A ray aimed at exactly the critical value b = (3√3/2) r_s = 2.59808 r_s winds onto the circle r = 1.5 r_s. Rays just outside this value circle the black hole one or more times before they leave.</p>
+        <p>A ray with a smaller b crosses the horizon and does not come out.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

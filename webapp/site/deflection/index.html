@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="app.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel df">
+  <div class="df-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="df-hint">Drag up or down in the view to change the impact parameter b of the incoming path. Lengths are in units of the radius R of the Sun. The mass is exaggerated so that the bending is visible.</div>
+    <div class="df-legend" id="legend"></div>
+  </div>
+  <aside class="df-side" id="side"><div class="df-col" id="col">
+    <section class="df-card">
+      <div class="df-h"><span>Path past the Sun</span><a class="lnk" href="../index.html#sec-2-5">Section 2.5</a></div>
+      <div class="df-row"><label for="rng-m" title="G is Newton's constant, M the mass, c the speed of light, R the radius of the Sun">Strength GM/(c²R)</label><input type="range" id="rng-m" min="-3" max="-1" step="0.01"><span class="val" id="val-m"></span></div>
+      <div class="df-row"><label for="rng-b" title="Distance between the incoming straight line and the center of the Sun">Impact parameter b</label><input type="range" id="rng-b" min="1.05" max="6" step="0.01"><span class="val" id="val-b"></span></div>
+      <div class="df-row"><label for="rng-v" title="Speed far from the Sun, as a fraction of the speed of light c">Speed v/c</label><input type="range" id="rng-v" min="0.05" max="1" step="0.01"><span class="val" id="val-v"></span></div>
+      <div class="df-row wrap">
+        <button class="btn" id="btn-light" title="Sets v = c and the strength 0.02">Light (v = c)</button>
+        <button class="btn" id="btn-slow" title="Sets v = 0.2 c, the strength 0.001 and b = 6">Slow particle, for example a neutron (v = 0.2 c)</button>
+      </div>
+      <div class="df-row wrap">
+        <span class="df-lab">Metric</span>
+        <button class="btn" id="btn-full" title="Time part and spatial part of the weak-field metric">Full metric</button>
+        <button class="btn" id="btn-time" title="Only the time part of the metric. For small angles it gives Newton's value, 2GM/(bv²).">Time part only (Newton's value)</button>
+      </div>
+      <div class="df-row wrap">
+        <label class="chk"><input type="checkbox" id="chk-both"> both paths</label>
+        <label class="chk"><input type="checkbox" id="chk-straight"> undeflected line</label>
+        <label class="chk"><input type="checkbox" id="chk-fan"> fan of paths</label>
+      </div>
+    </section>
+    <section class="df-card">
+      <div class="df-h"><span>Deflection angle δ</span><span class="df-sub">between the incoming and outgoing directions</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="df-card">
+      <div class="df-h"><span>The factor 2</span></div>
+      <div class="df-note" id="explain">
+        <p>Weak-field metric, with the potential Φ = −GM/r at distance r from the center:<br>
+        <span class="df-eq">ds² = −(1 + 2Φ/c²) c²dt² + (1 − 2Φ/c²)(dx² + dy² + dz²)</span></p>
+        <p>The time part alone gives Newton's value 2GM/(b v²). The spatial part adds 2GM/(b c²). The sum is
+        <span class="df-eq">δ = (2GM/(b v²)) (1 + v²/c²)</span></p>
+        <p>For light, v = c, the two parts are equal and δ = 4GM/(c²b), twice Newton's value. For a slow particle the spatial part is only the fraction v²/c² of the time part: 4 percent at v = 0.2 c. Newton's theory is then enough.</p>
+        <p>The formulas hold for small deflection angles, that is, for small GM/(b v²). The path is computed to first order in Φ. The measured values approach the formula values as GM/(b v²) decreases.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="app.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel gw">
+  <div class="gw-left">
+    <div class="gw-view" id="view">
+      <canvas id="canvas"></canvas>
+      <div class="gw-hint">The xy plane, seen along the z axis. The wave travels along z, toward you. Each dot is a freely falling particle.</div>
+      <div class="gw-key">
+        <span><i class="dash"></i>ring at rest</span>
+        <span><i class="line arm"></i>detector arms</span>
+        <span><i class="line str"></i>direction of stretching</span>
+      </div>
+    </div>
+    <div class="gw-chart">
+      <div class="gw-chart-h">
+        <span class="t">Detector signal over the last 3 periods</span>
+        <span><i class="line s"></i>s</span>
+        <span><i class="line hp"></i>h₊</span>
+        <span><i class="line hc"></i>h×</span>
+      </div>
+      <canvas id="chart"></canvas>
+    </div>
+  </div>
+  <aside class="gw-side" id="side"><div class="gw-col" id="col">
+    <section class="gw-card" id="box-wave">
+      <div class="gw-h"><span>Wave</span><a class="lnk" href="../index.html#sec-2-6">Section 2.6</a></div>
+      <div class="gw-row"><label for="rng-ap">A₊, amplitude of h₊</label><input type="range" id="rng-ap" min="0" max="0.4" step="0.01"><span class="val" id="val-ap"></span></div>
+      <div class="gw-row"><label for="rng-ac">A×, amplitude of h×</label><input type="range" id="rng-ac" min="0" max="0.4" step="0.01"><span class="val" id="val-ac"></span></div>
+      <div class="gw-row"><label for="rng-phi">φ, phase of h× relative to h₊</label><input type="range" id="rng-phi" min="0" max="360" step="1"><span class="val" id="val-phi"></span></div>
+      <div class="gw-row wrap" id="presets">
+        <button class="btn" data-preset="plus">Only h₊</button>
+        <button class="btn" data-preset="cross">Only h×</button>
+        <button class="btn" data-preset="inphase">Both in phase</button>
+        <button class="btn" data-preset="circular">Circular</button>
+      </div>
+      <div class="gw-row"><label for="rng-ex">Exaggeration</label><input type="range" id="rng-ex" min="0.25" max="2" step="0.05"><span class="val wide" id="val-ex"></span></div>
+      <div class="gw-row"><label for="rng-speed">Speed</label><input type="range" id="rng-speed" min="0.05" max="1" step="0.05"><span class="val wide" id="val-speed"></span></div>
+      <div class="gw-row"><button class="btn" id="btn-play"></button><input type="range" id="rng-t" min="0" max="1" step="0.005" aria-label="Time within one period"><span class="val wide" id="val-t"></span></div>
+      <div class="gw-row wrap"><label class="chk"><input type="checkbox" id="chk-grid"> more particles on a grid</label><span class="dim" id="t-hint"></span></div>
+      <div class="gw-note last">h₊(t) = A₊ cos(ωt) and h×(t) = A× cos(ωt + φ), where ω is the angular frequency and t is the time. The amplitudes are in units of 10⁻²¹, about the size of the waves that reach Earth. The drawing multiplies every displacement by the exaggeration, so the real effect is about 10²¹ times smaller than drawn.</div>
+    </section>
+    <section class="gw-card" id="box-det">
+      <div class="gw-h"><span>Detector</span></div>
+      <div class="gw-row"><label for="rng-psi">ψ, angle of arm 1 from x</label><input type="range" id="rng-psi" min="0" max="180" step="0.5"><span class="val" id="val-psi"></span></div>
+      <div class="gw-row wrap" id="det-presets">
+        <button class="btn" data-psi="0">Arms along x and y</button>
+        <button class="btn" data-psi="45">Detector turned by 45°</button>
+      </div>
+      <div class="gw-out" id="out-combo"></div>
+      <dl class="gw-kv" id="readout"></dl>
+      <div class="gw-note last">L is the rest length of each arm. δL₁ and δL₂ are the changes of the two arm lengths. The signal is s = (δL₁ − δL₂)/L. All values are in units of 10⁻²¹.</div>
+    </section>
+    <section class="gw-card" id="box-text">
+      <div class="gw-h"><span>What the view shows</span></div>
+      <p>A particle at rest position (x, y) is drawn at (x + ½(h₊x + h×y), y + ½(h×x − h₊y)).</p>
+      <p>h₊ stretches the ring along x and compresses it along y, then the reverse. The pattern of h× is the pattern of h₊ turned by 45°. A₊, A× and φ can be set separately, so the wave has two independent components.</p>
+      <p>A stretching along one direction always comes with an equal compression along the perpendicular direction. The area of the ring stays the same to first order in the amplitude.</p>
+      <p>An arm along the unit vector n changes by δL/L = ½ h<sub>ij</sub> n<sub>i</sub> n<sub>j</sub>. One detector therefore measures one combination, s = h₊ cos 2ψ + h× sin 2ψ.</p>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Left: the probabilities of the four results when both qubits are measured. Right: the entanglement entropy of the first qubit.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Two qubits</span><a class="lnk" href="../index.html#sec-8-2">Section 8.2</a></div>
+      <div class="ty-row"><label for="rng-a0">Amplitude of |00⟩</label><input type="range" id="rng-a0" min="-1" max="1" step="0.01"><span class="val" id="val-a0"></span></div>
+      <div class="ty-row"><label for="rng-a1">Amplitude of |01⟩</label><input type="range" id="rng-a1" min="-1" max="1" step="0.01"><span class="val" id="val-a1"></span></div>
+      <div class="ty-row"><label for="rng-a2">Amplitude of |10⟩</label><input type="range" id="rng-a2" min="-1" max="1" step="0.01"><span class="val" id="val-a2"></span></div>
+      <div class="ty-row"><label for="rng-a3">Amplitude of |11⟩</label><input type="range" id="rng-a3" min="-1" max="1" step="0.01"><span class="val" id="val-a3"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-bell">(|00⟩ + |11⟩)/√2</button>
+        <button class="btn" id="btn-prod">(|00⟩ + |01⟩)/√2</button>
+        <button class="btn" id="btn-part">Partly entangled</button>
+        <button class="btn" id="btn-all">All four equal</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Calculation</span><span class="ty-sub">for the first qubit</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The steps</span></div>
+      <div class="ty-note">
+        <p>The sliders set four real numbers, which are divided by a common factor so that the probabilities add up to 1. Complex amplitudes are treated in the same way.</p>
+        <p>The bars show the probabilities of the results 00, 01, 10 and 11 when both qubits are measured. The uncertainty of this result is not the entanglement entropy. For example, (|00⟩ + |01⟩)/√2 has two possible results and the entanglement entropy 0.</p>
+        <p>The normalized amplitudes are written as a table M with one row for each state of the first qubit and one column for each state of the second. The table M M† gives the probabilities of all measurements on the first qubit alone. Here † means: exchange rows and columns and take the complex conjugate. The eigenvalues p₁, p₂ of M M† are the probabilities of the two results of the measurement on the first qubit whose result is least uncertain. The entanglement entropy is <span class="ty-eq">−p₁ log p₁ − p₂ log p₂</span></p>
+        <p>The pair as a whole is in one state, so the entropy of the pair is zero for every setting. This holds also when the measurement of both qubits has several possible results. One qubit alone can have an entropy above zero because it is entangled with the other. The entanglement entropy of one qubit is between 0 and log 2 = 0.693.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

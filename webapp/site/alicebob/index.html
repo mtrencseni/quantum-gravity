@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Alice holds a mass in a superposition of an upper and a lower position. Bob, far away, releases a test mass or does nothing. The two strips are what Alice finds when she recombines her superposition.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Alice and Bob</span><a class="lnk" href="../index.html#sec-3-6">Section 3.6</a></div>
+      <div class="ty-note" style="margin-bottom:0.375rem">Alice prepared her superposition long before the experiment, so the gravitational field of each position has already reached Bob. At an agreed time, Bob either releases his test mass or does nothing. At the same time, Alice brings the two parts of her superposition together and checks for interference. Both finish before light could travel between them.</div>
+      <div class="ty-row"><label for="rng-q" title="Mass quadrupole of the superposition (about mass times the square of the separation), relative to the threshold">Size of Alice's superposition</label><input type="range" id="rng-q" min="-1.5" max="1.5" step="0.01"><span class="val" id="val-q"></span></div>
+      <div class="ty-row wrap">
+        <span class="ty-lab">Properties of the gravitational field</span>
+      </div>
+      <div class="ty-row wrap">
+        <label class="chk"><input type="checkbox" id="chk-fluct"> fluctuations of the metric in empty space</label>
+      </div>
+      <div class="ty-row wrap">
+        <label class="chk"><input type="checkbox" id="chk-grav"> gravitational waves consist of gravitons</label>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Outcome</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The argument</span></div>
+      <div class="ty-note">
+        <p>This page is a schematic model of the argument. The slider sets the mass quadrupole of Alice's superposition relative to a threshold. With fluctuations of the metric switched on, Bob can determine the position of her mass only above the threshold. With gravitons switched on, Alice's recombination emits a graviton above the same threshold, and she finds no interference. The two thresholds are drawn as sharp and equal for simplicity. They are not computed probabilities of emission or measurement. The original analysis shows only that Bob cannot determine the position unless a graviton is emitted.</p>
+        <p>Alice finds interference only if nothing holds a record of the position of her mass.</p>
+        <p>With both properties switched on, Alice's result is the same whatever Bob does. If her superposition is large enough for Bob's test mass to record the position, her own recombination emits a graviton, which is a record as well.</p>
+        <p>With either property switched off, there are sizes at which Bob's choice decides what Alice finds. That would be a signal faster than light.</p>      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

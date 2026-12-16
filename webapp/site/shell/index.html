@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">A system inside a sphere of 1 m³, and a shell of matter outside it. The bars show entropies on a logarithmic scale.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Shell and second law</span><a class="lnk" href="../index.html#sec-8-1">Section 8.1</a></div>
+      <div class="ty-row"><label for="rng-m">Mass of the system, m</label><input type="range" id="rng-m" min="-30" max="-0.01" step="0.01"><span class="val" id="val-m"></span></div>
+      <div class="ty-row"><label for="rng-s">Its entropy, S</label><input type="range" id="rng-s" min="-45" max="3" step="0.01"><span class="val" id="val-s"></span></div>
+      <div class="ty-row"><label for="rng-sh">Entropy of the shell</label><input type="range" id="rng-sh" min="-45" max="0" step="0.01"><span class="val" id="val-sh"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-drop">Let the shell fall in</button>
+        <button class="btn" id="btn-reset">Reset</button>
+      </div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-water" title="1000 kg of water at 25 °C: 2.8·10²⁹ k_B, from the standard molar entropy of 69.95 J/(mol K)">1 m³ of water</button>
+        <button class="btn" id="btn-bound">Half the bound</button>
+        <button class="btn" id="btn-over">10 times the bound</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Entropy before and after</span><span class="ty-sub">sphere of 1 m³</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The argument</span></div>
+      <div class="ty-note">
+        <p>The sphere has the radius 0.62 m. The black hole whose horizon is the sphere has the mass M = 4.2·10²⁶ kg and the entropy S_BH = 4.6·10⁶⁹ k_B.</p>
+        <p>A system inside the sphere has a mass m below M. A shell with the mass M − m falls onto it, and the two together form this black hole.</p>
+        <p>Before, the entropy was S + S_shell. After, it is S_BH. By the second law it cannot have decreased, so <span class="ty-eq">S + S_shell ≤ S_BH</span> and a system with more entropy than S_BH cannot fit inside the sphere.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">An observer falls in and sends a flash of light at equal intervals of their own clock. The flashes travel outward to an observer who stays far away.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Falling in, seen from far away</span><a class="lnk" href="../index.html#sec-6-1">Section 6.1</a></div>
+      <div class="ty-row"><label for="rng-tau">Clock of the falling observer</label><input type="range" id="rng-tau" min="0" max="9.79" step="0.01"><span class="val" id="val-tau"></span></div>
+      <div class="ty-row"><label for="rng-dt">Interval between flashes</label><input type="range" id="rng-dt" min="0.25" max="2" step="0.25"><span class="val" id="val-dt"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-play">Play</button>
+        <button class="btn" id="btn-reset">Start</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Flashes</span></div>
+      <div id="out"></div>
+      <div class="ty-note" style="margin-top:0.375rem">
+        <p>"sent at" is the reading of the falling observer's clock. "arrives at" is the time on the vertical axis at which the flash crosses the line at 8 r_s. The difference between two arrival times is the interval that the distant observer measures between the two flashes. "frequency" is the frequency received at a very large distance, as a percentage of the frequency that the falling observer sends.</p>
+        <p>The time on the vertical axis agrees with the falling observer's clock along their path. The line at 8 r_s only marks where the arrivals are drawn.</p>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Two clocks</span></div>
+      <div class="ty-note">
+        <p>On their own clock the observer crosses the horizon after a finite time and reaches r = 0 shortly afterward. Nothing special happens to them at the horizon.</p>
+        <p>A flash that is sent closer to the horizon takes longer to reach the distant observer. The flashes therefore arrive far away at longer and longer intervals, and their light is shifted more and more to the red. Every freely falling observer whom a flash passes still measures the speed c for its light.</p>
+        <p>A flash that is sent at the horizon stays there, and the flashes sent inside go to r = 0. The distant observer never receives them and never sees the crossing.</p>
+        <p>Lengths are in units of r_s and times in units of r_s/c, which is 9.8 microseconds for one solar mass.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">The worldline of a free particle in a diagram of position x and time t, and the functions t(λ) and x(λ) for the chosen label λ. The dots are the points with λ = 0, 1, 2, and so on.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Particle with a constraint</span><a class="lnk" href="../index.html#sec-5-3">Section 5.3</a></div>
+      <div class="ty-row"><label for="rng-v">Speed v</label><input type="range" id="rng-v" min="-0.95" max="0.95" step="0.01"><span class="val" id="val-v"></span></div>
+      <div class="ty-row"><label for="rng-m">Mass m</label><input type="range" id="rng-m" min="0.5" max="3" step="0.1"><span class="val" id="val-m"></span></div>
+      <div class="ty-row"><label for="rng-t">Point, at the time t</label><input type="range" id="rng-t" min="0" max="8" step="0.05"><span class="val" id="val-t"></span></div>
+      <div class="ty-row wrap">
+        <span class="ty-lab">Label λ:</span>
+        <button class="btn" data-label="proper">Proper time</button>
+        <button class="btn" data-label="coord">Coordinate time</button>
+        <button class="btn" data-label="faster">Faster at later times</button>
+        <button class="btn" data-label="slower">Slower at later times</button>
+        <button class="btn" data-label="wavy">Oscillating rate</button>
+      </div>
+      <div class="ty-row"><label for="rng-k">Non-uniformity</label><input type="range" id="rng-k" min="0" max="1" step="0.01"><span class="val" id="val-k"></span></div>
+      <div class="ty-note" id="lab-note"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span><span class="ty-sub" id="out-sub"></span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The formulas</span></div>
+      <div class="ty-note">
+        <p>The points of the worldline are labeled by a parameter λ, and the path is the functions x<sup>μ</sup>(λ), here t(λ) and x(λ). The units have c = 1 and the signature is (−,+,+,+). The action is the mass times the proper time τ along the path: <span class="ty-eq">S = −m ∫ dτ = −m ∫ √(−ẋ<sup>μ</sup>ẋ<sub>μ</sub>) dλ, &nbsp; ẋ<sup>μ</sup> = dx<sup>μ</sup>/dλ</span></p>
+        <p>The integrand is the Lagrangian L = −m √(−ẋ²). The momentum is its derivative with respect to ẋ<sup>μ</sup>: <span class="ty-eq">p<sub>μ</sub> = m ẋ<sub>μ</sub>/√(−ẋ²)</span></p>
+        <p>Two consequences follow: <span class="ty-eq">p<sub>μ</sub>p<sup>μ</sup> + m² = 0</span><span class="ty-eq">H = p<sub>μ</sub>ẋ<sup>μ</sup> − L = 0</span></p>
+        <p>The first equation is a constraint. With the energy E = p<sup>0</sup> it is E² = p² + m². The second says that the Hamiltonian, which would give the change with λ, is zero.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

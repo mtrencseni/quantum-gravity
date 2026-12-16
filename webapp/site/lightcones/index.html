@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Click in the diagram to place the observer. Orange wedges are future light cones. The observer can only move inside the wedge at each point.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Falling into a black hole</span><a class="lnk" href="../index.html#sec-6-1">Section 6.1</a></div>
+      <div class="ty-row"><label for="rng-b">Speed against the free fall</label><input type="range" id="rng-b" min="-0.99" max="0.99" step="0.01"><span class="val" id="val-b"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-free">Free fall</button>
+        <button class="btn" id="btn-out">Rocket outward, 0.99 c</button>
+        <button class="btn" id="btn-inw">Rocket inward, 0.99 c</button>
+      </div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-far">Start far outside</button>
+        <button class="btn" id="btn-near">Start just outside the horizon</button>
+        <button class="btn" id="btn-inside">Start inside the horizon</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Result</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What the diagram shows</span></div>
+      <div class="ty-note">
+        <p>The horizontal axis is r. Consider reference clocks that fall freely along r from rest far away. The vertical axis is the time shown by these clocks. Lengths are in units of r_s and times in units of r_s/c.</p>
+        <p>The slider sets the speed of the observer relative to the reference clock that passes the same point. The observer keeps this speed along the whole path. At 0 the observer falls freely with the reference clocks. At +0.99 a rocket drives the observer outward at 99% of the speed of light relative to them.</p>
+        <p>A positive value means motion outward relative to the reference clock at the same point. It does not always mean that r increases. Inside the horizon, even light that is sent outward moves toward smaller r.</p>
+        <p>Outside the horizon the right edge of the wedge leans outward, so a strong enough rocket escapes. At the horizon the right edge is vertical. Inside, both edges lean toward r = 0, and every setting of the slider ends at the singularity.</p>
+        <p>When the path ends at r = 0, the table gives the time on the observer's own clock. It is given in units of r_s/c, and in microseconds for a black hole of one solar mass.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

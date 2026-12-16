@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Each of the two masses is in a superposition of a left position L and a right position R. The four dials show the angles of the amplitudes of the four combinations.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Two masses</span><a class="lnk" href="../index.html#sec-3-5">Section 3.5</a></div>
+      <div class="ty-row"><label for="rng-m">Mass m</label><input type="range" id="rng-m" min="-15.5" max="-13" step="0.01"><span class="val" id="val-m"></span></div>
+      <div class="ty-row"><label for="rng-d">Distance d</label><input type="range" id="rng-d" min="300" max="1000" step="5"><span class="val" id="val-d"></span></div>
+      <div class="ty-row"><label for="rng-dx">Separation Δx</label><input type="range" id="rng-dx" min="50" max="800" step="5"><span class="val" id="val-dx"></span></div>
+      <div class="ty-row"><label for="rng-tau">Holding time τ</label><input type="range" id="rng-tau" min="0" max="10" step="0.05"><span class="val" id="val-tau"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-prop" title="m = 10⁻¹⁴ kg, d = 450 µm, Δx = 250 µm, τ = 2.5 s">Numbers of the proposed experiment</button>
+        <button class="btn" id="btn-play">Run from 0 to τ</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Result</span><span class="ty-sub" id="tnow"></span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>How gravity entangles the masses</span></div>
+      <div class="ty-note">
+        <p>At the start each mass is in the superposition (|L⟩ + |R⟩)/√2, so each of the four combinations LL, LR, RL and RR has the amplitude 1/2. Gravity changes the angles of the four amplitudes and not their sizes.</p>
+        <p>In each combination the masses are at a definite distance r and have the potential energy −Gm²/r. After the time τ the amplitude of the combination has turned by the angle
+        <span class="ty-eq">φ = G m² τ / (ħ r)</span></p>
+        <p>The four angles differ because the four distances differ. The state is a product of a state of mass 1 and a state of mass 2 only if
+        <span class="ty-eq">Δφ = φ(LR) + φ(RL) − φ(LL) − φ(RR)</span>
+        is a multiple of 2π. Otherwise the masses are entangled.</p>
+        <p>The first meter shows |sin(Δφ/2)|, a measure of the entanglement that is called the concurrence. It is 0 for a product state and 1 for the largest possible entanglement.</p>
+        <p>The second meter shows |cos(Δφ/2)|, the visibility of the interference when one mass is recombined and the other is not measured. At 1 the fringes have full contrast, and at 0 there are no fringes. For one mass alone the other mass is a record of its position, and its interference is reduced to |cos(Δφ/2)|.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

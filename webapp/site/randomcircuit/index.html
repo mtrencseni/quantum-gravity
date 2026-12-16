@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Random evolution of K qubits. Top: the last steps of the circuit. Middle: the entanglement entropy of half the qubits. Bottom: the number of gates applied.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Random circuit</span><a class="lnk" href="../index.html#sec-8-2">Section 8.2</a></div>
+      <div class="ty-row"><label for="rng-k">Qubits, K</label><input type="range" id="rng-k" min="4" max="12" step="2"><span class="val" id="val-k"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-step">One step</button>
+        <button class="btn" id="btn-run">Run</button>
+        <button class="btn" id="btn-reset">Reset</button>
+        <button class="btn" id="btn-gate">New gate G</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span><span class="ty-sub" id="tnow"></span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What is computed</span></div>
+      <div class="ty-note">
+        <p>The state is a vector of 2ᴷ complex amplitudes and starts as |00…0⟩. In each step the qubits are grouped into ordered pairs at random and the gate G, one fixed matrix of size 4 × 4, acts on each pair.</p>
+        <p>The upper plot is the entanglement entropy of the first K/2 qubits, calculated from the amplitudes after each step. Its largest possible value is (K/2) log 2. In a state chosen at random its average is lower by about ½ (Page's formula).</p>
+        <p>The complexity of the unitary applied so far cannot be calculated here: no efficient method is known. The lower plot shows the number of gates applied, which the complexity cannot exceed. That the complexity is close to this number until it reaches its largest value is the conjecture of the text.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

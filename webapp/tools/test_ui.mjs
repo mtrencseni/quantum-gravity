@@ -1,0 +1,34 @@
+// Pointer interaction check of the curvature app.  Needs the site on 127.0.0.1:8110.
+import { chromium } from "playwright-core";
+import fs from "node:fs"; import os from "node:os";
+const dir = os.homedir() + "/.cache/ms-playwright/chromium_headless_shell-1255";
+const exe = dir + "/" + fs.readdirSync(dir).find((d) => d.startsWith("chrome")) + "/chrome-headless-shell";
+const b = await chromium.launch({ executablePath: exe, args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const pg = await b.newPage({ viewport: { width: 1664, height: 900 } });
+pg.on("pageerror", (e) => console.log("pageerror", String(e)));
+await pg.goto("http://127.0.0.1:8110/curvature/", { waitUntil: "networkidle" });
+await pg.waitForTimeout(1200);
+const box = await (await pg.$("#canvas")).boundingBox();
+const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+const get = (js) => pg.evaluate(js);
+const s0 = await get("JSON.stringify(window.__cv.st.sel)");
+await pg.mouse.click(cx - 60, cy + 40);
+await pg.waitForTimeout(300);
+const s1 = await get("JSON.stringify(window.__cv.st.sel)");
+console.log("click selects a new point:", s0 !== s1);
+await pg.mouse.move(cx + 40, cy); await pg.mouse.down({ button: "right" }); await pg.mouse.move(cx + 40, cy - 90, { steps: 5 }); await pg.mouse.up({ button: "right" });
+await pg.waitForTimeout(500);
+console.log("right drag adds a deformation:", await get("window.__cv.st.S.bumps.map(b => +b.A.toFixed(2))"));
+console.log("panel shows the deformed note:", await get("!!document.querySelector('#sec-values .cv-note.warn')"));
+await pg.click("[data-mode=triangle]");
+for (const [dx, dy] of [[-120, -80], [100, -60], [0, 120]]) { await pg.mouse.click(cx + dx, cy + dy); await pg.waitForTimeout(200); }
+console.log("triangle:", await get("(() => { const T = window.__cv.st.triRes; return T.error || { sum: +(T.sum * 180 / Math.PI).toFixed(2), excess: +(T.sum - Math.PI).toFixed(4), intK: +T.intK.toFixed(4) }; })()"));
+await pg.click("[data-mode=geodesic]");
+await pg.mouse.click(cx - 100, cy); await pg.mouse.click(cx - 60, cy - 40); await pg.waitForTimeout(300);
+console.log("geodesic:", await get("(() => { const r = window.__cv.st.geoRes; return { points: r.g1.pts.length, sepStart: +r.seps[0].toFixed(3), sepEnd: +r.seps[r.seps.length - 1].toFixed(3) }; })()"));
+const before = await get("JSON.stringify(window.__cv.st.sel)");
+await pg.mouse.move(cx, cy); await pg.mouse.down(); await pg.mouse.move(cx + 150, cy + 30, { steps: 5 }); await pg.mouse.up();
+console.log("left drag rotates without selecting:", before === await get("JSON.stringify(window.__cv.st.sel)"));
+console.log("math errors:", await get("document.querySelectorAll('mjx-merror').length"));
+await pg.screenshot({ path: process.argv[2] || "/dev/null" });
+await b.close();

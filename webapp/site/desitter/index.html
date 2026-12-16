@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Space around an observer in de Sitter space at one time. The points are objects that move with the expansion. One of them sends a flash of light toward the observer.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Horizon in de Sitter space</span><a class="lnk" href="../index.html#sec-8-5">Section 8.5</a></div>
+      <div class="ty-row"><label for="rng-l">Cosmological constant Λ</label><input type="range" id="rng-l" min="-54" max="-50" step="0.01"><span class="val" id="val-l"></span></div>
+      <div class="ty-row"><label for="rng-d">Distance of the source</label><input type="range" id="rng-d" min="0.1" max="1.6" step="0.01"><span class="val" id="val-d"></span></div>
+      <div class="ty-row"><label for="rng-t">Time since the flash</label><input type="range" id="rng-t" min="0" max="3" step="0.01"><span class="val" id="val-t"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-ours" title="Λ = 1.1·10⁻⁵² m⁻²">Value of our universe</button>
+        <button class="btn" id="btn-play">Send the light</button>
+        <button class="btn" id="btn-in">Source inside</button>
+        <button class="btn" id="btn-out">Source beyond</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The formulas</span></div>
+      <div class="ty-note">
+        <p>De Sitter space expands at the constant rate H = c √(Λ/3). The distance D to an object that moves with the expansion grows at the rate H D, which is the speed of light at the horizon: <span class="ty-eq">D_horizon = c/H = √(3/Λ)</span></p>
+        <p>Light sent toward the observer moves at c relative to the objects around it, so its distance changes at the rate H D − c. It decreases inside the horizon and increases beyond it.</p>
+        <p>The entropy is the area of the horizon in units of 4ℓ_P²: <span class="ty-eq">S = k_B A/(4ℓ_P²) = 3π k_B/(Λ ℓ_P²)</span></p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

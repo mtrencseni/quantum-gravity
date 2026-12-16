@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Drag left or right in the diagram to choose a path. The paths shown are one family of the paths from A to B. Each path of the family has an arrow, and the arrows are added tip to tail on the right.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Sum over paths</span><a class="lnk" href="../index.html#sec-3-2">Section 3.2</a></div>
+      <div class="ty-row"><label for="rng-h" title="In units in which the mass and the travel time are 1">Planck's constant ħ</label><input type="range" id="rng-h" min="-1.5" max="0.5" step="0.01"><span class="val" id="val-h"></span></div>
+      <div class="ty-row"><label for="rng-w" title="Only paths whose largest deviation from the straight path is below this value are added">Paths included</label><input type="range" id="rng-w" min="0.05" max="1.5" step="0.01"><span class="val" id="val-w"></span></div>
+      <div class="ty-row"><label for="rng-c">Chosen path</label><input type="range" id="rng-c" min="-1.5" max="1.5" step="0.01"><span class="val" id="val-c"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-small">Small ħ</button>
+        <button class="btn" id="btn-large">Large ħ</button>
+        <button class="btn" id="btn-all">Include all paths</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Why the classical path is special</span></div>
+      <div class="ty-note">
+        <p>A free particle goes from A to B in a fixed time. Each path has the amplitude
+        <span class="ty-eq">e^(iS/ħ), an arrow of length 1 at the angle S/ħ</span>
+        where S is the action of the path.</p>
+        <p>This page shows the cancellation of the arrows for one family of paths. Each path is the straight path plus c sin(πt), with the mass and the travel time set to 1. The number c is the largest deviation from the straight path, with a sign. The action of the path is S = S₀ + π²c²/4, where S₀ is the action of the straight path.</p>
+        <p>The diagram on the right adds the arrows of closely spaced paths with |c| below the value of "Paths included". Each arrow is drawn at the angle (S − S₀)/ħ. Subtracting S₀ turns all arrows by the same angle and does not change the length of their sum. "Include all paths" sets the full range, −1.5 ≤ c ≤ 1.5.</p>
+        <p>Near the straight path the action changes very little from one path to the next (δS = 0), so these arrows point the same way and add up. Far from it the angle changes quickly from path to path, and the arrows turn in circles and cancel.</p>
+        <p>With a smaller ħ the angles change faster. The range of c around the straight path in which the arrows point nearly the same way becomes narrower. The table gives this range as the paths within 90° of the straight path. The sum then comes mainly from the paths near the classical path.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

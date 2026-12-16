@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Galaxies that move with the expansion, seen from one of them, and the scale factor as a function of time. The arrows are the velocities that the observer measures.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Expanding universe</span><a class="lnk" href="../index.html#sec-7-1">Section 7.1</a></div>
+      <div class="ty-row"><label for="rng-l">Share of Λ today</label><input type="range" id="rng-l" min="0" max="0.95" step="0.005"><span class="val" id="val-l"></span></div>
+      <div class="ty-row"><label for="rng-h">Hubble constant H₀</label><input type="range" id="rng-h" min="50" max="90" step="0.1"><span class="val" id="val-h"></span></div>
+      <div class="ty-row"><label for="rng-a">Scale factor a</label><input type="range" id="rng-a" min="0.02" max="3" step="0.005"><span class="val" id="val-a"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-ours" title="matter 31.5%, Λ 68.5%, H₀ = 67.4 km/s per Mpc">Our universe</button>
+        <button class="btn" id="btn-matter">Matter only</button>
+        <button class="btn" id="btn-today">Today</button>
+        <button class="btn" id="btn-play">Run</button>
+        <button class="btn" id="btn-obs">Another observer</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The formulas</span></div>
+      <div class="ty-note">
+        <p>All distances grow in proportion to the scale factor a(t), with a = 1 today. The rate of the expansion is H = ȧ/a, and a galaxy at the distance d moves away at the speed <span class="ty-eq">v = H d</span></p>
+        <p>The Friedmann equation for flat space, with the three parts as shares of H₀² today: <span class="ty-eq">H² = H₀² (Ω_r/a⁴ + Ω_m/a³ + Ω_Λ)</span></p>
+        <p>The time since a = 0 is the integral of da/(aH). Radiation is fixed at the share for which it equals matter at a = 1/3400 in our universe.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

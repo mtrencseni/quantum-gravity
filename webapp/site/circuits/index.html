@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">A circuit for four qubits. Time runs to the right, and each column is one step.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Circuit builder</span><a class="lnk" href="../index.html#sec-8-2">Section 8.2</a></div>
+      <div class="ty-lab" style="margin-bottom:0.375rem">Add a step: one of the 12 ways to group four qubits into two ordered pairs.</div>
+      <div id="pairs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.3125rem;margin-bottom:0.4375rem"></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-undo">Undo</button>
+        <button class="btn" id="btn-clear">Clear</button>
+        <button class="btn" id="btn-rand">10 random steps</button>
+        <button class="btn" id="btn-full">Fill to 143 steps</button>
+        <button class="btn" id="btn-gate">New gate G</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Count for four qubits</span><span class="ty-sub">m = 4 values for each parameter</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Other numbers of qubits</span></div>
+      <div class="ty-row"><label for="rng-k">Qubits, K</label><input type="range" id="rng-k" min="2" max="12" step="2"><span class="val" id="val-k"></span></div>
+      <div class="ty-row"><label for="rng-mm">Values for each parameter, m</label><input type="range" id="rng-mm" min="2" max="16" step="1"><span class="val" id="val-mm"></span></div>
+      <div id="out2"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What is counted</span></div>
+      <div class="ty-note">
+        <p>Every box is the same matrix G of size 4 × 4. The circle marks the first qubit of the pair and the square the second. Two circuits differ only in the pairs.</p>
+        <p>The whole circuit acts on the state of the four qubits as a 16 × 16 unitary matrix U, called a unitary for short. This matrix gives the result of the circuit for every starting state. Different circuits can have the same U.</p>
+        <p>Each step is one of 12 choices, so there are 12ᴰ circuits with D steps, and they produce at most 12ᴰ different unitaries. The unitaries form a continuous set. To count them, the common phase is ignored and each of the remaining 255 parameters is rounded to m values. This gives the rough count of m²⁵⁵ unitaries to reach.</p>
+        <p>At m = 4 the number of circuits first exceeds this count at 143 steps. This is a threshold from counting. It does not show that 143 steps suffice to approximate every unitary.</p>
+        <p>The grid is the unitary of the circuit so far, 16 × 16 complex numbers: the brightness is the size and the color is the phase.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

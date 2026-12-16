@@ -1,0 +1,108 @@
+# Quantizing Gravity
+
+**From Newton, Einstein and Feynman to Modern Approaches**
+
+A tutorial on what is known about a quantum theory of gravity, written for physicists who do not
+work on gravity and for computer scientists with a good mathematical background.
+
+**[Read it online](https://relativity.trencseni.com)** · **[PDF](tutorial/tutorial.pdf)** · **[Toy models](https://relativity.trencseni.com)**
+
+---
+
+Fundamental physics today is described by two different kinds of theories. General relativity
+describes gravity: spacetime has a geometry, matter changes this geometry, and bodies in free fall
+follow the straightest available paths in it. Quantum theory describes matter and the other three
+forces: a system does not have one definite configuration, but an amplitude for each possible
+configuration. The two do not fit together. In general relativity the geometry has one definite
+configuration, and it is determined by the matter. In quantum theory an atom can be in a
+superposition of two positions. What, then, is the geometry when the matter that produces a
+gravitational field is in a superposition? Neither theory answers this.
+
+A quantized general relativity would be a theory in which the geometry of spacetime has a quantum
+state. No complete and accepted theory of this kind exists. The tutorial explains what is known
+without one: the arguments for it, the results that it has to reproduce, and the main proposals.
+It assumes linear algebra, calculus, special relativity and some familiarity with quantum states,
+and it does not assume general relativity or quantum field theory. Every equation is followed by an
+explanation of its symbols, and most by a worked example.
+
+## Contents
+
+| | Section | |
+|---|---|---|
+| 1 | Theories of relativity | from Galileo and Newton to Einstein |
+| 2 | Spacetime and Einstein's equations | the metric, curvature, the action, gravitational waves |
+| 3 | Superposition and the gravitational field | Feynman's argument and the proposed experiments |
+| 4 | Gravitons and the perturbative theory | why the standard method of quantization fails |
+| 5 | Background independence and time | observables, constraints, the Wheeler-DeWitt equation |
+| 6 | Black hole thermodynamics | temperature, entropy, evaporation, information |
+| 7 | Cosmology and the early universe | inflation, the cosmological constant problem |
+| 8 | Holography and counting arguments | the area bound, complexity, ER = EPR |
+| 9 | Checks and experiments | what any theory has to reproduce, and what has been measured |
+| 10 | Approaches to quantum gravity | loop quantum gravity, string theory, causal dynamical triangulations, causal sets |
+
+## Figures
+
+The tutorial has about 100 figures. Four of them:
+
+<table>
+<tr>
+<td width="50%"><img src="docs/figure-curvature.png" alt="Triangles on a plane and on a sphere"><br><sub><b>Curvature.</b> On a plane the angles of a triangle add up to 180°. On a sphere they add up to more.</sub></td>
+<td width="50%"><img src="docs/figure-light-cone.png" alt="The light cone of an event and a causal diamond"><br><sub><b>Causal structure.</b> The light cone of an event, and the region that one clock can exchange signals with.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/figure-bridge.png" alt="The Einstein-Rosen bridge at three moments"><br><sub><b>Einstein-Rosen bridge.</b> The tube between two exterior regions gets longer and narrower.</sub></td>
+<td width="50%"><img src="docs/figure-causal-set.png" alt="A causal set of 36 elements"><br><sub><b>Causal set.</b> Spacetime as a finite set of events with an order.</sub></td>
+</tr>
+</table>
+
+## Toy models
+
+The [website](https://relativity.trencseni.com) has the text together with more than 30 interactive
+toy models, one for each of the main examples. Four of them:
+
+<table>
+<tr>
+<td width="50%"><a href="https://relativity.trencseni.com/curvature/"><img src="docs/toy-curvature.png" alt="Curvature of surfaces"></a><br><sub><b><a href="https://relativity.trencseni.com/curvature/">Curvature of surfaces</a>.</b> Metric, Christoffel symbols and curvature at any point of a surface.</sub></td>
+<td width="50%"><a href="https://relativity.trencseni.com/photon/"><img src="docs/toy-photon.png" alt="Light rays near a black hole"></a><br><sub><b><a href="https://relativity.trencseni.com/photon/">Light rays near a black hole</a>.</b> Rays that are deflected, that circle, and that are captured.</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://relativity.trencseni.com/bridge/"><img src="docs/toy-bridge.png" alt="Einstein-Rosen bridge"></a><br><sub><b><a href="https://relativity.trencseni.com/bridge/">Einstein-Rosen bridge</a>.</b> The bridge from its widest moment to the singularity.</sub></td>
+<td width="50%"><a href="https://relativity.trencseni.com/twoslit/"><img src="docs/toy-twoslit.png" alt="Two slits"></a><br><sub><b><a href="https://relativity.trencseni.com/twoslit/">Two slits</a>.</b> Amplitudes add, and a record of the path removes the interference.</sub></td>
+</tr>
+</table>
+
+## What is in this repository
+
+| Path | Contents |
+|---|---|
+| `tutorial/` | LaTeX source of the tutorial (`tutorial.tex`, `part1.tex` to `part3.tex`, `refs.tex`) and the built `tutorial.pdf` |
+| `tutorial/tools/` | generator of the one-page atlas |
+| `webapp/site/` | the website: the text as a web page, and one folder for each toy model |
+| `webapp/tools/` | converter from LaTeX to the web page, tests and screenshot tools |
+| `Makefile` | `make tutorial` builds the PDF, `make web` builds the PDF and the web page |
+
+## Building
+
+The PDF needs a TeX Live installation with `latexmk`:
+
+```sh
+make tutorial     # writes tutorial/tutorial.pdf
+make web          # also regenerates webapp/site/index.html and the figures
+```
+
+The website is static. To look at it locally:
+
+```sh
+cd webapp/site && python3 -m http.server 8110
+```
+
+The toy models are plain JavaScript modules without a build step. Their numerical checks run with
+Node:
+
+```sh
+cd webapp
+node tools/test_twocones.mjs      # and the other tools/test_*.mjs
+```
+
+Some of the checks, and the screenshot tools, drive a browser and need `npm install` in
+`webapp/tools/` and the local server above.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Two counts for a spherical region. The upper bars and the lower plot use logarithmic scales.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Volume and area count</span><a class="lnk" href="../index.html#sec-8-1">Section 8.1</a></div>
+      <div class="ty-row"><label for="rng-r">Radius of the region</label><input type="range" id="rng-r" min="-35" max="27" step="0.01"><span class="val" id="val-r"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-planck">Planck length</button>
+        <button class="btn" id="btn-proton">Proton</button>
+        <button class="btn" id="btn-m3">1 m³</button>
+        <button class="btn" id="btn-earth">Earth</button>
+        <button class="btn" id="btn-sun">Sun</button>
+        <button class="btn" id="btn-hor">Horizon of our universe</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The two counts</span></div>
+      <div class="ty-note">
+        <p>Without gravity, in a field theory with a shortest length ℓ_P, the logarithm of the number of states of a region is of the order of the number of cells in its volume: <span class="ty-eq">V/ℓ_P³ = 4πR³/(3ℓ_P³)</span></p>
+        <p>With gravity, it is at most the entropy of the black hole that fills the region, which is the area of the surface in units of 4ℓ_P²: <span class="ty-eq">A/(4ℓ_P²) = πR²/ℓ_P²</span></p>
+        <p>The first count grows with the third power of the radius and the second with the second power, so their ratio grows in proportion to the radius: it is 4R/(3ℓ_P).</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

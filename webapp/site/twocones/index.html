@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Two events x and y in a diagram of position and time. The lines are the light cone of x, which is different for the two metrics A and B. Drag the event y.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Two light cones</span><a class="lnk" href="../index.html#sec-5-1">Section 5.1</a></div>
+      <div class="ty-row wrap">
+        <button class="btn" data-mode="A">Metric A</button>
+        <button class="btn" data-mode="B">Metric B</button>
+        <button class="btn" data-mode="both">Superposition of A and B</button>
+      </div>
+      <div class="ty-row"><label for="rng-c">Speed of light in B</label><input type="range" id="rng-c" min="0.3" max="2" step="0.01"><span class="val" id="val-c"></span></div>
+      <div class="ty-row"><label for="rng-x">Position of y</label><input type="range" id="rng-x" min="-2.75" max="2.75" step="0.05"><span class="val" id="val-x"></span></div>
+      <div class="ty-row"><label for="rng-t">Time of y</label><input type="range" id="rng-t" min="-2" max="2" step="0.05"><span class="val" id="val-t"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-tut" title="y at the position 1.5 and the time 1, with the speed of light in B twice that in A">Example of the tutorial</button>
+        <button class="btn" id="btn-in" title="y at the position 0.5 and the time 1, with the speed of light in B twice that in A">Inside both cones</button>
+        <button class="btn" id="btn-out" title="y at the position 2.5 and the time 0.5, with the speed of light in B twice that in A">Outside both cones</button>
+        <button class="btn" id="btn-past" title="y at the position −1.5 and the time −1, with the speed of light in B twice that in A">y earlier than x</button>
+        <button class="btn" id="btn-on" title="y at the position 1 and the time 1, with the speed of light in B twice that in A">On the cone of A</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The two metrics</span></div>
+      <div class="ty-note">
+        <p>The metric determines the light cones, and with them which events can influence which. Here each metric gives the interval between x and y, which are apart by Δx in position and Δt in time, as <span class="ty-eq">Δs² = −(c Δt)² + Δx²</span> with its own speed of light c in the coordinates of the diagram: c_A = 1 for metric A, and c_B is set with the slider.</p>
+        <p>Δs² &lt; 0: timelike separation. y is inside the light cone of x. If y is later than x, x can influence y. If y is earlier, y can influence x.</p>
+        <p>Δs² = 0: y is on the light cone of x. A light ray connects the two events.</p>
+        <p>Δs² &gt; 0: spacelike separation. y is outside the light cone of x. No signal at the speed of light or slower connects the two events.</p>
+        <p>With one metric the answer is definite. In a superposition of two metrics, the same pair of events can be at spacelike separation in one part of the superposition and at timelike separation in the other. Then it is not defined whether x can influence y.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

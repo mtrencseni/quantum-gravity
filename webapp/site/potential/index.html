@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="app.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel pt">
+  <div class="pt-view" id="view">
+    <canvas id="canvas"></canvas>
+  </div>
+  <aside class="pt-side" id="side"><div class="pt-col" id="col">
+    <section class="pt-card span2" id="box-profile">
+      <div class="pt-h"><span>Density profile</span><a class="lnk" href="../index.html#sec-2-5">Section 2.5</a></div>
+      <div class="pt-row"><label for="sel-profile">Profile</label><select class="sel" id="sel-profile"></select></div>
+      <div id="params"></div>
+      <div class="pt-note" id="profile-note"></div>
+      <div class="pt-note" id="norm-note">M is the total mass, R is the radius of the sphere and G is Newton's constant. When the profile changes, the density is rescaled so that the total mass stays M. The curves outside the sphere therefore stay the same.</div>
+      <div class="pt-row wrap"><label class="chk"><input type="checkbox" id="chk-ref" checked> dashed curves: constant density, for comparison</label></div>
+    </section>
+    <section class="pt-card" id="box-values">
+      <div class="pt-h"><span>Values</span><span class="pt-unit">g in GM/R², Φ in GM/R</span></div>
+      <dl class="pt-kv" id="values"></dl>
+    </section>
+    <section class="pt-card" id="box-cursor">
+      <div class="pt-h"><span>At the cursor</span><span class="pt-unit">follows the mouse</span></div>
+      <dl class="pt-kv" id="cursor-values"></dl>
+    </section>
+    <section class="pt-card span2" id="box-earth">
+      <div class="pt-h"><span>With the mass and radius of the Earth</span></div>
+      <div class="pt-note">For the Earth GM/R² = 9.82 m/s², GM/R = 6.26 × 10⁷ J/kg and R = 6371 km. A body with this mass, this radius and the chosen profile has:</div>
+      <dl class="pt-kv two" id="earth"></dl>
+    </section>
+    <section class="pt-card span2" id="box-explain">
+      <div class="pt-h"><span>What the plots show</span></div>
+      <ul class="pt-list">
+        <li>The density ρ(r) determines the potential Φ(r) through Poisson's equation, ∇²Φ = 4πGρ. Here r is the distance from the center.</li>
+        <li>The slope of the potential is the acceleration of free fall, g(r) = dΦ/dr. It points toward the center.</li>
+        <li>For a spherical body g(r) = G m(r)/r², where m(r) is the mass inside the radius r. Outside the body m(r) = M, so only the total mass matters there: Φ = −GM/r and g = GM/r².</li>
+        <li>At the center of an extended body no mass is enclosed, so g = 0 there, and Φ has its lowest value.</li>
+        <li>The density can jump, as it does at the surface. Φ and its slope are continuous there.</li>
+      </ul>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

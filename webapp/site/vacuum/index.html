@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">The estimate of the energy density of empty space, for waves longer than a chosen length, against the value that corresponds to the measured cosmological constant. Both axes are logarithmic.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Energy of empty space</span><a class="lnk" href="../index.html#sec-7-3">Section 7.3</a></div>
+      <div class="ty-row"><label for="rng-l">Shortest wavelength ℓ</label><input type="range" id="rng-l" min="-35" max="-3" step="0.01"><span class="val" id="val-l"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-planck">Planck length</button>
+        <button class="btn" id="btn-tev" title="ℓ = ħc/E for E = 1 TeV">Tested in accelerators</button>
+        <button class="btn" id="btn-atom">Size of an atom</button>
+        <button class="btn" id="btn-agree">Where the two agree</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The formulas</span></div>
+      <div class="ty-note">
+        <p>Each wave of a field such as the electromagnetic field has the energy ½ħω in its lowest state. Adding these for all waves longer than ℓ gives an energy density of the order <span class="ty-eq">ħc/ℓ⁴</span></p>
+        <p>A cosmological constant Λ corresponds to the energy density <span class="ty-eq">Λc⁴/(8πG)</span> with the measured Λ = 1.1·10⁻⁵² m⁻².</p>
+        <p>The estimate is an order of magnitude. The measured constant is the sum of this energy and a constant in Einstein's equations. The problem is why the sum is so small.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

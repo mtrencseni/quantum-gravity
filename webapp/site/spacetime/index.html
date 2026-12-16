@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="app.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel sd">
+  <div class="sd-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="sd-legend">
+      <span class="hint">Click or drag in the diagram to move event A.</span>
+      <span><i class="ln s"></i>axes of S</span>
+      <span><i class="ln sp"></i>axes of S′</span>
+      <span><i class="ln lc"></i>light rays through O</span>
+      <span><i class="ln hy"></i>calibration hyperbolas (ct)² − x² = ±1</span>
+    </div>
+  </div>
+  <aside class="sd-side" id="side"><div class="sd-col" id="col">
+    <section class="sd-card">
+      <div class="sd-h"><span>Observer S′</span></div>
+      <div class="sd-row"><label for="rng-v">Velocity v of S′</label><input type="range" id="rng-v" min="-0.95" max="0.95" step="0.01" value="0.6"><span class="val" id="val-v"></span></div>
+      <div class="sd-row wrap">
+        <label class="chk"><input type="checkbox" id="chk-grid"> coordinate grid of S′</label>
+        <label class="chk"><input type="checkbox" id="chk-proj" checked> coordinate lines of A</label>
+      </div>
+      <div class="sd-sub">Examples</div>
+      <div class="sd-row btns">
+        <button class="btn" data-preset="dilation">Time dilation</button>
+        <button class="btn" data-preset="simul">Simultaneity</button>
+        <button class="btn" data-preset="contraction">Length contraction</button>
+        <button class="btn" data-preset="light">Lightlike</button>
+      </div>
+    </section>
+    <section class="sd-card">
+      <div class="sd-h"><span>Events O and A</span></div>
+      <div class="sd-note">Times are in seconds (s) and distances in light-seconds (ls), so the speed of light is c = 1 ls/s. Δ is the value at A minus the value at O.</div>
+      <div id="readout"></div>
+    </section>
+    <section class="sd-card">
+      <div class="sd-h"><span id="exp-title"></span><span class="lnks"><a class="lnk" href="../index.html#sec-1-2">Section 1.2</a><a class="lnk" href="../index.html#sec-2-1">Section 2.1</a></span></div>
+      <div class="sd-exp" id="exp"></div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

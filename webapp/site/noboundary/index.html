@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">The wave function Ψ(a) of a closed universe with a cosmological constant, for the two proposals. Top: the potential of the Wheeler-DeWitt equation. Bottom: the solution that the proposal selects.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Wave function of the universe</span><a class="lnk" href="../index.html#sec-7-4">Section 7.4</a></div>
+      <div class="ty-row"><label for="rng-r">Smallest radius a₀</label><input type="range" id="rng-r" min="0.8" max="2.2" step="0.01"><span class="val" id="val-r"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-nb">No boundary</button>
+        <button class="btn" id="btn-tun">Tunneling</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>The formulas</span></div>
+      <div class="ty-note">
+        <p>The model has one variable: the radius a of a closed universe that is the same at every point. The lower graph shows the wave function Ψ(a) against the possible radii. It is not a history a(t).</p>
+        <p>The classical solution has the smallest radius a₀ = √(3/Λ). The interval 0 &lt; a &lt; a₀ contains no classical solution and is called the barrier. With x = a/a₀, the Wheeler-DeWitt equation of Section 5.4 is <span class="ty-eq">Ψ″ = K² x² (1 − x²) Ψ,  K = (3π/2)(a₀/ℓ_P)²</span> where Ψ″ is the second derivative with respect to x.</p>
+        <p>The two buttons select the two proposed boundary conditions.</p>
+        <p>No boundary: the real solution that grows under the barrier. Beyond a₀ it is a sum of two waves of equal size, one for an expanding and one for a contracting universe.</p>
+        <p>Tunneling: beyond a₀ only the wave exp(−iS) of an expanding universe, with S = (K/3)(x² − 1)^(3/2). Under the barrier this solution decreases.</p>
+        <p>The table compares |Ψ(a₀)|² / |Ψ(0)|² from the solution with its leading exponential factor. For large K this factor is e^(+2K/3) for no boundary and e^(−2K/3) for tunneling. The value from the solution differs from it by a factor that changes slowly with K. The ratio is not a normalized probability that the universe has a given radius.</p>
+        <p>The radius a₀ is a few Planck lengths here so that the curves can be drawn. For our universe a₀/ℓ_P is about 10⁶¹.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

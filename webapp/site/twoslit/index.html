@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Click a slit to close or open it. Drag along the screen to choose a point. The curve to the right of the screen is the probability that the particle arrives at each height.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Two slits</span><a class="lnk" href="../index.html#sec-3-1">Section 3.1</a></div>
+      <div class="ty-row"><label for="rng-lam">Wavelength</label><input type="range" id="rng-lam" min="0.8" max="5" step="0.05"><span class="val" id="val-lam"></span></div>
+      <div class="ty-row"><label for="rng-d">Distance of the slits</label><input type="range" id="rng-d" min="3" max="20" step="0.1"><span class="val" id="val-d"></span></div>
+      <div class="ty-row"><label for="rng-rec" title="How completely another system D records which slit the particle took: 0 is no record, 1 is a complete record">Record of the slit</label><input type="range" id="rng-rec" min="0" max="1" step="0.01"><span class="val" id="val-rec"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-s1">Slit 1</button>
+        <button class="btn" id="btn-s2">Slit 2</button>
+        <label class="chk"><input type="checkbox" id="chk-parts"> curves of each slit</label>
+        <label class="chk"><input type="checkbox" id="chk-hits"> single particles</label>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Arrows at the chosen point</span><span class="ty-sub">ψ₁ is drawn along the real axis</span></div>
+      <canvas id="arrows" class="ty-small"></canvas>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Amplitudes, not probabilities</span></div>
+      <div class="ty-note">
+        <p>Each slit gives the particle an amplitude at each point of the screen: an arrow with a length and a direction. The probability is the squared length of the sum of the two arrows:
+        <span class="ty-eq">P = |ψ₁ + ψ₂|² = |ψ₁|² + |ψ₂|² + 2|ψ₁||ψ₂| cos δ</span></p>
+        <p>The angle δ between the arrows changes along the screen, because the two paths differ in length. Where the arrows point the same way the probability is four times that of one slit, and where they point opposite ways it is zero.</p>
+        <p>If another system D records which slit the particle took, the last term is multiplied by the overlap ⟨D₁|D₂⟩ of the two states of D. The slider sets 1 − ⟨D₁|D₂⟩. With a complete record the pattern is the sum of the two probabilities.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# build output and dependencies
+build/
+node_modules/
+# working copies kept during editing
+*_before_*
+*.bak
+# internal review material and third-party sources
+reviews/
+sources/
+# OS and editor files
+.DS_Store
+*.swp

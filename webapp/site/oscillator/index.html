@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">The curve is the potential energy of the oscillator and the horizontal lines are its allowed energies. The filled curve is the probability of finding the oscillator at each position.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Quantum oscillator</span><a class="lnk" href="../index.html#sec-4-1">Section 4.1</a></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-num" title="A state with a definite energy">Exactly n quanta</button>
+        <button class="btn" id="btn-coh" title="The state that corresponds to a classical oscillation">Wave with N quanta on average</button>
+      </div>
+      <div class="ty-row"><label for="rng-n">Number of quanta n</label><input type="range" id="rng-n" min="0" max="40" step="1"><span class="val" id="val-n"></span></div>
+      <div class="ty-row"><label for="rng-N">Mean number N</label><input type="range" id="rng-N" min="-1" max="6" step="0.01"><span class="val" id="val-N"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-gw" title="The gravitons that cross one square meter in one period of the wave, 1/150 s">N = 2.4·10²⁶, as in the wave GW150914</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Number of quanta</span><span class="ty-sub">probability of each value</span></div>
+      <canvas id="hist" class="ty-small"></canvas>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>From quanta to a classical wave</span></div>
+      <div class="ty-note">
+        <p>The energy of the oscillator comes in steps: E = ħω(n + ½). A state with exactly n quanta does not move: the probability of each position is the same at all times.</p>
+        <p>A classical oscillation corresponds to a state in which the number of quanta is not fixed. If it is N on average, it varies by about √N. The position then swings back and forth like a classical oscillator, with a spread that does not grow with N.</p>
+        <p>Compared with the size of the swing, the spread is 1/(2√N). For a large N the oscillator has a definite position at every moment to high precision. This is why a wave with very many quanta is a classical wave (Section 4.4).</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

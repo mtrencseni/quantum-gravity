@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Two exterior regions (the upper and the lower sheet) joined by the Einstein-Rosen bridge. The drawing is schematic.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Einstein-Rosen bridge</span><a class="lnk" href="../index.html#sec-8-4">Section 8.4</a></div>
+      <div class="ty-row"><label for="rng-x">Narrowest radius</label><input type="range" id="rng-x" min="0" max="1" step="0.005"><span class="val" id="val-x"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-a">(a) Widest</button>
+        <button class="btn" id="btn-b">(b) Later</button>
+        <button class="btn" id="btn-c">(c) Singularity</button>
+        <button class="btn" id="btn-play">Run from (a) to (c)</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span><span class="ty-sub">one solar mass</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What the picture shows</span></div>
+      <div class="ty-note">
+        <p>Space at one moment in the full Schwarzschild solution, with one dimension left out: two equal exterior regions, drawn as two sheets, joined by a tube. Each circle on the surface is a sphere of radius r.</p>
+        <p>Inside the horizons, the future is the direction of decreasing r. Nothing there can stay at a fixed r or return to a larger r. The slider sets the radius at the middle of the tube, which decreases from r_s to zero.</p>
+        <p>The time shown is the time on a freely falling clock at the middle of the tube, counted from the moment (a) at which the tube is widest. It is not the Schwarzschild time measured outside.</p>
+        <p>The green circles are the two horizons, where r = r_s. In (a) they coincide. No light can pass through the tube from one exterior region to the other. Light that has entered a horizon ends at r = 0.</p>
+        <p>The shapes are schematic, and the drawn length of the tube is not used to compute a crossing time. The radius, the horizons and the times are those of the solution.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

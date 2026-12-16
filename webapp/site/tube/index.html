@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">The drawing shows space inside the horizon of a Schwarzschild black hole at one value of r. This space is a tube. Each cross-section is a sphere of radius r, drawn as a circle, and the length runs along the coordinate t.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Interior of a black hole</span><a class="lnk" href="../index.html#sec-6-2">Section 6.2</a></div>
+      <div class="ty-row"><label for="rng-r">Time inside, r / r_s</label><input type="range" id="rng-r" min="0.02" max="0.98" step="0.01"><span class="val" id="val-r"></span></div>
+      <div class="ty-row"><label for="rng-a">Age of the black hole</label><input type="range" id="rng-a" min="-3" max="10" step="0.01"><span class="val" id="val-a"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-max">Largest volume, r = ¾ r_s</button>
+        <button class="btn" id="btn-young">Young</button>
+        <button class="btn" id="btn-old">As old as the universe</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Values</span><span class="ty-sub">one solar mass</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Volume against r</span></div>
+      <canvas id="plot" class="ty-small"></canvas>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>What changes with r</span></div>
+      <div class="ty-note">
+        <p>Inside the horizon, the future is the direction of decreasing r: r decreases from r_s to 0. The first slider selects r. Its value is not the time on the clock of an observer. The radius of the cross-section is r itself, so the tube gets thinner.</p>
+        <p>At a fixed r, the Schwarzschild coordinate t is a position along the tube and not a time. Lengths along the tube are stretched by the factor √(r_s/r − 1), which is zero at the horizon and grows without limit toward r = 0.</p>
+        <p>The second slider sets the age of the black hole, measured far away. In this approximation the tube covers an interval Δt of the coordinate t that is equal to the age. Its length is √(r_s/r − 1) c Δt, and its volume is this length times 4π r², approximately 4π r² √(r_s/r − 1) c Δt.</p>
+        <p>At a fixed age the volume is largest at r = ¾ r_s. At a fixed r it grows in proportion to the age. The drawing is schematic, and the length on the screen is not to scale. The table gives the computed values.</p>
+        <p>The green and the orange dot mark two fixed places along the tube. The distance between them grows as r decreases. They show the changing geometry and are not computed paths of falling bodies.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

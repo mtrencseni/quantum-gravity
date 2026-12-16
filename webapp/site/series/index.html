@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantizing Gravity</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../toy.css">
+<script src="../shell.js"></script>
+</head>
+<body>
+<main id="page" class="panel ty">
+  <div class="ty-view" id="view">
+    <canvas id="canvas"></canvas>
+    <div class="ty-hint">Each point is the size of one term of the power series: the term with n loops, for quantum electrodynamics and for gravity. Factors of order 1 are left out.</div>
+    <div class="ty-legend" id="legend"></div>
+  </div>
+  <aside class="ty-side" id="side"><div class="ty-col" id="col">
+    <section class="ty-card">
+      <div class="ty-h"><span>Two power series</span><a class="lnk" href="../index.html#sec-4-6">Section 4.6</a></div>
+      <div class="ty-row"><label for="rng-e">Energy E</label><input type="range" id="rng-e" min="-9" max="20" step="0.01"><span class="val" id="val-e"></span></div>
+      <div class="ty-row wrap">
+        <button class="btn" id="btn-atom">Atom (10 eV)</button>
+        <button class="btn" id="btn-lhc">Large Hadron Collider (13.6 TeV)</button>
+        <button class="btn" id="btn-planck">Planck energy</button>
+      </div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Size of the terms</span></div>
+      <div id="out"></div>
+    </section>
+    <section class="ty-card">
+      <div class="ty-h"><span>Why the series of gravity fails</span></div>
+      <div class="ty-note">
+        <p>In quantum electrodynamics each additional loop multiplies a term by about
+        <span class="ty-eq">α = e²/(4πε₀ħc) = 1/137</span>
+        This number has no units and is nearly the same at all energies, so the terms shrink at every energy.</p>
+        <p>Newton's constant G has units. The only number without units that can be formed from G, ħ, c and the energy E of the process is
+        <span class="ty-eq">G E²/(ħc⁵) = (E/E_P)², with E_P = 1.22·10¹⁹ GeV</span>
+        Each additional loop multiplies a term by this number.</p>
+        <p>At the energies of experiments the factor is so small that the corrections cannot be measured. At the Planck energy it is 1: every term is as large as the first, and the series says nothing.</p>
+      </div>
+    </section>
+  </div></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
