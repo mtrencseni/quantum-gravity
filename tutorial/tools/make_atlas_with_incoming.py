@@ -565,6 +565,7 @@ def build():
     ST = r"\draw[black!70, line width=0.4pt%s] %s;" + "\n"
     LB = r"\node[font=\fontsize{7}{8}\selectfont, scale=0.86, text=black!80, inner sep=0pt] at (%.3f,%.3f) {%s};" + "\n"
     for bc, targets in outs.items():
+        targets = sorted(targets)      # left to right in the order of the sections
         x0, y0 = tile_xy(*bc)
         x, k = x0 + W / 2, len(targets)
         xs = [x + (i - (k - 1) / 2) * 0.58 for i in range(k)]

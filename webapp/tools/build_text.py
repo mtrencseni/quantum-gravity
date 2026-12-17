@@ -101,13 +101,14 @@ FIG_PREAMBLE = "\\documentclass[11pt,tikz,border=2pt]{standalone}\n" + "\n".join
 ) + "\n\\usepackage{graphicx}\n\\graphicspath{{%s/}}\n\\begin{document}\n" % os.path.join(ROOT, "tutorial")
 
 
-def build_figure(n, tikz):
-    """Compile one tikzpicture; return (file name, width in pt)."""
+def build_figure(n, tikz, cairo=False):
+    """Compile one tikzpicture; return (file name, width in pt).  With cairo=True the PDF is converted with
+    pdftocairo, which keeps shadings (used for the Atlas); dvisvgm drops them."""
     os.makedirs(FIGBUILD, exist_ok=True)
     os.makedirs(os.path.join(SITE, "fig"), exist_ok=True)
     src = FIG_PREAMBLE + tikz + "\n\\end{document}\n"
     h = hashlib.sha1(src.encode()).hexdigest()[:16]
-    svg = os.path.join(FIGBUILD, h + ".svg")
+    svg = os.path.join(FIGBUILD, h + ("c" if cairo else "") + ".svg")
     if not os.path.exists(svg):
         tex = os.path.join(FIGBUILD, h + ".tex")
         with open(tex, "w", encoding="utf-8") as f:
@@ -116,7 +117,8 @@ def build_figure(n, tikz):
                            cwd=FIGBUILD, capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit("pdflatex failed for figure %s:\n%s" % (n, r.stdout[-2000:]))
-        r = subprocess.run(["dvisvgm", "--pdf", "--no-fonts", "-o", h + ".svg", h + ".pdf"],
+        r = subprocess.run(["pdftocairo", "-svg", h + ".pdf", h + "c.svg"] if cairo else
+                           ["dvisvgm", "--pdf", "--no-fonts", "-o", h + ".svg", h + ".pdf"],
                            cwd=FIGBUILD, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(svg):
             sys.exit("dvisvgm failed for figure %s:\n%s" % (n, r.stderr[-2000:]))
@@ -333,6 +335,8 @@ def table_env(m):
     cols = "".join('<col style="width:%.1f%%">' % (100 * w / total) for w in widths)
     head, bodyrows, in_head = [], [], True
     rows_src = rows_src.replace("\\toprule", "").replace("\\bottomrule", "")
+    ruled = "\\specialrule" in rows_src
+    rows_src = re.sub(r"\\specialrule\{[^}]*\}\{[^}]*\}\{[^}]*\}", "", rows_src)
     parts = rows_src.split("\\midrule")
     for pi, part in enumerate(parts):
         for row in part.split("\\\\"):
@@ -351,7 +355,7 @@ def table_env(m):
             (head if tag == "th" else bodyrows).append(html_row)
     return hold('<figure class="table%s" id="tab-%d"><div class="tablewrap"><table><colgroup>%s</colgroup><thead>%s</thead><tbody>%s</tbody></table></div>'
                 '<figcaption><strong>Table %d:</strong> %s</figcaption></figure>'
-                % (" small" if small else "", tab, cols, "".join(head), "".join(bodyrows), tab, inline(cap)), block=True)
+                % ((" small" if small else "") + (" ruled" if ruled else ""), tab, cols, "".join(head), "".join(bodyrows), tab, inline(cap)), block=True)
 
 
 body = re.sub(r"\\begin\{table\}(?:\[\w+\])?(.*?)\\end\{table\}", table_env, body, flags=re.S)
@@ -359,7 +363,7 @@ body = re.sub(r"\\begin\{table\}(?:\[\w+\])?(.*?)\\end\{table\}", table_env, bod
 # ---------------------------------------------------------------- bibliography
 def bib_env(m):
     inner = re.sub(r"^\{\d+\}", "", m.group(1).strip())
-    inner = re.sub(r"\\setlength\{\\\w+\}\{[^}]*\}|\\small", "", inner)
+    inner = re.sub(r"\\setlength\{\\\w+\}\{[^}]*\}|\\small|\\fontsize\{[^}]*\}\{[^}]*\}\\selectfont", "", inner)
     items = re.split(r"\\bibitem\{([^}]*)\}", inner)[1:]
     out = []
     for key, text in zip(items[0::2], items[1::2]):
@@ -493,14 +497,12 @@ atlas_tex = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
 if os.path.exists(atlas_tex):
     import json as _json
     with open(atlas_tex, encoding="utf-8") as f:
-        aname, _w = build_figure(0, f.read())
+        aname, _w = build_figure(0, f.read(), cairo=True)
     with open(atlas_tex[:-4] + ".json", encoding="utf-8") as f:
         areas = _json.load(f)["areas"]
     links = "".join('<a href="%s" title="%s" style="left:%.3f%%;top:%.3f%%;width:%.3f%%;height:%.3f%%"></a>'
                     % (a["href"], html.escape(a["title"], quote=True), a["left"], a["top"], a["width"], a["height"]) for a in areas)
     content = ('<h2 id="sec-atlas">Atlas</h2>'
-               '<p>Each box links to its subsection.  Arrows between neighboring boxes give the order of reading.  '
-               'A short arrow below a box, with a number such as 4.4, names a later subsection that uses the result.</p>'
                '<div class="atlas"><img src="fig/%s" alt="Atlas of the tutorial">%s</div>' % (aname, links)) + content
     toc.insert(0, {"id": "sec-atlas", "num": "", "title": "Atlas", "level": 1})
 

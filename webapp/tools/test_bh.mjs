@@ -17,11 +17,8 @@ async function open(app) {
   is(app + " errors", errs.join(" | "), "");
   return p;
 }
-let p = await open("bhcalc");
-let v = await p.evaluate(() => { const a = window.__app, s = a.bh(a.MSUN); return [s.rs, s.T, s.S, s.tin, s.tev / 3.15576e7, a.MCMB]; });
-near("r_s Sun (m)", v[0], 2953); near("T Sun (K)", v[1], 6.17e-8); near("S Sun (k_B)", v[2], 1.05e77); near("time inside Sun (s)", v[3], 1.547e-5); near("evaporation Sun (yr)", v[4], 2.1e67, 0.05); near("mass at 2.7 K (kg)", v[5], 4.5e22, 0.03);
-p = await open("pagecurve");
-v = await p.evaluate(() => { const a = window.__app, e = a.evap(a.XPAGE); return [e.sbh, e.hawking, e.page, a.evap(0.9).page, a.evap(0.9).sbh]; });
+let p = await open("pagecurve");
+let v = await p.evaluate(() => { const a = window.__app, e = a.evap(a.XPAGE); return [e.sbh, e.hawking, e.page, a.evap(0.9).page, a.evap(0.9).sbh]; });
 near("S_BH at Page time", v[0], 0.5); near("Hawking at Page time", v[1], 0.5); near("Page curve late equals S_BH", v[3], v[4]);
 p = await open("lightcones");
 v = await p.evaluate(() => { const a = window.__app; return [a.path(1, 0, 0).tau, a.path(3.2, 0.4, 0.99).end, a.path(0.9, 0, 0.99).end, a.path(0.9, 0, -0.99).end, a.path(3, 0, 0).tau]; });

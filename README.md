@@ -54,7 +54,7 @@ The tutorial has 102 figures. Four examples are below:
 
 ## Toy models
 
-The [website](https://relativity.trencseni.com) has the text together with 34 interactive
+The [website](https://relativity.trencseni.com) has the text together with 32 interactive
 toy models. Four examples are below:
 
 <p><a href="https://relativity.trencseni.com/curvature/"><img src="docs/toy-curvature.png" alt="Curvature of surfaces" width="100%"></a><br><sub><b><a href="https://relativity.trencseni.com/curvature/">Curvature of surfaces</a>.</b> The metric, the Christoffel symbols and the curvature at any point of a surface, in several coordinate systems.</sub></p>

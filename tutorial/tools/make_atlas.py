@@ -6,7 +6,7 @@ W, GX = 3.1, 0.3          # tile width, horizontal gap
 SHOW_INCOMING = False        # short arrows above a tile that name its sources
 TT, TH = (0.70, 1.46) if SHOW_INCOMING else (0.38, 1.74)           # band title strip (title and incoming stubs), tile height
 PAD, PADB = 0.15, 0.34        # margins of the gray background: sides, and below the tiles (outgoing stubs)
-GY = PADB + 0.08   # band title line, tile height, gap below tiles
+GY = PADB + 0.23   # band title line, tile height, gap below tiles
 BH = TT + TH + GY
 
 WIDE = False   # True while a tile that uses its full width for graphics is drawn
@@ -650,8 +650,9 @@ def build():
         outs.setdefault(s_, []).append(t_)
         incs.setdefault(t_, []).append(s_)
     ST = r"\draw[black!70, line width=0.4pt%s] %s;" + "\n"
-    LB = r"\node[font=\fontsize{7}{8}\selectfont, scale=0.86, text=black!80, inner sep=0pt] at (%.3f,%.3f) {%s};" + "\n"
+    LB = r"\node[font=\fontsize{7}{8}\fontseries{b}\selectfont, scale=0.68, text=black!80, inner sep=0pt] at (%.3f,%.3f) {%s};" + "\n"
     for bc, targets in outs.items():
+        targets = sorted(targets)      # left to right in the order of the sections
         x0, y0 = tile_xy(*bc)
         x, k = x0 + W / 2, len(targets)
         xs = [x + (i - (k - 1) / 2) * 0.58 for i in range(k)]
@@ -662,8 +663,9 @@ def build():
             for xi in xs:
                 o.append(ST % (", ->", "(%.3f,%.3f) -- (%.3f,%.3f)" % (xi, y0 - 0.07, xi, y0 - 0.19)))
         for xi, tg in zip(xs, targets):
-            o.append(LB % (xi, y0 - 0.285, num(tg)))
+            o.append(LB % (xi, y0 - 0.262, num(tg)))
     for bc, sources in (incs.items() if SHOW_INCOMING else []):
+        sources = sorted(sources)
         x0, y0 = tile_xy(*bc)
         x, yt, k = x0 + W / 2, y0 + TH, len(sources)
         xs = [x + (i - (k - 1) / 2) * 0.58 for i in range(k)]
@@ -695,7 +697,22 @@ def link_rects():
             r.append(("subsection." + sn, "sec-" + sn.replace(".", "-"), label, x0, y0, W, TH))
     return r
 
-if __name__ == "__main__":
+def load_detailed():
+    """Replaces the picture of every tile for which atlas_detailed/band*.py defines a more detailed one."""
+    import glob, importlib.util, sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "atlas_detailed"))
+    k = 0
+    for f in sorted(glob.glob(os.path.join(here, "atlas_detailed", "band*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        for c, fn in mod.TILES.items():
+            BANDS[mod.BAND - 1][2][c] = (BANDS[mod.BAND - 1][2][c][0], fn)    # a new function is not in WIDE_ICONS: no shift
+            k += 1
+    return k
+
+
+def write_outputs():
     import json
     here = os.path.dirname(os.path.abspath(__file__))
     pic = build()
@@ -719,3 +736,11 @@ if __name__ == "__main__":
               "width": 100 * w / tw, "height": 100 * h / th} for d, a, tl, x, y, w, h in link_rects()]
     with open(os.path.join(here, "..", "atlas_web.json"), "w") as f:
         json.dump({"areas": areas}, f, indent=1)
+
+
+if __name__ == "__main__":
+    import sys
+    # the detailed pictures are used unless --simple is given
+    k = 0 if "--simple" in sys.argv else load_detailed()
+    write_outputs()
+    print("atlas written, %d of 60 pictures detailed" % k)
