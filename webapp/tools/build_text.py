@@ -574,7 +574,7 @@ page = """<!doctype html>
 </main>
 <script>
 Shell.init({root: "", active: "text", title: "Quantizing Gravity",
-  subtitle: "from Newton, Einstein and Feynman to Modern Approaches", toc: %(toc)s});
+  subtitle: "A Pedagogical Review", toc: %(toc)s});
 Shell.trackToc(document.getElementById("scroll"));
 
 // text size: stored per browser, applied through a CSS variable

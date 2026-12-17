@@ -1,6 +1,6 @@
 # Quantizing Gravity
 
-**From Newton, Einstein and Feynman to Modern Approaches**
+**A Pedagogical Review**
 
 A tutorial on what is known about a quantum theory of gravity, written for physicists who do not
 work on gravity and for computer scientists with a good mathematical background.
