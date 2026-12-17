@@ -141,7 +141,7 @@ QT = [(0.000, 0.800), (0.212, 0.684), (0.417, 0.379), (0.612, -0.006), (0.790, -
 
 
 def interp():
-    """5.5: the variable q against the reading T of a clock inside the system (the curve of the tutorial's figure)."""
+    """5.5: the variable q against the reading T of a clock inside the system (the curve of the paper's figure)."""
     x0, y0, kx, ky = 0.24, 0.66, 0.25, 0.52
     X = lambda T: x0 + kx * T
     Y = lambda q: y0 + ky * q

@@ -3,7 +3,7 @@
 // The event x is at the origin. The event y is at the position dx and the time dt.
 // A metric is given by c, the speed of light in the coordinates of the diagram: its light cone is the pair of lines dx = ±c dt.
 export const EPS = 1e-9;
-// The interval between x and y, with the sign convention of the tutorial: Δs² = −(c Δt)² + Δx².
+// The interval between x and y, with the sign convention of the review: Δs² = −(c Δt)² + Δx².
 export const interval = (dx, dt, c) => dx * dx - (c * dt) * (c * dt);
 // sign: −1, 0 or +1, the sign of Δs². sep: "timelike", "lightlike", "spacelike", or "same" if y is the event x.
 // where: "future" (y is in or on the future light cone of x), "past" (in or on the past light cone), "outside", or "same".

@@ -1,4 +1,4 @@
-"""Recomputes the derived numbers quoted in the tutorial.  Run: python3 calc.py > calc.out
+"""Recomputes the derived numbers quoted in the paper.  Run: python3 calc.py > calc.out
 
 Inputs are of four kinds: physical constants (CODATA 2018, IAU), measured values taken from the
 cited papers (GW150914 strain and frequency, the 1.7e5 amu clusters of Pedalino et al., the LHC

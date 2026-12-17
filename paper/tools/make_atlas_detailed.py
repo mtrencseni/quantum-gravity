@@ -6,7 +6,7 @@
 Takes the layout, the titles and the arrows from make_atlas.py and replaces the picture of every tile for which
 atlas_detailed/band*.py defines one.  Each of those files has BAND (1 to 10) and TILES, a dict from the column
 (0 to 5) to a function that returns TikZ code (see atlas_detailed/common.py for the coordinates).  Writes
-atlas_detailed.pdf (the whole page) into DIR (default: the tutorial folder), and with --band K also band_K.png,
+atlas_detailed.pdf (the whole page) into DIR (default: the paper folder), and with --band K also band_K.png,
 an enlarged picture of that band."""
 import glob, importlib.util, os, subprocess, sys
 

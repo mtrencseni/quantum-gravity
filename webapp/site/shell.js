@@ -142,7 +142,7 @@
       '<span class="title2" id="bar-main"></span><span class="sub" id="bar-sub"></span>' +
       '<span class="spacer"></span><span id="topbar-extra"></span>' +
       '<button class="iconbtn" id="theme-btn"></button>' +
-      '<a class="iconbtn" href="' + root + 'tutorial.pdf" download="quantizing-gravity.pdf" title="Download the tutorial as PDF">' + ICON.pdf + "<span>PDF</span></a>" +
+      '<a class="iconbtn" href="' + root + 'paper.pdf" download="quantizing-gravity.pdf" title="Download the paper as PDF">' + ICON.pdf + "<span>PDF</span></a>" +
       '<button class="iconbtn menu-btn" id="models-btn" title="Toy models">' + ICON.grid + "</button>" +
       '</div><div class="content" id="content"></div></div>' +
       side("right", "<span>Toy models</span>", "b", "Toy models", apps);

@@ -2,10 +2,10 @@
 
 **A Pedagogical Review**
 
-A tutorial on what is known about a quantum theory of gravity, written for physicists who do not
+A pedagogical review of what is known about a quantum theory of gravity, written for physicists who do not
 work on gravity and for computer scientists with a good mathematical background.
 
-**[Read it online](https://relativity.trencseni.com)** · **[PDF](tutorial/tutorial.pdf)** · **[Toy models](https://relativity.trencseni.com)**
+**[Read it online](https://relativity.trencseni.com)** · **[PDF](paper/paper.pdf)** · **[Toy models](https://relativity.trencseni.com)**
 
 ---
 
@@ -19,7 +19,7 @@ superposition of two positions. What, then, is the geometry when the matter that
 gravitational field is in a superposition? Neither theory answers this.
 
 A quantized general relativity would be a theory in which the geometry of spacetime has a quantum
-state. No complete and accepted theory of this kind exists. The tutorial explains what is known
+state. No complete and accepted theory of this kind exists. The review explains what is known
 without one: the arguments for it, the results that it has to reproduce, and the main proposals.
 It assumes linear algebra, calculus, special relativity and some familiarity with quantum states,
 and it does not assume general relativity or quantum field theory. Every equation is followed by an
@@ -42,7 +42,7 @@ explanation of its symbols, and most by a worked example.
 
 ## Figures
 
-The tutorial has 102 figures. Four examples are below:
+The review has 102 figures. Four examples are below:
 
 <p><img src="docs/pdf-figure-14.png" alt="Figure 14: triangles on a plane and on a sphere" width="100%"></p>
 
@@ -69,18 +69,18 @@ toy models. Four examples are below:
 
 | Path | Contents |
 |---|---|
-| `tutorial/` | LaTeX source of the tutorial (`tutorial.tex`, `part1.tex` to `part3.tex`, `refs.tex`) and the built `tutorial.pdf` |
-| `tutorial/tools/` | generator of the one-page atlas |
+| `paper/` | LaTeX source of the review (`paper.tex`, `part1.tex` to `part3.tex`, `refs.tex`) and the built `paper.pdf` |
+| `paper/tools/` | generator of the one-page atlas |
 | `webapp/site/` | the website: the text as a web page, and one folder for each toy model |
 | `webapp/tools/` | converter from LaTeX to the web page, tests and screenshot tools |
-| `Makefile` | `make tutorial` builds the PDF, `make web` builds the PDF and the web page |
+| `Makefile` | `make paper` builds the PDF, `make web` builds the PDF and the web page |
 
 ## Building
 
 The PDF needs a TeX Live installation with `latexmk`:
 
 ```sh
-make tutorial     # writes tutorial/tutorial.pdf
+make paper        # writes paper/paper.pdf
 make web          # also regenerates webapp/site/index.html and the figures
 ```
 

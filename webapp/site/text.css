@@ -1,4 +1,4 @@
-/* The tutorial text: an article column in the style of arXiv's HTML papers. */
+/* The text of the paper: an article column in the style of arXiv's HTML papers. */
 .scroll { height: 100%; overflow-y: auto; }
 .paper {
   max-width: 45em;

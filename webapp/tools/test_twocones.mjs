@@ -8,16 +8,16 @@ const cls = (name, dx, dt, c, sep, where, sign, on = false) => {
   is(name + " separation", k.sep, sep); is(name + " where", k.where, where); is(name + " sign", k.sign, sign); is(name + " on the cone", k.on, on);
   is(name + " sign of the interval", Math.sign(k.s2), sign);
 };
-// The example of the tutorial (Figure fig:twocones): y = (1.5, 1.0).
+// The example of the review (Figure fig:twocones): y = (1.5, 1.0).
 // Metric 1: cone lines through (2.4, 2.4), speed of light 1. y is outside, spacelike separation, no influence.
 // Metric 2: cone lines through (4.8, 2.4), speed of light 2. y is inside, timelike separation, x can influence y.
-is("tutorial, metric 1 interval", interval(1.5, 1, 1), 1.25);
-is("tutorial, metric 2 interval", interval(1.5, 1, 2), -1.75);
-cls("tutorial, metric 1", 1.5, 1, 1, "spacelike", "outside", 1);
-cls("tutorial, metric 2", 1.5, 1, 2, "timelike", "future", -1);
-is("tutorial, metric 1 influence", influence(classify(1.5, 1, 1).where), "neither event can influence the other");
-is("tutorial, metric 2 influence", influence(classify(1.5, 1, 2).where), "x can influence y");
-is("tutorial, the two metrics disagree", agree(classify(1.5, 1, 1), classify(1.5, 1, 2)), false);
+is("review example, metric 1 interval", interval(1.5, 1, 1), 1.25);
+is("review example, metric 2 interval", interval(1.5, 1, 2), -1.75);
+cls("review example, metric 1", 1.5, 1, 1, "spacelike", "outside", 1);
+cls("review example, metric 2", 1.5, 1, 2, "timelike", "future", -1);
+is("review example, metric 1 influence", influence(classify(1.5, 1, 1).where), "neither event can influence the other");
+is("review example, metric 2 influence", influence(classify(1.5, 1, 2).where), "x can influence y");
+is("review example, the two metrics disagree", agree(classify(1.5, 1, 1), classify(1.5, 1, 2)), false);
 // Both signs of the time and of the position.
 cls("later, inside", 0.5, 1.5, 1, "timelike", "future", -1);
 cls("later, inside, left", -0.5, 1.5, 1, "timelike", "future", -1);

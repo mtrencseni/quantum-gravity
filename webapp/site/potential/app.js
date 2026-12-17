@@ -16,7 +16,7 @@ const PROFILES = {
   constant: {
     name: "Constant density", params: [],
     rho: () => 1,
-    note: "The case of the tutorial: the same density ρ₀ everywhere inside the sphere.",
+    note: "The case of the review: the same density ρ₀ everywhere inside the sphere.",
   },
   center: {
     name: "Denser toward the center",

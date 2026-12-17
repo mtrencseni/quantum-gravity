@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Generates tutorial/atlas.tex: a one-page map of the tutorial (tiles with small graphics, and arrows)."""
+"""Generates paper/atlas.tex: a one-page map of the paper (tiles with small graphics, and arrows)."""
 import math, os, re
 
 W, GX = 3.1, 0.3          # tile width, horizontal gap
-TT, TH = 0.70, 1.46           # band title strip (title and incoming stubs), tile height
+SHOW_INCOMING = False        # short arrows above a tile that name its sources
+TT, TH = (0.70, 1.46) if SHOW_INCOMING else (0.38, 1.74)           # band title strip (title and incoming stubs), tile height
 PAD, PADB = 0.15, 0.34        # margins of the gray background: sides, and below the tiles (outgoing stubs)
-GY = PADB + 0.08   # band title line, tile height, gap below tiles
+GY = PADB + 0.23   # band title line, tile height, gap below tiles
 BH = TT + TH + GY
 
 WIDE = False   # True while a tile that uses its full width for graphics is drawn
@@ -28,10 +29,10 @@ def snake(a, b, col="ecol", extra=""):
 
 def checks_row(y=0.62):
     s = ""
-    for k in range(7):
+    for k, lab in enumerate(("C1", "C2", "C3", "R1", "R2", "R3", "R4")):
         x = 0.22 + 0.32 * k
         s += r"\draw[gray] (%.2f,%.2f) rectangle (%.2f,%.2f);" % (x, y - 0.11, x + 0.22, y + 0.11) + "\n"
-        s += n(x + 0.11, y - 0.26, "C%d" % (k + 1))
+        s += n(x + 0.11, y - 0.26, lab)
     return s
 
 # ---------------------------------------------------------------- icons
@@ -301,11 +302,27 @@ def i_temp():
     return s
 
 def i_entropy():
-    s = r"\begin{scope}\clip (0.65,0.62) circle (0.45);\fill[gray!25] (0,0) rectangle (1.3,1.3);" + "\n"
-    for k in range(9):
-        s += r"\draw[gray] (%.2f,0.1) -- (%.2f,1.15) (0.1,%.2f) -- (1.2,%.2f);" % (0.2 + 0.12 * k, 0.2 + 0.12 * k, 0.17 + 0.12 * k, 0.17 + 0.12 * k) + "\n"
-    s += r"\end{scope}\draw (0.65,0.62) circle (0.45);" + "\n"
-    s += n(1.95, 0.8, r"{\fontsize{9}{10}\selectfont $S = A / 4 \ell_{\mathrm P}^2$}") + n(1.95, 0.4, r"one unit per\\ Planck area", ", align=center")
+    R, tau, cx, cy = 0.5, math.radians(18), 0.65, 0.62
+    def proj(phi, lam):
+        return (cx + R * math.cos(phi) * math.sin(lam),
+                cy + R * (math.sin(phi) * math.cos(tau) - math.cos(phi) * math.cos(lam) * math.sin(tau)),
+                math.sin(phi) * math.sin(tau) + math.cos(phi) * math.cos(lam) * math.cos(tau))
+    s = r"\fill[gray!12] (%.2f,%.2f) circle (%.2f);" % (cx, cy, R) + "\n"
+    cell = [proj(math.radians(a), math.radians(b))[:2] for a, b in ((0, 20), (0, 40), (20, 40), (20, 20))]
+    s += r"\fill[ecol!60] %s -- cycle;" % " -- ".join("(%.3f,%.3f)" % q for q in cell) + "\n"
+    curves = [[proj(math.radians(ph), math.radians(l)) for l in range(-180, 181, 6)] for ph in range(-60, 61, 20)]
+    curves += [[proj(math.radians(ph), math.radians(l)) for ph in range(-90, 91, 6)] for l in range(-80, 81, 20)]
+    for c in curves:
+        seg = []
+        for x, y, z in c + [(0, 0, -1)]:
+            if z > 0:
+                seg.append((x, y))
+            else:
+                if len(seg) > 1:
+                    s += r"\draw[gray!75, line width=0.25pt] plot coordinates {%s};" % pts(seg) + "\n"
+                seg = []
+    s += r"\draw (%.2f,%.2f) circle (%.2f);" % (cx, cy, R) + "\n"
+    s += n(1.95, 0.8, r"{\fontsize{9}{10}\selectfont $S = A / 4 \ell_{\mathrm P}^2$}") + n(1.95, 0.4, r"one unit per\\ four Planck areas", ", align=center")
     return s
 
 def i_evap():
@@ -430,9 +447,40 @@ def i_status():
 
 def i_others():
     s = ""
-    for k, txt in enumerate(["asymptotic safety", "causal dynamical triangulations", "causal sets", "classical gravity, quantum matter"]):
-        y = 1.05 - 0.27 * k
+    for k, txt in enumerate(["asymptotic safety", "classical gravity, quantum matter"]):
+        y = 0.85 - 0.4 * k
         s += r"\fill[gray] (0.2,%.2f) circle (0.03);" % y + n(0.3, y, txt, ", anchor=west, scale=0.95")
+    return s
+
+def i_string():
+    s = r"\draw[ecol, thick] (0.45,0.3) -- (0.45,1.0) (0.95,0.3) -- (0.95,1.0);\draw[ecol, thick] (0.7,1.0) ellipse (0.25 and 0.08);\draw[ecol, thick] (0.45,0.3) arc (180:360:0.25 and 0.08);\fill[ecol!12] (0.45,0.3) -- (0.45,1.0) arc (180:360:0.25 and 0.08) -- (0.95,0.3) arc (0:-180:0.25 and 0.08);" + "\n"
+    s += n(1.98, 0.85, "closed strings") + n(1.98, 0.42, r"the graviton is\\ one of the states", ", align=center")
+    return s
+
+def i_cdt():
+    s = ""
+    rows = [[0.15, 0.5, 0.85, 1.2], [0.15, 0.4, 0.65, 0.95, 1.2], [0.15, 0.7, 1.2]]
+    for k in range(2):
+        b, tp, i, j = rows[k], rows[k + 1], 0, 0
+        y0, y1 = 0.25 + 0.4 * k, 0.25 + 0.4 * (k + 1)
+        s += r"\draw[ecol] (%.2f,%.2f) -- (%.2f,%.2f);" % (b[0], y0, tp[0], y1)
+        while i < len(b) - 1 or j < len(tp) - 1:
+            if j == len(tp) - 1 or (i < len(b) - 1 and b[i + 1] <= tp[j + 1]): i += 1
+            else: j += 1
+            s += r"\draw[ecol] (%.2f,%.2f) -- (%.2f,%.2f);" % (b[i], y0, tp[j], y1)
+    for k, row in enumerate(rows):
+        s += r"\draw[mcol, thick] (%.2f,%.2f) -- (%.2f,%.2f);" % (row[0], 0.25 + 0.4 * k, row[-1], 0.25 + 0.4 * k)
+    s += "\n" + n(1.98, 0.65, r"sum over\\ triangulated\\ geometries", ", align=center")
+    return s
+
+def i_causet():
+    v = [(0.65, 0.15), (0.35, 0.45), (0.9, 0.5), (0.6, 0.75), (1.1, 0.85), (0.3, 0.9), (0.7, 1.1)]
+    s = ""
+    for a, b in ((0, 1), (0, 2), (1, 3), (2, 3), (2, 4), (1, 5), (3, 6), (4, 6), (5, 6)):
+        s += r"\draw[mcol] (%.2f,%.2f) -- (%.2f,%.2f);" % (v[a] + v[b])
+    for q in v:
+        s += r"\fill (%.2f,%.2f) circle (0.04);" % q
+    s += "\n" + n(1.98, 0.85, "order + number") + n(1.98, 0.42, r"elements with a\\ causal order", ", align=center")
     return s
 
 def i_diamond():
@@ -465,6 +513,43 @@ def i_finite():
 def i_nullentropy():
     return n(1.3, 0.84, r"{\fontsize{9}{10}\selectfont weight $e^{-A / 4 G \hbar}$}") + n(1.3, 0.34, r"from a boost by the\\ imaginary angle $2\pi i$", ", align=center")
 
+def i_expand():
+    s = ""
+    for ii in range(3):
+        for jj in range(3):
+            s += r"\fill[mcol] (%.2f,%.2f) circle (0.03);" % (0.15 + 0.13 * ii, 0.5 + 0.13 * jj)
+            s += r"\fill[mcol] (%.2f,%.2f) circle (0.03);" % (0.65 + 0.27 * ii, 0.36 + 0.27 * jj)
+    s += "\n" + n(1.98, 0.85, r"{\fontsize{9}{10}\selectfont $H = \dot a / a$}") + n(1.98, 0.42, r"scale factor $a(t)$")
+    return s
+
+def i_bigbang():
+    ps = [(0.2 + 0.05 * k, 0.2 + 0.42 * math.sqrt(0.05 * k / 0.25)) for k in range(22)]
+    s = r"\draw[->, gray] (0.2,0.2) -- (1.4,0.2);\draw[->, gray] (0.2,0.2) -- (0.2,1.15);\draw[ecol, thick] plot[smooth] coordinates {%s};\fill (0.2,0.2) circle (0.045);" % pts(ps) + "\n"
+    s += n(1.98, 0.85, r"$a = 0$ at $t = 0$") + n(1.98, 0.42, r"infinite density\\ and curvature", ", align=center")
+    return s
+
+def i_inflation():
+    ps = [(0.2 + 0.05 * k, 0.25 + 0.035 * math.exp(0.05 * k * 3.0)) for k in range(22)]
+    s = r"\draw[->, gray] (0.2,0.2) -- (1.4,0.2);\draw[->, gray] (0.2,0.2) -- (0.2,1.15);\draw[pcol, thick] plot[smooth] coordinates {%s};" % pts(ps) + "\n"
+    s += n(1.98, 0.85, r"{\fontsize{9}{10}\selectfont $a \propto e^{Ht}$}") + n(1.98, 0.42, r"growth by a\\ factor $10^{26}$", ", align=center")
+    return s
+
+def i_fluct():
+    s = snake((0.15, 0.95), (1.25, 0.95)) + r"\draw[->, gray] (0.7,0.82) -- (0.7,0.52);" + "\n"
+    for q in ((0.3, 0.3), (0.55, 0.38), (0.9, 0.27), (1.15, 0.4), (0.72, 0.2)):
+        s += r"\fill[mcol] (%.2f,%.2f) circle (0.035);" % q
+    s += "\n" + n(1.98, 0.65, r"quantum\\ fluctuations\\ $\to$ galaxies", ", align=center")
+    return s
+
+def i_cc():
+    return n(1.3, 0.86, r"{\fontsize{9}{10}\selectfont $\Lambda = 1.1 \times 10^{-52}\ \mathrm{m^{-2}}$}") + n(1.3, 0.38, r"estimate of the energy of empty\\ space: $10^{58}$ to $10^{123}$ times larger", ", align=center, scale=0.9")
+
+def i_qcosmo():
+    ps = [(0.2 + 0.05 * k, 0.45 + 1.9 * (0.05 * k) ** 2 * (1 - (0.05 * k / 0.9) ** 2)) for k in range(22)]
+    s = r"\draw[->, gray] (0.2,0.45) -- (1.4,0.45);\draw[mcol, thick] plot[smooth] coordinates {%s};" % pts(ps) + "\n"
+    s += n(0.75, 0.22, r"radius $a$") + n(1.98, 0.85, r"{\fontsize{9}{10}\selectfont $\Psi(a)$}") + n(1.98, 0.42, r"wave function\\ of the universe", ", align=center")
+    return s
+
 BANDS = [
  ("1", "Theories of relativity", [
     ("1.1 Galileo and Newton", i_newton), ("1.2 Special relativity", i_flat), ("1.2 Muon experiment", i_muon),
@@ -476,27 +561,27 @@ BANDS = [
     ("3.1 The two-slit experiment", i_twoslit), ("3.2 The path integral", i_paths), ("3.3 Feynman's argument", i_feynarg),
     ("3.4 A classical metric?", i_semiclass), ("3.5 Entanglement through gravity", i_bmv), ("3.6 Gravitons are required", i_alicebob)]),
  ("4", "Gravitons and the perturbative theory", [
-    ("4.1 Canonical quantization", i_osc), ("4.2 Quantum field theory", i_qft), ("4.2 Standard Model", i_sm),
-    ("4.3 The graviton", i_graviton), ("4.4 Spin-2 field in flat spacetime", i_spin2), ("4.5 Loops: high and low energies", None)]),
+    ("4.1 Canonical quantization", i_osc), ("4.2 Quantum field theory", i_qft), ("4.3 The Standard Model", i_sm),
+    ("4.4 The graviton", i_graviton), ("4.5 Spin-2 field in flat spacetime", i_spin2), ("4.6 Loops: high and low energies", None)]),
  ("5", "Background independence and time", [
     ("5.1 The fixed background", i_background), ("5.2 Observables", i_observables), ("5.3 Canonical quantization of GR", i_slices),
     ("5.4 The Wheeler-DeWitt equation", i_wdw), ("5.4 Problem of time", i_time), ("5.5 Interpretation", i_interp)]),
  ("6", "Black hole thermodynamics", [
     ("6.1 The horizon", i_horizon), ("6.2 The singularity and the interior", i_singularity), ("6.3 Temperature", i_temp),
     ("6.3 Entropy", i_entropy), ("6.4 Evaporation", i_evap), ("6.4 The information problem", i_page)]),
- ("7", "Checks and experiments", [
-    ("7.1 Theoretical checks", lambda: i_checks([("C1", "classical limit"), ("C2", "low-energy limit"), ("C3", "high energies"), ("C4", "black hole entropy")])),
-    ("7.1 Theoretical checks", lambda: i_checks([("C5", "unitary evaporation"), ("C6", "late times"), ("C7", "conceptual structure")])),
-    ("7.2 Experiments: done", i_cow), ("7.2 Experiments: proposed", i_proposed), ("7.2 Gamma-ray bursts", i_grb), ("7.2 Hawking radiation", i_hawkobs)]),
+ ("7", "Cosmology and the early universe", [
+    ("7.1 The expanding universe", i_expand), ("7.1 The Big Bang singularity", i_bigbang), ("7.2 Inflation", i_inflation),
+    ("7.2 The density variations", i_fluct), ("7.3 The cosmological constant problem", i_cc), ("7.4 Quantum cosmology", i_qcosmo)]),
  ("8", "Holography and counting arguments", [
-    ("8.1 Degrees of freedom of a region", i_dof), ("8.2 String theory and AdS/CFT", i_ads), ("8.3 Entropy and complexity", i_complexity),
-    ("8.4 The black hole interior", i_interior), ("8.5 Entanglement and connectivity", i_erepr), ("8.6 De Sitter space", i_desitter)]),
- ("9", "Loop Quantum Gravity and other programs", [
-    ("9.1 Tetrads and connections", i_tetrad), ("9.2 Spin networks", i_spinnet), ("9.2 The area spectrum", i_area),
-    ("9.3 Status against the checks", i_status), ("9.4 Other programs", i_others)]),
- ("10", "Algebraic quantization on null cones", [
-    ("10.1 The region and its boundary", i_diamond), ("10.2 The clock", i_nullclock), ("10.3 Quantization", i_nullquant),
-    ("10.4 A finite number of states", i_finite), ("10.5 Entropy", i_nullentropy), ("10.6 Status against the checks", i_status)]),
+    ("8.1 Degrees of freedom of a region", i_dof), ("8.1 The AdS/CFT correspondence", i_ads), ("8.2 Entropy and complexity", i_complexity),
+    ("8.3 The black hole interior", i_interior), ("8.4 Entanglement and connectivity", i_erepr), ("8.5 De Sitter space", i_desitter)]),
+ ("9", "Checks and experiments", [
+    ("9.1 Checks", lambda: i_checks([("C1", "classical limit"), ("C2", "low-energy limit"), ("C3", "black hole entropy")])),
+    ("9.1 Requirements", lambda: i_checks([("R1", "conceptual structure"), ("R2", "high energies"), ("R3", "unitary evaporation"), ("R4", "the beginning")])),
+    ("9.2 Experiments: done", i_cow), ("9.2 Experiments: proposed", i_proposed), ("9.2 Gamma-ray bursts", i_grb), ("9.2 Hawking radiation", i_hawkobs)]),
+ ("10", "Approaches to quantum gravity", [
+    ("10.1 Loop quantum gravity", i_spinnet), ("10.2 String theory", i_string), ("10.3 Causal dynamical triangulations", i_cdt),
+    ("10.4 Causal sets", i_causet), ("10.5 Other approaches", i_others), ("10.6 Summary", i_status)]),
 ]
 
 def i_loops_eft():
@@ -518,19 +603,21 @@ LINKS = [
     ((0, 1), (3, 1)),   # special relativity -> quantum field theory
     ((0, 4), (1, 2)),   # general relativity -> curvature
     ((1, 3), (2, 1)),   # the action -> the path integral
+    ((1, 3), (6, 0)),   # Einstein's equations -> the expanding universe
     ((1, 1), (4, 1)),   # coordinates are labels -> observables
     ((1, 5), (3, 3)),   # gravitational waves -> the graviton
     ((2, 1), (3, 1)),   # path integral -> Feynman diagrams
-    ((2, 4), (6, 3)),   # entanglement through gravity -> experiments
+    ((2, 4), (8, 3)),   # entanglement through gravity -> proposed experiments
     ((2, 5), (3, 3)),   # gravitons are required -> the graviton
     ((3, 0), (4, 2)),   # canonical quantization -> canonical quantization of general relativity
-    ((3, 5), (6, 0)),   # loops -> checks C2, C3
-    ((4, 1), (9, 1)),   # observables -> the clock
-    ((5, 3), (6, 0)),   # entropy -> check C4
+    ((3, 5), (8, 0)),   # loops -> checks
+    ((4, 3), (6, 5)),   # the Wheeler-DeWitt equation -> quantum cosmology
+    ((5, 3), (8, 0)),   # entropy -> checks
     ((5, 3), (7, 0)),   # entropy -> degrees of freedom of a region
-    ((5, 5), (6, 1)),   # information problem -> check C5
-    ((6, 0), (8, 3)),   # checks -> status of loop quantum gravity
-    ((6, 0), (9, 5)),   # checks -> status of the null-cone quantization
+    ((5, 5), (8, 1)),   # information problem -> requirements
+    ((6, 0), (7, 5)),   # the expanding universe -> de Sitter space
+    ((6, 1), (8, 1)),   # the Big Bang singularity -> requirements
+    ((8, 0), (9, 5)),   # checks -> comparison of the approaches
 ]
 
 def build():
@@ -541,16 +628,16 @@ def build():
     for b, (num, title, tiles) in enumerate(BANDS):
         ytop = -b * BH
         o.append(r"\fill[gray!10, rounded corners=2pt] (%.2f,%.2f) rectangle (%.2f,%.2f);" % (-PAD, ytop - TT - TH - PADB, 6 * W + 5 * GX + PAD, ytop + 0.07) + "\n")
-        titles.append(r"\node[anchor=west, font=\fontsize{7.5}{8}\bfseries\selectfont, inner sep=1pt, fill=gray!10] at (0.0,%.2f) {%s\enspace %s};" % (ytop - 0.14, num, title) + "\n")
+        titles.append(r"\node[anchor=west, font=\fontsize{7.5}{8}\bfseries\selectfont, inner sep=1pt, fill=gray!10] at (0.0,%.2f) {%s\enspace %s};" % (ytop - (0.14 if SHOW_INCOMING else TT / 2 - 0.02), num, title) + "\n")
         for c, (label, fn) in enumerate(tiles):
             x0, y0 = tile_xy(b, c)
             o.append(r"\begin{scope}[shift={(%.2f,%.2f)}]" % (x0, y0) + "\n")
             o.append(r"\fill[white, rounded corners=1.5pt] (0,0) rectangle (%.2f,%.2f);\draw[gray!70, rounded corners=1.5pt, line width=0.3pt] (0,0) rectangle (%.2f,%.2f);" % (W, TH, W, TH) + "\n")
             o.append(r"\node[anchor=north west, font=\fontsize{7}{8}\fontseries{b}\selectfont, scale=0.76, inner sep=1.8pt] at (0.02,%.2f) {\resizebox{\ifdim\width>3.88cm 3.88cm\else\width\fi}{!}{%s}};" % (TH - 0.01, label) + "\n")
-            o.append(r"\begin{scope}\clip (0.02,0.02) rectangle (%.2f,%.2f);" % (W - 0.02, TH - 0.22) + "\n")
+            o.append(r"\begin{scope}\clip (0.02,0.02) rectangle (%.2f,%.2f);" % (W - 0.02, TH - 0.24) + "\n")
             global WIDE
             WIDE = fn in WIDE_ICONS
-            o.append(r"\begin{scope}[shift={(%.2f,0.0)}]" % (0.25 if WIDE else 0.0) + "\n" + fn() + r"\end{scope}" + "\n")
+            o.append(r"\begin{scope}[shift={(%.2f,%.2f)}]" % (0.25 if WIDE else 0.0, 0.0 if SHOW_INCOMING else 0.11) + "\n" + fn() + r"\end{scope}" + "\n")
             WIDE = False
             o.append(r"\end{scope}\end{scope}" + "\n")
             if c > 0:
@@ -563,7 +650,7 @@ def build():
         outs.setdefault(s_, []).append(t_)
         incs.setdefault(t_, []).append(s_)
     ST = r"\draw[black!70, line width=0.4pt%s] %s;" + "\n"
-    LB = r"\node[font=\fontsize{7}{8}\selectfont, scale=0.86, text=black!80, inner sep=0pt] at (%.3f,%.3f) {%s};" + "\n"
+    LB = r"\node[font=\fontsize{7}{8}\fontseries{b}\selectfont, scale=0.68, text=black!80, inner sep=0pt] at (%.3f,%.3f) {%s};" + "\n"
     for bc, targets in outs.items():
         targets = sorted(targets)      # left to right in the order of the sections
         x0, y0 = tile_xy(*bc)
@@ -576,8 +663,9 @@ def build():
             for xi in xs:
                 o.append(ST % (", ->", "(%.3f,%.3f) -- (%.3f,%.3f)" % (xi, y0 - 0.07, xi, y0 - 0.19)))
         for xi, tg in zip(xs, targets):
-            o.append(LB % (xi, y0 - 0.285, num(tg)))
-    for bc, sources in incs.items():
+            o.append(LB % (xi, y0 - 0.262, num(tg)))
+    for bc, sources in (incs.items() if SHOW_INCOMING else []):
+        sources = sorted(sources)
         x0, y0 = tile_xy(*bc)
         x, yt, k = x0 + W / 2, y0 + TH, len(sources)
         xs = [x + (i - (k - 1) / 2) * 0.58 for i in range(k)]
@@ -602,14 +690,29 @@ def link_rects():
     """(hyperref destination, web anchor, title, x, y, width, height) of every clickable area, in picture units."""
     r = []
     for b, (num, title, tiles) in enumerate(BANDS):
-        r.append(("section." + num, "sec-" + num, num + " " + title, 0.0, -b * BH - 0.3, 6.5, 0.32))
+        r.append(("section." + num, "sec-" + num, num + " " + title, 0.0, -b * BH - TT + 0.02 if not SHOW_INCOMING else -b * BH - 0.3, 6.5, 0.32))
         for c, (label, fn) in enumerate(tiles):
             x0, y0 = tile_xy(b, c)
             sn = label.split()[0]
             r.append(("subsection." + sn, "sec-" + sn.replace(".", "-"), label, x0, y0, W, TH))
     return r
 
-if __name__ == "__main__":
+def load_detailed():
+    """Replaces the picture of every tile for which atlas_detailed/band*.py defines a more detailed one."""
+    import glob, importlib.util, sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "atlas_detailed"))
+    k = 0
+    for f in sorted(glob.glob(os.path.join(here, "atlas_detailed", "band*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        for c, fn in mod.TILES.items():
+            BANDS[mod.BAND - 1][2][c] = (BANDS[mod.BAND - 1][2][c][0], fn)    # a new function is not in WIDE_ICONS: no shift
+            k += 1
+    return k
+
+
+def write_outputs():
     import json
     here = os.path.dirname(os.path.abspath(__file__))
     pic = build()
@@ -633,3 +736,11 @@ if __name__ == "__main__":
               "width": 100 * w / tw, "height": 100 * h / th} for d, a, tl, x, y, w, h in link_rects()]
     with open(os.path.join(here, "..", "atlas_web.json"), "w") as f:
         json.dump({"areas": areas}, f, indent=1)
+
+
+if __name__ == "__main__":
+    import sys
+    # the detailed pictures are used unless --simple is given
+    k = 0 if "--simple" in sys.argv else load_detailed()
+    write_outputs()
+    print("atlas written, %d of 60 pictures detailed" % k)

@@ -7,7 +7,7 @@ ARR = "{Stealth[length=2.2pt, width=1.8pt]}"
 
 
 def spinnet():
-    """The spin network of the tutorial (five vertices, six edges), with the surface that three of its edges cross."""
+    """The spin network of the paper (five vertices, six edges), with the surface that three of its edges cross."""
     q = lambda x, y: (0.95 + 0.28 * x, 0.66 + 0.28 * y)
     v = {"a": q(-0.2, -1.5), "b": q(0.4, 1.7), "c": q(-1.5, 1.4), "d": q(1.9, 1.5), "e": q(1.6, -1.4)}
     surf = [q(-2.6, -0.35), q(2.2, -0.35), q(3.2, 0.55), q(-1.6, 0.55)]
@@ -50,7 +50,7 @@ def string():
     s += r"\draw[ecol, densely dashed, line width=0.3pt] (%.3f,%.3f) arc (0:180:%.3f and %.3f);" % (xr, y0, rx, ry) + "\n"
     s += r"\draw[ecol, line width=0.8pt] (%.3f,%.3f) -- (%.3f,%.3f) (%.3f,%.3f) -- (%.3f,%.3f) (%.3f,%.3f) arc (180:360:%.3f and %.3f);" % (xl, y0, xl, y1, xr, y0, xr, y1, xl, y0, rx, ry) + "\n"
     s += r"\draw[ecol, line width=0.8pt, fill=ecol!25] (%.3f,%.3f) ellipse (%.3f and %.3f);" % ((xl + xr) / 2, y1, rx, ry) + "\n"
-    # one string becomes two (the tutorial's figure, reduced)
+    # one string becomes two (the paper's figure, reduced)
     cx, ax, ay = 1.09, 0.19, (y1 - y0) / 2.7
     q = lambda x, y: (cx + ax * x, y0 + ay * y)
     rxa, rya, rxb, ryb = 0.38 * ax, 0.045, 0.5 * ax, 0.05

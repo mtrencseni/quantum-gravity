@@ -59,7 +59,7 @@ PATHS = [
 
 
 def paths():
-    """All paths from A to B (the paths of the tutorial's figure), with the classical path in color."""
+    """All paths from A to B (the paths of the paper's figure), with the classical path in color."""
     ax, ay, sx, sy = 0.26, 0.50, 0.415, 0.60
     f = lambda x, y: (ax + sx * x, ay + sy * y)
     s = ""

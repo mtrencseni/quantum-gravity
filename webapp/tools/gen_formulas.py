@@ -3,7 +3,7 @@
 
 For every (surface, coordinate chart) pair the embedding X(x1, x2) in R^3 is given.
 From it sympy computes the induced metric, and then everything else from the metric
-alone, following Section 2.3 of the tutorial:
+alone, following Section 2.3 of the review:
 
     Gamma^a_bc = 1/2 g^ad (d_b g_dc + d_c g_db - d_d g_bc)
     R^a_bcd    = d_c Gamma^a_db - d_d Gamma^a_cb + Gamma^a_ce Gamma^e_db - Gamma^a_de Gamma^e_cb

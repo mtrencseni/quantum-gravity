@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Convert the tutorial's LaTeX source to one HTML page.
+"""Convert the paper's LaTeX source to one HTML page.
 
     python3 webapp/tools/build_text.py
 
-Reads  tutorial/{tutorial,part1,part2,part3,refs}.tex
-Writes webapp/site/index.html, webapp/site/fig/figN.svg, webapp/site/tutorial.pdf
+Reads  paper/{paper,part1,part2,part3,refs}.tex
+Writes webapp/site/index.html, webapp/site/fig/figN.svg, webapp/site/paper.pdf
 
 The converter handles only the constructs these files use.  Any backslash command
 that is left over outside math is reported as a warning.  Math is passed to MathJax
@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-TEX = os.path.join(ROOT, "tutorial")
+TEX = os.path.join(ROOT, "paper")
 SITE = os.path.join(ROOT, "webapp", "site")
 FIGBUILD = os.environ.get("WEBFIG_DIR", os.path.join(ROOT, "build", "webfig"))
 TEXTWIDTH_PT = 17.0 / 2.54 * 72.27  # \textwidth of the PDF: 21 cm paper, 2 cm margins
@@ -79,7 +79,7 @@ def restore(t):
 
 
 # ---------------------------------------------------------------- preamble
-main = strip_comments(read("tutorial.tex"))
+main = strip_comments(read("paper.tex"))
 preamble = main.split("\\begin{document}")[0]
 
 macros = {}
@@ -98,7 +98,7 @@ body = "\n\n".join(strip_comments(read(n)) for n in ("part1.tex", "part2.tex", "
 FIG_PREAMBLE = "\\documentclass[11pt,tikz,border=2pt]{standalone}\n" + "\n".join(
     line for line in preamble.splitlines()
     if re.match(r"\\(usepackage(\[T1\])?\{(amsmath|lmodern|fontenc|xcolor)|usetikzlibrary|definecolor|newcommand)", line)
-) + "\n\\usepackage{graphicx}\n\\graphicspath{{%s/}}\n\\begin{document}\n" % os.path.join(ROOT, "tutorial")
+) + "\n\\usepackage{graphicx}\n\\graphicspath{{%s/}}\n\\begin{document}\n" % os.path.join(ROOT, "paper")
 
 
 def build_figure(n, tikz, cairo=False):
@@ -492,8 +492,8 @@ for ty in TOYS:
         if not any(h.group(2) == "sec-" + s.replace(".", "-") for h in heads):
             warnings.append("toy model %s: no subsection %s" % (ty["id"], s))
 
-# ---------------------------------------------------------------- atlas (a map of the text; tutorial/tools/make_atlas.py writes its sources)
-atlas_tex = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tutorial", "atlas_web.tex")
+# ---------------------------------------------------------------- atlas (a map of the text; paper/tools/make_atlas.py writes its sources)
+atlas_tex = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "paper", "atlas_web.tex")
 if os.path.exists(atlas_tex):
     import json as _json
     with open(atlas_tex, encoding="utf-8") as f:
@@ -503,7 +503,7 @@ if os.path.exists(atlas_tex):
     links = "".join('<a href="%s" title="%s" style="left:%.3f%%;top:%.3f%%;width:%.3f%%;height:%.3f%%"></a>'
                     % (a["href"], html.escape(a["title"], quote=True), a["left"], a["top"], a["width"], a["height"]) for a in areas)
     content = ('<h2 id="sec-atlas">Atlas</h2>'
-               '<div class="atlas"><img src="fig/%s" alt="Atlas of the tutorial">%s</div>' % (aname, links)) + content
+               '<div class="atlas"><img src="fig/%s" alt="Atlas of the review">%s</div>' % (aname, links)) + content
     toc.insert(0, {"id": "sec-atlas", "num": "", "title": "Atlas", "level": 1})
 
 # ---------------------------------------------------------------- contents, in the text as in the PDF
@@ -619,11 +619,11 @@ with open(os.path.join(SITE, "toc.js"), "w", encoding="utf-8") as f:
 
 with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
     f.write(page)
-pdf = os.path.join(TEX, "tutorial.pdf")
+pdf = os.path.join(TEX, "paper.pdf")
 if os.path.exists(pdf):
-    shutil.copyfile(pdf, os.path.join(SITE, "tutorial.pdf"))
+    shutil.copyfile(pdf, os.path.join(SITE, "paper.pdf"))
 else:
-    warnings.append("tutorial/tutorial.pdf not found; run `make tutorial` first")
+    warnings.append("paper/paper.pdf not found; run `make paper` first")
 
 print("wrote index.html: %d sections, %d figures, %d tables, %d references, %d bytes"
       % (len(toc), fig, tab, len(bibnum), len(page)))

@@ -6,7 +6,7 @@ BAND = 6
 
 
 def horizon():
-    """6.1: light cones in a spacetime diagram (r to the right, time up), in the coordinates of the tutorial's figure:
+    """6.1: light cones in a spacetime diagram (r to the right, time up), in the coordinates of the paper's figure:
     the edges of a cone at radius r have dr/dt = -sqrt(r_s/r) - 1 and -sqrt(r_s/r) + 1."""
     x0, rs, L, top = 0.20, 0.50, 0.235, 1.20
     X = lambda r: x0 + rs * r
@@ -136,7 +136,7 @@ def evap():
 
 def page():
     """6.4: entropy of the radiation against time: Hawking's calculation (dashed), the Page curve (green), and the entropy
-    of the black hole (gray), S_BH = S_0 (1 - t/t_ev)^(2/3) as in the tutorial's figure."""
+    of the black hole (gray), S_BH = S_0 (1 - t/t_ev)^(2/3) as in the paper's figure."""
     x0, y0, w, h = 0.31, 0.14, 0.93, 0.98
     sbh = lambda u: (1 - u) ** (2 / 3)
     us = [j / 60 for j in range(61)]
