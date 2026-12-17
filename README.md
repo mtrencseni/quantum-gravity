@@ -44,13 +44,13 @@ explanation of its symbols, and most by a worked example.
 
 The tutorial has 102 figures. Four examples are below:
 
-<p><img src="docs/snapshot-figure-14.png" alt="Figure 14: triangles on a plane and on a sphere" width="100%"></p>
+<p><img src="docs/pdf-figure-14.png" alt="Figure 14: triangles on a plane and on a sphere" width="100%"></p>
 
-<p><img src="docs/snapshot-figure-28.png" alt="Figure 28: the two-slit experiment" width="100%"></p>
+<p><img src="docs/pdf-figure-28.png" alt="Figure 28: the two-slit experiment" width="100%"></p>
 
-<p><img src="docs/snapshot-figure-59.png" alt="Figure 59: light cones near and inside the horizon of a black hole" width="100%"></p>
+<p><img src="docs/pdf-figure-59.png" alt="Figure 59: light cones near and inside the horizon of a black hole" width="100%"></p>
 
-<p><img src="docs/snapshot-figure-89.png" alt="Figure 89: two black holes created as a pair, connected by a bridge" width="100%"></p>
+<p><img src="docs/pdf-figure-89.png" alt="Figure 89: two black holes created as a pair, connected by a bridge" width="100%"></p>
 
 ## Toy models
 
