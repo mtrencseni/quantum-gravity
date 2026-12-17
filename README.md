@@ -60,16 +60,13 @@ The tutorial has about 100 figures. Four of them:
 The [website](https://relativity.trencseni.com) has the text together with more than 30 interactive
 toy models, one for each of the main examples. Four of them:
 
-<table>
-<tr>
-<td width="50%"><a href="https://relativity.trencseni.com/curvature/"><img src="docs/toy-curvature.png" alt="Curvature of surfaces"></a><br><sub><b><a href="https://relativity.trencseni.com/curvature/">Curvature of surfaces</a>.</b> Metric, Christoffel symbols and curvature at any point of a surface.</sub></td>
-<td width="50%"><a href="https://relativity.trencseni.com/photon/"><img src="docs/toy-photon.png" alt="Light rays near a black hole"></a><br><sub><b><a href="https://relativity.trencseni.com/photon/">Light rays near a black hole</a>.</b> Rays that are deflected, that circle, and that are captured.</sub></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://relativity.trencseni.com/bridge/"><img src="docs/toy-bridge.png" alt="Einstein-Rosen bridge"></a><br><sub><b><a href="https://relativity.trencseni.com/bridge/">Einstein-Rosen bridge</a>.</b> The bridge from its widest moment to the singularity.</sub></td>
-<td width="50%"><a href="https://relativity.trencseni.com/twoslit/"><img src="docs/toy-twoslit.png" alt="Two slits"></a><br><sub><b><a href="https://relativity.trencseni.com/twoslit/">Two slits</a>.</b> Amplitudes add, and a record of the path removes the interference.</sub></td>
-</tr>
-</table>
+<p><a href="https://relativity.trencseni.com/curvature/"><img src="docs/toy-curvature.png" alt="Curvature of surfaces" width="100%"></a><br><sub><b><a href="https://relativity.trencseni.com/curvature/">Curvature of surfaces</a>.</b> The metric, the Christoffel symbols and the curvature at any point of a surface, in several coordinate systems.</sub></p>
+
+<p><a href="https://relativity.trencseni.com/pathsum/"><img src="docs/toy-pathsum.png" alt="Sum over paths" width="100%"></a><br><sub><b><a href="https://relativity.trencseni.com/pathsum/">Sum over paths</a>.</b> Every path has an arrow. The arrows of the paths near the classical path add, and the others cancel.</sub></p>
+
+<p><a href="https://relativity.trencseni.com/oscillator/"><img src="docs/toy-oscillator.png" alt="Quantum oscillator" width="100%"></a><br><sub><b><a href="https://relativity.trencseni.com/oscillator/">Quantum oscillator</a>.</b> From single quanta to a classical oscillation: energy levels, and a wave with many quanta.</sub></p>
+
+<p><a href="https://relativity.trencseni.com/bridge/"><img src="docs/toy-bridge.png" alt="Einstein-Rosen bridge" width="100%"></a><br><sub><b><a href="https://relativity.trencseni.com/bridge/">Einstein-Rosen bridge</a>.</b> The tube between two exterior regions, from its widest moment to the singularity.</sub></p>
 
 ## What is in this repository
 
