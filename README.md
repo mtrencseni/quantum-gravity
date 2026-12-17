@@ -42,23 +42,20 @@ explanation of its symbols, and most by a worked example.
 
 ## Figures
 
-The tutorial has about 100 figures. Four of them:
+The tutorial has 102 figures. Four examples are below:
 
-<table>
-<tr>
-<td width="50%"><img src="docs/figure-curvature.png" alt="Triangles on a plane and on a sphere"><br><sub><b>Curvature.</b> On a plane the angles of a triangle add up to 180°. On a sphere they add up to more.</sub></td>
-<td width="50%"><img src="docs/figure-two-slits.png" alt="The two-slit experiment"><br><sub><b>Two slits.</b> With both slits open, the pattern on the screen is not the sum of the two patterns with one slit open.</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/figure-horizon.png" alt="Light cones near and inside the horizon of a black hole"><br><sub><b>Horizon of a black hole.</b> The light cones tilt toward smaller r, and inside the horizon every path leads to r = 0.</sub></td>
-<td width="50%"><img src="docs/figure-pair.png" alt="Two black holes created as a pair, connected by a bridge"><br><sub><b>ER = EPR.</b> Two black holes created as a pair in a magnetic field, connected by a bridge between their interiors.</sub></td>
-</tr>
-</table>
+<p><img src="docs/figure-curvature.png" alt="Figure 14: triangles on a plane and on a sphere" width="100%"></p>
+
+<p><img src="docs/figure-two-slits.png" alt="Figure 28: the two-slit experiment" width="100%"></p>
+
+<p><img src="docs/figure-horizon.png" alt="Figure 59: light cones near and inside the horizon of a black hole" width="100%"></p>
+
+<p><img src="docs/figure-pair.png" alt="Figure 89: two black holes created as a pair, connected by a bridge" width="100%"></p>
 
 ## Toy models
 
-The [website](https://relativity.trencseni.com) has the text together with more than 30 interactive
-toy models, one for each of the main examples. Four of them:
+The [website](https://relativity.trencseni.com) has the text together with 34 interactive
+toy models. Four examples are below:
 
 <p><a href="https://relativity.trencseni.com/curvature/"><img src="docs/toy-curvature.png" alt="Curvature of surfaces" width="100%"></a><br><sub><b><a href="https://relativity.trencseni.com/curvature/">Curvature of surfaces</a>.</b> The metric, the Christoffel symbols and the curvature at any point of a surface, in several coordinate systems.</sub></p>
 
